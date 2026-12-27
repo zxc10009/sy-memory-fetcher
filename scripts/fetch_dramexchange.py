@@ -1,7 +1,9 @@
 import json
 import os
 import re
-from datetime import datetime, timezone, timedelta
+import time
+from datetime import datetime, timedelta, timezone
+from typing import Optional, Union
 import requests
 from bs4 import BeautifulSoup
 
@@ -10,6 +12,8 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
     "Accept-Language": "en-US,en;q=0.9",
 }
+DEFAULT_MIN_EXPECTED_ITEMS = 18
+RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
 
 MONTH_MAP = {
     "jan": 1, "january": 1,
@@ -74,7 +78,7 @@ def clean_text(s: str) -> str:
     return re.sub(r"\s+", " ", s or "").strip()
 
 
-def parse_float(s: str):
+def parse_float(s: str) -> Optional[float]:
     cleaned = clean_text(s).replace(",", "").replace("%", "").strip()
     try:
         return float(cleaned)
@@ -82,7 +86,7 @@ def parse_float(s: str):
         return None
 
 
-def parse_last_update_date(text: str, ref_year: int):
+def parse_last_update_date(text: str, ref_date: Union[datetime, int]) -> Optional[str]:
     # 支援如 "Last Update: Dec.24 2026 18:10 (GMT+8)" 或 "Last Update:Dec.14 2026 14:40"
     m = re.search(
         r"Last\s*Update\s*:?\s*([A-Za-z]+)\.?\s*(\d{1,2})(?:,?\s*(\d{4}))?",
@@ -95,14 +99,29 @@ def parse_last_update_date(text: str, ref_year: int):
     if not month:
         return None
     day = int(m.group(2))
-    year = int(m.group(3)) if m.group(3) else ref_year
+
+    ref_dt = ref_date if isinstance(ref_date, datetime) else None
+    ref_year = ref_dt.year if ref_dt else int(ref_date)
+    explicit_year = m.group(3)
+    year = int(explicit_year) if explicit_year else ref_year
+
     try:
-        return datetime(year, month, day).strftime("%Y-%m-%d")
+        parsed_dt = datetime(year, month, day)
     except ValueError:
         return None
 
+    # 若網頁未附年份且解析日期落在未來超過 7 天（如 1 月初顯示去年 12 月報價），自動退回前一年
+    if not explicit_year and ref_dt is not None:
+        if parsed_dt.date() > (ref_dt.date() + timedelta(days=7)):
+            try:
+                parsed_dt = datetime(year - 1, month, day)
+            except ValueError:
+                return None
 
-def extract_section_dates(soup: BeautifulSoup, ref_year: int) -> dict:
+    return parsed_dt.strftime("%Y-%m-%d")
+
+
+def extract_section_dates(soup: BeautifulSoup, ref_date: Union[datetime, int]) -> dict:
     section_dates = {}
     # 優先從包含各區塊標題與 Last Update 的文字節點／容器擷取
     candidates = []
@@ -119,23 +138,37 @@ def extract_section_dates(soup: BeautifulSoup, ref_year: int) -> dict:
         for txt in candidates:
             m = pattern.search(txt)
             if m:
-                parsed = parse_last_update_date(f"Last Update: {m.group(1)}", ref_year)
+                parsed = parse_last_update_date(f"Last Update: {m.group(1)}", ref_date)
                 if parsed:
                     section_dates[label] = parsed
                     break
     return section_dates
 
 
-def main():
-    os.makedirs("output", exist_ok=True)
-    tw_now = datetime.now(timezone(timedelta(hours=8)))
+def fetch_html(url: str = URL, retries: int = 3, timeout: int = 25, backoff: float = 2.0) -> str:
+    last_err = None
+    for attempt in range(1, retries + 1):
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=timeout)
+            if resp.status_code in RETRYABLE_STATUS_CODES:
+                raise requests.HTTPError(f"HTTP {resp.status_code}", response=resp)
+            resp.raise_for_status()
+            if len(resp.text.strip()) < 500:
+                raise RuntimeError(f"目標網頁回應內容異常過短 ({len(resp.text)} bytes)")
+            return resp.text
+        except Exception as exc:
+            last_err = exc
+            if attempt < retries:
+                sleep_sec = backoff * attempt
+                print(f"抓取失敗 (第 {attempt}/{retries} 次)：{exc}，{sleep_sec:.1f} 秒後重試...")
+                time.sleep(sleep_sec)
+    raise RuntimeError(f"連續 {retries} 次抓取 DRAMeXchange 失敗：{last_err}") from last_err
+
+
+def parse_snapshot(html: str, tw_now: datetime, min_expected_items: int = DEFAULT_MIN_EXPECTED_ITEMS) -> dict:
     fallback_date = tw_now.strftime("%Y-%m-%d")
-
-    resp = requests.get(URL, headers=HEADERS, timeout=25)
-    resp.raise_for_status()
-    soup = BeautifulSoup(resp.text, "html.parser")
-
-    section_dates = extract_section_dates(soup, tw_now.year)
+    soup = BeautifulSoup(html, "html.parser")
+    section_dates = extract_section_dates(soup, tw_now)
 
     items = []
     seen = set()
@@ -156,7 +189,9 @@ def main():
         sess_avg = parse_float(cols[5])
         change_pct = parse_float(cols[6])
 
-        if sess_avg is None:
+        if sess_avg is None or sess_avg <= 0:
+            continue
+        if (high_val is not None and high_val < 0) or (low_val is not None and low_val < 0):
             continue
 
         sku_code, category, unit, section_label = SKU_MAP[item_name]
@@ -178,11 +213,19 @@ def main():
         })
         seen.add(item_name)
 
-    if not items:
-        raise RuntimeError("未比對到任何 SKU 報價列")
+    if len(items) < min_expected_items:
+        missing = [name for name in SKU_MAP if name not in seen]
+        raise RuntimeError(
+            f"抓取筆數不足：僅取得 {len(items)} 筆（最低門檻 {min_expected_items} 筆），"
+            f"已保留舊資料不覆寫。缺漏 SKU ({len(missing)}): {missing[:10]}"
+        )
+
+    if len(items) < len(SKU_MAP):
+        missing = [name for name in SKU_MAP if name not in seen]
+        print(f"⚠️ 警告：本次取得 {len(items)}/{len(SKU_MAP)} 筆報價，缺漏項目：{missing}")
 
     unique_dates = sorted({it["date"] for it in items})
-    output = {
+    return {
         "source": "dramexchange",
         "url": URL,
         "fetchedAt": tw_now.strftime("%Y-%m-%d %H:%M:%S"),
@@ -192,11 +235,44 @@ def main():
         "items": items,
     }
 
-    out_path = "output/dramexchange_latest.json"
-    with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(output, f, ensure_ascii=False, indent=2)
 
-    print(f"成功抓取 {len(items)} 筆報價，區塊日期：{section_dates}，已輸出至 {out_path}")
+def write_json_atomic(out_path: str, payload: dict) -> None:
+    parent = os.path.dirname(out_path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    tmp_path = f"{out_path}.tmp"
+    try:
+        with open(tmp_path, "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        # 讀回驗證 JSON 結構完整後再原子取代正式檔
+        with open(tmp_path, "r", encoding="utf-8") as f:
+            verified = json.load(f)
+        if not isinstance(verified.get("items"), list) or len(verified["items"]) != payload["count"]:
+            raise RuntimeError("暫存 JSON 驗證失敗，取消取代舊檔")
+        os.replace(tmp_path, out_path)
+    except Exception:
+        if os.path.exists(tmp_path):
+            try:
+                os.remove(tmp_path)
+            except OSError:
+                pass
+        raise
+
+
+def main():
+    out_path = os.environ.get("DRAMEX_JSON_PATH", "output/dramexchange_latest.json")
+    min_expected = int(os.environ.get("MIN_EXPECTED_ITEMS", str(DEFAULT_MIN_EXPECTED_ITEMS)))
+    tw_now = datetime.now(timezone(timedelta(hours=8)))
+
+    html = fetch_html(URL)
+    output = parse_snapshot(html, tw_now, min_expected_items=min_expected)
+    write_json_atomic(out_path, output)
+
+    print(
+        f"成功抓取 {output['count']} 筆報價，區塊日期：{output['sectionDates']}，"
+        f"已原子寫入 {out_path}"
+    )
 
 
 if __name__ == "__main__":

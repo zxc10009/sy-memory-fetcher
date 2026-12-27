@@ -1,0 +1,216 @@
+import json
+import os
+import sys
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from unittest.mock import MagicMock, patch
+
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "scripts")))
+
+import fetch_dramexchange as fetcher
+import sync_firestore as syncer
+
+
+def make_sample_html(num_skus: int = 23, zero_avg_first: bool = False) -> str:
+    rows = []
+    sku_names = list(fetcher.SKU_MAP.keys())[:num_skus]
+    for idx, name in enumerate(sku_names):
+        avg = "0.0" if (zero_avg_first and idx == 0) else f"{10.5 + idx:.3f}"
+        rows.append(
+            f"<tr><td>{name}</td><td>20.0</td><td>5.0</td><td>20.0</td><td>5.0</td><td>{avg}</td><td>0.5%</td></tr>"
+        )
+    return (
+        "<html><body>"
+        "<div>DRAM Spot Price Last Update: Dec.24 2026 18:10 (GMT+8)</div>"
+        "<div>Module Spot Price Last Update: Dec.14 2026 14:40</div>"
+        "<div>Flash Spot Price Last Update: Dec.14 2026 14:40</div>"
+        "<div>GDDR Spot Price Last Update: Dec.14 2026 14:40</div>"
+        "<div>Wafer Spot Price Last Update: Dec.14 2026 14:40</div>"
+        "<div>Memory Card Price Last Update: Dec.14 2026 14:40</div>"
+        f"<table>{''.join(rows)}</table>"
+        + ("<!-- padding -->" * 40)
+        + "</body></html>"
+    )
+
+
+class TestFetchDramexchange(unittest.TestCase):
+    def test_parse_last_update_date_year_rollover(self):
+        jan_2027 = datetime(2027, 1, 2, 10, 0, tzinfo=timezone(timedelta(hours=8)))
+        self.assertEqual(
+            fetcher.parse_last_update_date("Last Update: Dec.24 18:10", jan_2027),
+            "2026-12-24",
+        )
+        self.assertEqual(
+            fetcher.parse_last_update_date("Last Update: Dec.24 2026 18:10", jan_2027),
+            "2026-12-24",
+        )
+        self.assertEqual(
+            fetcher.parse_last_update_date("Last Update: Jan.02 18:10", jan_2027),
+            "2027-01-02",
+        )
+
+    def test_parse_snapshot_rejects_below_threshold(self):
+        tw_now = datetime(2026, 12, 28, 18, 30, tzinfo=timezone(timedelta(hours=8)))
+        html = make_sample_html(num_skus=10)
+        with self.assertRaises(RuntimeError) as ctx:
+            fetcher.parse_snapshot(html, tw_now, min_expected_items=18)
+        self.assertIn("抓取筆數不足", str(ctx.exception))
+
+    def test_parse_snapshot_accepts_threshold_and_skips_zero_avg(self):
+        tw_now = datetime(2026, 12, 28, 18, 30, tzinfo=timezone(timedelta(hours=8)))
+        html = make_sample_html(num_skus=19, zero_avg_first=True)
+        result = fetcher.parse_snapshot(html, tw_now, min_expected_items=18)
+        self.assertEqual(result["count"], 18)
+        self.assertEqual(len(result["items"]), 18)
+
+    def test_failed_fetch_does_not_overwrite_existing_json(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            out_path = os.path.join(tmpdir, "dramexchange_latest.json")
+            original = {"count": 23, "items": [{"sku": "OLD"}]}
+            with open(out_path, "w", encoding="utf-8") as f:
+                json.dump(original, f)
+
+            with patch.dict(
+                os.environ,
+                {"DRAMEX_JSON_PATH": out_path, "MIN_EXPECTED_ITEMS": "18"},
+                clear=False,
+            ), patch.object(fetcher, "fetch_html", return_value=make_sample_html(num_skus=5)):
+                with self.assertRaises(RuntimeError):
+                    fetcher.main()
+
+            with open(out_path, "r", encoding="utf-8") as f:
+                preserved = json.load(f)
+            self.assertEqual(preserved, original)
+            self.assertFalse(os.path.exists(f"{out_path}.tmp"))
+
+
+class TestSyncFirestore(unittest.TestCase):
+    def test_load_config_requires_project_and_database_env(self):
+        env = {
+            "FIREBASE_API_KEY": "fake-key",
+            "FIREBASE_EMAIL": "a@b.com",
+            "FIREBASE_PASSWORD": "pw",
+        }
+        with patch.dict(os.environ, env, clear=True):
+            with self.assertRaises(RuntimeError) as ctx:
+                syncer.load_config()
+            self.assertIn("FIREBASE_PROJECT_ID", str(ctx.exception))
+            self.assertIn("FIREBASE_DATABASE_ID", str(ctx.exception))
+
+    def test_sign_in_masks_api_key_on_connection_error(self):
+        session = MagicMock()
+        session.request.side_effect = syncer.requests.ConnectionError(
+            "Failed url https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=SECRET_KEY_123"
+        )
+        with patch.object(syncer.time, "sleep", return_value=None):
+            with self.assertRaises(RuntimeError) as ctx:
+                syncer.sign_in(session, "SECRET_KEY_123", "a@b.com", "pw")
+        self.assertNotIn("SECRET_KEY_123", str(ctx.exception))
+
+    def test_validate_items_rejects_too_few(self):
+        with self.assertRaises(RuntimeError):
+            syncer.validate_items([], min_expected_items=18)
+        with self.assertRaises(RuntimeError):
+            syncer.validate_items([{"sku": "A", "date": "2026-12-24", "avg": 0}], min_expected_items=1)
+
+    def test_price_history_aborts_on_get_500_without_patching(self):
+        session = MagicMock()
+        resp_500 = MagicMock(status_code=500)
+        session.request.return_value = resp_500
+
+        items = [{"sku": "DRAMEX_DDR5_16GB", "date": "2026-12-24", "avg": 50.0, "low": 40.0, "high": 60.0}]
+        with patch.object(syncer.time, "sleep", return_value=None):
+            with self.assertRaises(RuntimeError) as ctx:
+                syncer.sync_price_history(session, "https://example.test", {}, {"fetchedAt": "2026-12-28 00:00:00"}, items)
+        self.assertIn("HTTP 500", str(ctx.exception))
+        # 確認沒有任何 PATCH 呼叫
+        methods = [call.args[0] for call in session.request.call_args_list]
+        self.assertEqual(set(methods), {"GET"})
+
+    def test_price_history_merges_and_keeps_newer_top_date(self):
+        session = MagicMock()
+        existing_doc = {
+            "fields": {
+                "date": syncer.to_value("2026-12-25"),
+                "avg": syncer.to_value(55.0),
+                "points": syncer.to_value([
+                    {"date": "2026-12-25", "avg": 55.0, "low": 50.0, "high": 60.0, "unit": "USD", "sku": "DRAMEX_DDR5_16GB"}
+                ]),
+            }
+        }
+        get_resp = MagicMock(status_code=200)
+        get_resp.json.return_value = existing_doc
+        patch_resp = MagicMock(status_code=200)
+        session.request.side_effect = [get_resp, patch_resp]
+
+        items = [{"sku": "DRAMEX_DDR5_16GB", "date": "2026-12-24", "avg": 49.0, "low": 40.0, "high": 55.0}]
+        updated = syncer.sync_price_history(session, "https://example.test", {}, {"fetchedAt": "2026-12-28 00:00:00"}, items)
+        self.assertEqual(updated, 1)
+
+        patch_call = session.request.call_args_list[1]
+        self.assertEqual(patch_call.args[0], "PATCH")
+        fields = patch_call.kwargs["json"]["fields"]
+        self.assertEqual(syncer.from_value(fields["date"]), "2026-12-25")
+        self.assertEqual(syncer.from_value(fields["avg"]), 55.0)
+        pts = syncer.from_value(fields["points"])
+        self.assertEqual([p["date"] for p in pts], ["2026-12-24", "2026-12-25"])
+
+    def test_daily_snapshot_merges_existing_quotes_instead_of_overwriting(self):
+        session = MagicMock()
+        existing_daily_doc = {
+            "fields": {
+                "quotes": syncer.to_value({
+                    "DRAMEX_DDR5_16GB": {
+                        "sku": "DRAMEX_DDR5_16GB",
+                        "label": "DDR5 16Gb",
+                        "category": "晶粒現貨",
+                        "unit": "USD",
+                        "avg": 48.0,
+                        "low": 34.0,
+                        "high": 60.0,
+                        "date": "2026-12-14",
+                    }
+                })
+            }
+        }
+        get_resp = MagicMock(status_code=200)
+        get_resp.json.return_value = existing_daily_doc
+        patch_resp = MagicMock(status_code=200)
+        session.request.side_effect = [get_resp, patch_resp]
+
+        items = [{
+            "sku": "DRAMEX_MICROSD_16GB",
+            "label": "MicroSD 16GB",
+            "category": "記憶卡",
+            "unit": "USD",
+            "avg": 2.05,
+            "low": 1.7,
+            "high": 2.4,
+            "date": "2026-12-14",
+        }]
+        synced = syncer.sync_daily_snapshot(session, "https://example.test", {}, {"fetchedAt": "2026-12-28 00:00:00"}, items)
+        self.assertEqual(synced, 1)
+
+        patch_call = session.request.call_args_list[1]
+        self.assertEqual(patch_call.args[0], "PATCH")
+        fields = patch_call.kwargs["json"]["fields"]
+        self.assertEqual(syncer.from_value(fields["count"]), 2)
+        quotes = syncer.from_value(fields["quotes"])
+        self.assertIn("DRAMEX_DDR5_16GB", quotes)
+        self.assertIn("DRAMEX_MICROSD_16GB", quotes)
+
+    def test_daily_snapshot_aborts_on_get_error(self):
+        session = MagicMock()
+        session.request.return_value = MagicMock(status_code=503)
+        items = [{"sku": "DRAMEX_MICROSD_16GB", "date": "2026-12-14", "avg": 2.05}]
+        with patch.object(syncer.time, "sleep", return_value=None):
+            with self.assertRaises(RuntimeError) as ctx:
+                syncer.sync_daily_snapshot(session, "https://example.test", {}, {}, items)
+        self.assertIn("HTTP 503", str(ctx.exception))
+        methods = [call.args[0] for call in session.request.call_args_list]
+        self.assertEqual(set(methods), {"GET"})
+
+
+if __name__ == "__main__":
+    unittest.main()
