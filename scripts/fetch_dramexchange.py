@@ -11,39 +11,68 @@ HEADERS = {
     "Accept-Language": "en-US,en;q=0.9",
 }
 
+MONTH_MAP = {
+    "jan": 1, "january": 1,
+    "feb": 2, "february": 2,
+    "mar": 3, "march": 3,
+    "apr": 4, "april": 4,
+    "may": 5,
+    "jun": 6, "june": 6,
+    "jul": 7, "july": 7,
+    "aug": 8, "august": 8,
+    "sep": 9, "sept": 9, "september": 9,
+    "oct": 10, "october": 10,
+    "nov": 11, "november": 11,
+    "dec": 12, "december": 12,
+}
+
+# (sku_code, SY策略 category, unit, 對應的區塊前綴)
 SKU_MAP = {
     # 晶粒現貨（DRAM Spot Price）
-    "DDR5 16Gb (2Gx8) 4800/5600": ("DRAMEX_DDR5_16GB", "晶粒現貨", "USD"),
-    "DDR5 16Gb (2Gx8) eTT": ("DRAMEX_DDR5_16GB_ETT", "晶粒現貨", "USD"),
-    "DDR4 16Gb (2Gx8) 3200": ("DRAMEX_DDR4_16GB", "晶粒現貨", "USD"),
-    "DDR4 16Gb (2Gx8) eTT": ("DRAMEX_DDR4_16GB_ETT", "晶粒現貨", "USD"),
-    "DDR4 8Gb (1Gx8) 3200": ("DRAMEX_DDR4_8GB", "晶粒現貨", "USD"),
-    "DDR4 8Gb (1Gx8) eTT": ("DRAMEX_DDR4_8GB_ETT", "晶粒現貨", "USD"),
-    "DDR3 4Gb 512Mx8 1600/1866": ("DRAMEX_DDR3_4GB", "晶粒現貨", "USD"),
+    "DDR5 16Gb (2Gx8) 4800/5600": ("DRAMEX_DDR5_16GB", "晶粒現貨", "USD", "DRAM Spot Price"),
+    "DDR5 16Gb (2Gx8) eTT": ("DRAMEX_DDR5_16GB_ETT", "晶粒現貨", "USD", "DRAM Spot Price"),
+    "DDR4 16Gb (2Gx8) 3200": ("DRAMEX_DDR4_16GB", "晶粒現貨", "USD", "DRAM Spot Price"),
+    "DDR4 16Gb (2Gx8) eTT": ("DRAMEX_DDR4_16GB_ETT", "晶粒現貨", "USD", "DRAM Spot Price"),
+    "DDR4 8Gb (1Gx8) 3200": ("DRAMEX_DDR4_8GB", "晶粒現貨", "USD", "DRAM Spot Price"),
+    "DDR4 8Gb (1Gx8) eTT": ("DRAMEX_DDR4_8GB_ETT", "晶粒現貨", "USD", "DRAM Spot Price"),
+    "DDR3 4Gb 512Mx8 1600/1866": ("DRAMEX_DDR3_4GB", "晶粒現貨", "USD", "DRAM Spot Price"),
     # 模組報價（Module Spot Price）
-    "DDR5 UDIMM 16GB 4800/5600": ("DRAMEX_DDR5_UDIMM_16GB", "模組報價", "USD"),
-    "DDR5 RDIMM 32GB 4800/5600": ("DRAMEX_DDR5_RDIMM_32GB", "模組報價", "USD"),
-    "DDR4 UDIMM 16GB 3200": ("DRAMEX_DDR4_UDIMM_16GB", "模組報價", "USD"),
+    "DDR5 UDIMM 16GB 4800/5600": ("DRAMEX_DDR5_UDIMM_16GB", "模組報價", "USD", "Module Spot Price"),
+    "DDR5 RDIMM 32GB 4800/5600": ("DRAMEX_DDR5_RDIMM_32GB", "模組報價", "USD", "Module Spot Price"),
+    "DDR4 UDIMM 16GB 3200": ("DRAMEX_DDR4_UDIMM_16GB", "模組報價", "USD", "Module Spot Price"),
     # 閃存現貨（Flash Spot Price）
-    "SLC 2Gb 256MBx8": ("DRAMEX_NAND_SLC_2GB", "閃存現貨", "USD"),
-    "SLC 1Gb 128MBx8": ("DRAMEX_NAND_SLC_1GB", "閃存現貨", "USD"),
-    "MLC 64Gb 8GBx8": ("DRAMEX_NAND_MLC_64GB", "閃存現貨", "USD"),
-    "MLC 32Gb 4GBx8": ("DRAMEX_NAND_MLC_32GB", "閃存現貨", "USD"),
+    "SLC 2Gb 256MBx8": ("DRAMEX_NAND_SLC_2GB", "閃存現貨", "USD", "Flash Spot Price"),
+    "SLC 1Gb 128MBx8": ("DRAMEX_NAND_SLC_1GB", "閃存現貨", "USD", "Flash Spot Price"),
+    "MLC 64Gb 8GBx8": ("DRAMEX_NAND_MLC_64GB", "閃存現貨", "USD", "Flash Spot Price"),
+    "MLC 32Gb 4GBx8": ("DRAMEX_NAND_MLC_32GB", "閃存現貨", "USD", "Flash Spot Price"),
     # 晶圓現貨（GDDR / Wafer Spot Price）
-    "GDDR5 8Gb": ("DRAMEX_GDDR5_8GB", "晶圓現貨", "USD"),
-    "GDDR6 8Gb": ("DRAMEX_GDDR6_8GB", "晶圓現貨", "USD"),
-    "512Gb TLC": ("DRAMEX_WAFER_512GB_TLC", "晶圓現貨", "USD"),
-    "256Gb TLC": ("DRAMEX_WAFER_256GB_TLC", "晶圓現貨", "USD"),
-    "128Gb TLC": ("DRAMEX_WAFER_128GB_TLC", "晶圓現貨", "USD"),
+    "GDDR5 8Gb": ("DRAMEX_GDDR5_8GB", "晶圓現貨", "USD", "GDDR Spot Price"),
+    "GDDR6 8Gb": ("DRAMEX_GDDR6_8GB", "晶圓現貨", "USD", "GDDR Spot Price"),
+    "512Gb TLC": ("DRAMEX_WAFER_512GB_TLC", "晶圓現貨", "USD", "Wafer Spot Price"),
+    "256Gb TLC": ("DRAMEX_WAFER_256GB_TLC", "晶圓現貨", "USD", "Wafer Spot Price"),
+    "128Gb TLC": ("DRAMEX_WAFER_128GB_TLC", "晶圓現貨", "USD", "Wafer Spot Price"),
     # 記憶卡（Memory Card Price）
-    "MicroSD 16GB": ("DRAMEX_MICROSD_16GB", "記憶卡", "USD"),
-    "MicroSD 32GB": ("DRAMEX_MICROSD_32GB", "記憶卡", "USD"),
-    "MicroSD 64GB": ("DRAMEX_MICROSD_64GB", "記憶卡", "USD"),
-    "MicroSD 128GB": ("DRAMEX_MICROSD_128GB", "記憶卡", "USD"),
+    "MicroSD 16GB": ("DRAMEX_MICROSD_16GB", "記憶卡", "USD", "Memory Card Price"),
+    "MicroSD 32GB": ("DRAMEX_MICROSD_32GB", "記憶卡", "USD", "Memory Card Price"),
+    "MicroSD 64GB": ("DRAMEX_MICROSD_64GB", "記憶卡", "USD", "Memory Card Price"),
+    "MicroSD 128GB": ("DRAMEX_MICROSD_128GB", "記憶卡", "USD", "Memory Card Price"),
 }
+
+SECTION_LABELS = [
+    "DRAM Spot Price",
+    "Module Spot Price",
+    "Flash Spot Price",
+    "GDDR Spot Price",
+    "LPDDR Spot Price",
+    "Wafer Spot Price",
+    "eMMC Spot Price",
+    "Memory Card Price",
+]
+
 
 def clean_text(s: str) -> str:
     return re.sub(r"\s+", " ", s or "").strip()
+
 
 def parse_float(s: str):
     cleaned = clean_text(s).replace(",", "").replace("%", "").strip()
@@ -52,14 +81,61 @@ def parse_float(s: str):
     except ValueError:
         return None
 
+
+def parse_last_update_date(text: str, ref_year: int):
+    # 支援如 "Last Update: Dec.24 2026 18:10 (GMT+8)" 或 "Last Update:Dec.14 2026 14:40"
+    m = re.search(
+        r"Last\s*Update\s*:?\s*([A-Za-z]+)\.?\s*(\d{1,2})(?:,?\s*(\d{4}))?",
+        text,
+        flags=re.IGNORECASE,
+    )
+    if not m:
+        return None
+    month = MONTH_MAP.get(m.group(1).lower())
+    if not month:
+        return None
+    day = int(m.group(2))
+    year = int(m.group(3)) if m.group(3) else ref_year
+    try:
+        return datetime(year, month, day).strftime("%Y-%m-%d")
+    except ValueError:
+        return None
+
+
+def extract_section_dates(soup: BeautifulSoup, ref_year: int) -> dict:
+    section_dates = {}
+    # 優先從包含各區塊標題與 Last Update 的文字節點／容器擷取
+    candidates = []
+    for el in soup.find_all(["div", "td", "table", "section", "p", "span"]):
+        txt = clean_text(el.get_text(" ", strip=True))
+        if "last update" in txt.lower() and len(txt) < 2500:
+            candidates.append(txt)
+
+    for label in SECTION_LABELS:
+        pattern = re.compile(
+            rf"{re.escape(label)}.{{0,120}}?Last\s*Update\s*:?\s*([A-Za-z]+\.?\s*\d{{1,2}}(?:,?\s*\d{{4}})?)",
+            flags=re.IGNORECASE,
+        )
+        for txt in candidates:
+            m = pattern.search(txt)
+            if m:
+                parsed = parse_last_update_date(f"Last Update: {m.group(1)}", ref_year)
+                if parsed:
+                    section_dates[label] = parsed
+                    break
+    return section_dates
+
+
 def main():
     os.makedirs("output", exist_ok=True)
     tw_now = datetime.now(timezone(timedelta(hours=8)))
-    date_str = tw_now.strftime("%Y-%m-%d")
+    fallback_date = tw_now.strftime("%Y-%m-%d")
 
     resp = requests.get(URL, headers=HEADERS, timeout=25)
     resp.raise_for_status()
     soup = BeautifulSoup(resp.text, "html.parser")
+
+    section_dates = extract_section_dates(soup, tw_now.year)
 
     items = []
     seen = set()
@@ -83,7 +159,9 @@ def main():
         if sess_avg is None:
             continue
 
-        sku_code, category, unit = SKU_MAP[item_name]
+        sku_code, category, unit, section_label = SKU_MAP[item_name]
+        item_date = section_dates.get(section_label) or fallback_date
+
         items.append({
             "sku": sku_code,
             "label": item_name,
@@ -95,7 +173,7 @@ def main():
             "sessionHigh": sess_high,
             "sessionLow": sess_low,
             "changePct": change_pct,
-            "date": date_str,
+            "date": item_date,
             "source": "dramexchange",
         })
         seen.add(item_name)
@@ -103,11 +181,13 @@ def main():
     if not items:
         raise RuntimeError("未比對到任何 SKU 報價列")
 
+    unique_dates = sorted({it["date"] for it in items})
     output = {
         "source": "dramexchange",
         "url": URL,
         "fetchedAt": tw_now.strftime("%Y-%m-%d %H:%M:%S"),
-        "date": date_str,
+        "date": unique_dates[-1] if unique_dates else fallback_date,
+        "sectionDates": section_dates,
         "count": len(items),
         "items": items,
     }
@@ -116,7 +196,8 @@ def main():
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
 
-    print(f"成功抓取 {len(items)} 筆報價，已輸出至 {out_path}")
+    print(f"成功抓取 {len(items)} 筆報價，區塊日期：{section_dates}，已輸出至 {out_path}")
+
 
 if __name__ == "__main__":
     main()
