@@ -1,8 +1,18 @@
 {
   "source": "dramexchange",
   "url": "https://www.dramexchange.com/",
-  "fetchedAt": "2026-12-27 21:10:10",
-  "date": "2026-12-27",
+  "fetchedAt": "2026-12-27 21:19:06",
+  "date": "2026-12-24",
+  "sectionDates": {
+    "DRAM Spot Price": "2026-12-24",
+    "Module Spot Price": "2026-12-14",
+    "Flash Spot Price": "2026-12-14",
+    "GDDR Spot Price": "2026-12-14",
+    "LPDDR Spot Price": "2026-12-14",
+    "Wafer Spot Price": "2026-12-14",
+    "eMMC Spot Price": "2026-12-24",
+    "Memory Card Price": "2026-12-14"
+  },
   "count": 23,
   "items": [
     {
@@ -16,7 +26,7 @@
       "sessionHigh": 62.0,
       "sessionLow": 34.5,
       "changePct": -0.67,
-      "date": "2026-12-27",
+      "date": "2026-12-24",
       "source": "dramexchange"
     },
     {
@@ -30,7 +40,7 @@
       "sessionHigh": 31.5,
       "sessionLow": 28.4,
       "changePct": -0.5,
-      "date": "2026-12-27",
+      "date": "2026-12-24",
       "source": "dramexchange"
     },
     {
@@ -44,7 +54,7 @@
       "sessionHigh": 93.0,
       "sessionLow": 36.5,
       "changePct": -0.95,
-      "date": "2026-12-27",
+      "date": "2026-12-24",
       "source": "dramexchange"
     },
     {
@@ -58,7 +68,7 @@
       "sessionHigh": 10.5,
       "sessionLow": 9.4,
       "changePct": -0.98,
-      "date": "2026-12-27",
+      "date": "2026-12-24",
       "source": "dramexchange"
     },
     {
@@ -72,7 +82,7 @@
       "sessionHigh": 60.0,
       "sessionLow": 23.5,
       "changePct": -0.52,
-      "date": "2026-12-27",
+      "date": "2026-12-24",
       "source": "dramexchange"
     },
     {
@@ -86,7 +96,7 @@
       "sessionHigh": 4.45,
       "sessionLow": 4.0,
       "changePct": -1.03,
-      "date": "2026-12-27",
+      "date": "2026-12-24",
       "source": "dramexchange"
     },
     {
@@ -100,7 +110,7 @@
       "sessionHigh": 23.4,
       "sessionLow": 9.1,
       "changePct": 0.0,
-      "date": "2026-12-27",
+      "date": "2026-12-24",
       "source": "dramexchange"
     },
     {
@@ -114,7 +124,7 @@
       "sessionHigh": 278.0,
       "sessionLow": 225.0,
       "changePct": -0.03,
-      "date": "2026-12-27",
+      "date": "2026-12-14",
       "source": "dramexchange"
     },
     {
@@ -128,7 +138,7 @@
       "sessionHigh": 1400.0,
       "sessionLow": 1150.0,
       "changePct": -3.3,
-      "date": "2026-12-27",
+      "date": "2026-12-14",
       "source": "dramexchange"
     },
     {
@@ -142,7 +152,7 @@
       "sessionHigh": 178.0,
       "sessionLow": 151.0,
       "changePct": -0.19,
-      "date": "2026-12-27",
+      "date": "2026-12-14",
       "source": "dramexchange"
     },
     {
@@ -156,7 +166,7 @@
       "sessionHigh": 4.75,
       "sessionLow": 4.4,
       "changePct": -0.04,
-      "date": "2026-12-27",
+      "date": "2026-12-14",
       "source": "dramexchange"
     },
     {
@@ -170,7 +180,7 @@
       "sessionHigh": 3.65,
       "sessionLow": 2.8,
       "changePct": -0.09,
-      "date": "2026-12-27",
+      "date": "2026-12-14",
       "source": "dramexchange"
     },
     {
@@ -184,7 +194,7 @@
       "sessionHigh": 55.0,
       "sessionLow": 42.8,
       "changePct": 0.55,
-      "date": "2026-12-27",
+      "date": "2026-12-14",
       "source": "dramexchange"
     },
     {
@@ -198,7 +208,7 @@
       "sessionHigh": 24.0,
       "sessionLow": 20.65,
       "changePct": 0.39,
-      "date": "2026-12-27",
+      "date": "2026-12-14",
       "source": "dramexchange"
     },
     {
@@ -212,7 +222,7 @@
       "sessionHigh": 17.5,
       "sessionLow": 10.5,
       "changePct": 0.37,
-      "date": "2026-12-27",
+      "date": "2026-12-14",
       "source": "dramexchange"
     },
     {
@@ -226,7 +236,7 @@
       "sessionHigh": 18.0,
       "sessionLow": 10.8,
       "changePct": 0.78,
-      "date": "2026-12-27",
+      "date": "2026-12-14",
       "source": "dramexchange"
     },
     {
@@ -240,7 +250,7 @@
       "sessionHigh": 14.0,
       "sessionLow": 7.5,
       "changePct": -6.89,
-      "date": "2026-12-27",
+      "date": "2026-12-14",
       "source": "dramexchange"
     },
     {
@@ -254,7 +264,7 @@
       "sessionHigh": 14.0,
       "sessionLow": 7.5,
       "changePct": -8.86,
-      "date": "2026-12-27",
+      "date": "2026-12-14",
       "source": "dramexchange"
     },
     {
@@ -268,7 +278,7 @@
       "sessionHigh": 15.0,
       "sessionLow": 8.0,
       "changePct": 0.0,
-      "date": "2026-12-27",
+      "date": "2026-12-14",
       "source": "dramexchange"
     },
     {
@@ -282,7 +292,7 @@
       "sessionHigh": 2.4,
       "sessionLow": 1.7,
       "changePct": -3.98,
-      "date": "2026-12-27",
+      "date": "2026-12-14",
       "source": "dramexchange"
     },
     {
@@ -296,7 +306,7 @@
       "sessionHigh": 4.1,
       "sessionLow": 2.1,
       "changePct": -6.67,
-      "date": "2026-12-27",
+      "date": "2026-12-14",
       "source": "dramexchange"
     },
     {
@@ -310,7 +320,7 @@
       "sessionHigh": 5.7,
       "sessionLow": 3.6,
       "changePct": -8.99,
-      "date": "2026-12-27",
+      "date": "2026-12-14",
       "source": "dramexchange"
     },
     {
@@ -324,7 +334,7 @@
       "sessionHigh": 10.5,
       "sessionLow": 7.4,
       "changePct": -2.81,
-      "date": "2026-12-27",
+      "date": "2026-12-14",
       "source": "dramexchange"
     }
   ]
