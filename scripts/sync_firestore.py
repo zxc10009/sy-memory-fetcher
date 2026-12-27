@@ -55,6 +55,49 @@ def from_value(val: dict):
     return None
 
 
+def sync_daily_snapshot(base: str, headers: dict, payload: dict, items: list):
+    # 依日期分組，避免單批跨日或同日重跑產生多餘文件
+    by_date = {}
+    for it in items:
+        sku = str(it.get("sku") or "").strip()
+        date = str(it.get("date") or "").strip()
+        if not sku or not date:
+            continue
+        by_date.setdefault(date, {})[sku] = {
+            "sku": sku,
+            "label": it.get("label") or it.get("name") or sku,
+            "category": it.get("category") or "",
+            "unit": it.get("unit") or "USD",
+            "avg": it.get("avg"),
+            "low": it.get("low"),
+            "high": it.get("high"),
+            "date": date,
+        }
+
+    fetched_at = payload.get("fetchedAt") or ""
+    synced_days = 0
+    for date, quotes_map in sorted(by_date.items()):
+        daily_url = f"{base}/memory_prices_daily/{urllib.parse.quote(date, safe='')}"
+        doc_fields = {
+            "date": to_value(date),
+            "source": to_value("dramexchange"),
+            "updatedAt": to_value(fetched_at),
+            "count": to_value(len(quotes_map)),
+            "quotes": to_value(quotes_map),
+            "items": to_value(list(quotes_map.values())),
+        }
+        resp = requests.patch(
+            daily_url,
+            headers=headers,
+            json={"fields": doc_fields},
+            timeout=20,
+        )
+        resp.raise_for_status()
+        synced_days += 1
+
+    return synced_days
+
+
 def main():
     with open(JSON_PATH, "r", encoding="utf-8") as f:
         payload = json.load(f)
@@ -126,7 +169,11 @@ def main():
         patch_resp.raise_for_status()
         updated += 1
 
-    print(f"已同步 {updated} 筆報價至 Firestore ({DATABASE_ID})")
+    synced_days = sync_daily_snapshot(base, headers, payload, items)
+    print(
+        f"已同步 {updated} 筆歷史報價至 memory_price_history，"
+        f"並更新 {synced_days} 份日檔至 memory_prices_daily ({DATABASE_ID})"
+    )
 
 
 if __name__ == "__main__":
