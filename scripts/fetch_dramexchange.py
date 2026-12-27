@@ -11,37 +11,35 @@ HEADERS = {
     "Accept-Language": "en-US,en;q=0.9",
 }
 
-# 對應你貼上的真實品項名稱（標準化後會自動去除多餘空白）
 SKU_MAP = {
-    # DRAM Spot Price
-    "DDR5 16Gb (2Gx8) 4800/5600": ("DRAMEX_DDR5_16GB", "DRAM現貨"),
-    "DDR5 16Gb (2Gx8) eTT": ("DRAMEX_DDR5_16GB_ETT", "DRAM現貨"),
-    "DDR4 16Gb (2Gx8) 3200": ("DRAMEX_DDR4_16GB", "DRAM現貨"),
-    "DDR4 16Gb (2Gx8) eTT": ("DRAMEX_DDR4_16GB_ETT", "DRAM現貨"),
-    "DDR4 8Gb (1Gx8) 3200": ("DRAMEX_DDR4_8GB", "DRAM現貨"),
-    "DDR4 8Gb (1Gx8) eTT": ("DRAMEX_DDR4_8GB_ETT", "DRAM現貨"),
-    "DDR3 4Gb 512Mx8 1600/1866": ("DRAMEX_DDR3_4GB", "DRAM現貨"),
-    # Module Spot Price
-    "DDR5 UDIMM 16GB 4800/5600": ("DRAMEX_DDR5_UDIMM_16GB", "模組報價"),
-    "DDR5 RDIMM 32GB 4800/5600": ("DRAMEX_DDR5_RDIMM_32GB", "模組報價"),
-    "DDR4 UDIMM 16GB 3200": ("DRAMEX_DDR4_UDIMM_16GB", "模組報價"),
-    # Flash Spot Price
-    "SLC 2Gb 256MBx8": ("DRAMEX_NAND_SLC_2GB", "NAND現貨"),
-    "SLC 1Gb 128MBx8": ("DRAMEX_NAND_SLC_1GB", "NAND現貨"),
-    "MLC 64Gb 8GBx8": ("DRAMEX_NAND_MLC_64GB", "NAND現貨"),
-    "MLC 32Gb 4GBx8": ("DRAMEX_NAND_MLC_32GB", "NAND現貨"),
-    # GDDR Spot Price
-    "GDDR5 8Gb": ("DRAMEX_GDDR5_8GB", "GDDR現貨"),
-    "GDDR6 8Gb": ("DRAMEX_GDDR6_8GB", "GDDR現貨"),
-    # Wafer Spot Price
-    "512Gb TLC": ("DRAMEX_WAFER_512GB_TLC", "Wafer現貨"),
-    "256Gb TLC": ("DRAMEX_WAFER_256GB_TLC", "Wafer現貨"),
-    "128Gb TLC": ("DRAMEX_WAFER_128GB_TLC", "Wafer現貨"),
-    # Memory Card Price
-    "MicroSD 16GB": ("DRAMEX_MICROSD_16GB", "記憶卡報價"),
-    "MicroSD 32GB": ("DRAMEX_MICROSD_32GB", "記憶卡報價"),
-    "MicroSD 64GB": ("DRAMEX_MICROSD_64GB", "記憶卡報價"),
-    "MicroSD 128GB": ("DRAMEX_MICROSD_128GB", "記憶卡報價"),
+    # 晶粒現貨（DRAM Spot Price）
+    "DDR5 16Gb (2Gx8) 4800/5600": ("DRAMEX_DDR5_16GB", "晶粒現貨", "USD"),
+    "DDR5 16Gb (2Gx8) eTT": ("DRAMEX_DDR5_16GB_ETT", "晶粒現貨", "USD"),
+    "DDR4 16Gb (2Gx8) 3200": ("DRAMEX_DDR4_16GB", "晶粒現貨", "USD"),
+    "DDR4 16Gb (2Gx8) eTT": ("DRAMEX_DDR4_16GB_ETT", "晶粒現貨", "USD"),
+    "DDR4 8Gb (1Gx8) 3200": ("DRAMEX_DDR4_8GB", "晶粒現貨", "USD"),
+    "DDR4 8Gb (1Gx8) eTT": ("DRAMEX_DDR4_8GB_ETT", "晶粒現貨", "USD"),
+    "DDR3 4Gb 512Mx8 1600/1866": ("DRAMEX_DDR3_4GB", "晶粒現貨", "USD"),
+    # 模組報價（Module Spot Price）
+    "DDR5 UDIMM 16GB 4800/5600": ("DRAMEX_DDR5_UDIMM_16GB", "模組報價", "USD"),
+    "DDR5 RDIMM 32GB 4800/5600": ("DRAMEX_DDR5_RDIMM_32GB", "模組報價", "USD"),
+    "DDR4 UDIMM 16GB 3200": ("DRAMEX_DDR4_UDIMM_16GB", "模組報價", "USD"),
+    # 閃存現貨（Flash Spot Price）
+    "SLC 2Gb 256MBx8": ("DRAMEX_NAND_SLC_2GB", "閃存現貨", "USD"),
+    "SLC 1Gb 128MBx8": ("DRAMEX_NAND_SLC_1GB", "閃存現貨", "USD"),
+    "MLC 64Gb 8GBx8": ("DRAMEX_NAND_MLC_64GB", "閃存現貨", "USD"),
+    "MLC 32Gb 4GBx8": ("DRAMEX_NAND_MLC_32GB", "閃存現貨", "USD"),
+    # 晶圓現貨（GDDR / Wafer Spot Price）
+    "GDDR5 8Gb": ("DRAMEX_GDDR5_8GB", "晶圓現貨", "USD"),
+    "GDDR6 8Gb": ("DRAMEX_GDDR6_8GB", "晶圓現貨", "USD"),
+    "512Gb TLC": ("DRAMEX_WAFER_512GB_TLC", "晶圓現貨", "USD"),
+    "256Gb TLC": ("DRAMEX_WAFER_256GB_TLC", "晶圓現貨", "USD"),
+    "128Gb TLC": ("DRAMEX_WAFER_128GB_TLC", "晶圓現貨", "USD"),
+    # 記憶卡（Memory Card Price）
+    "MicroSD 16GB": ("DRAMEX_MICROSD_16GB", "記憶卡", "USD"),
+    "MicroSD 32GB": ("DRAMEX_MICROSD_32GB", "記憶卡", "USD"),
+    "MicroSD 64GB": ("DRAMEX_MICROSD_64GB", "記憶卡", "USD"),
+    "MicroSD 128GB": ("DRAMEX_MICROSD_128GB", "記憶卡", "USD"),
 }
 
 def clean_text(s: str) -> str:
@@ -57,6 +55,7 @@ def parse_float(s: str):
 def main():
     os.makedirs("output", exist_ok=True)
     tw_now = datetime.now(timezone(timedelta(hours=8)))
+    date_str = tw_now.strftime("%Y-%m-%d")
 
     resp = requests.get(URL, headers=HEADERS, timeout=25)
     resp.raise_for_status()
@@ -71,9 +70,7 @@ def main():
             continue
 
         item_name = cols[0]
-        if item_name not in SKU_MAP:
-            continue
-        if item_name in seen:
+        if item_name not in SKU_MAP or item_name in seen:
             continue
 
         high_val = parse_float(cols[1])
@@ -86,17 +83,20 @@ def main():
         if sess_avg is None:
             continue
 
-        sku_id, category = SKU_MAP[item_name]
+        sku_code, category, unit = SKU_MAP[item_name]
         items.append({
-            "id": sku_id,
-            "name": item_name,
+            "sku": sku_code,
+            "label": item_name,
             "category": category,
+            "unit": unit,
+            "avg": sess_avg,
             "high": high_val,
             "low": low_val,
             "sessionHigh": sess_high,
             "sessionLow": sess_low,
-            "price": sess_avg,
             "changePct": change_pct,
+            "date": date_str,
+            "source": "dramexchange",
         })
         seen.add(item_name)
 
@@ -104,9 +104,10 @@ def main():
         raise RuntimeError("未比對到任何 SKU 報價列")
 
     output = {
-        "source": "DRAMeXchange",
+        "source": "dramexchange",
         "url": URL,
         "fetchedAt": tw_now.strftime("%Y-%m-%d %H:%M:%S"),
+        "date": date_str,
         "count": len(items),
         "items": items,
     }
