@@ -1,0 +1,261 @@
+{
+  "source": "DRAMeXchange",
+  "url": "https://www.dramexchange.com/",
+  "fetchedAt": "2026-12-27 21:02:33",
+  "count": 23,
+  "items": [
+    {
+      "id": "DRAMEX_DDR5_16GB",
+      "name": "DDR5 16Gb (2Gx8) 4800/5600",
+      "category": "DRAM現貨",
+      "high": 62.0,
+      "low": 34.5,
+      "sessionHigh": 62.0,
+      "sessionLow": 34.5,
+      "price": 49.167,
+      "changePct": -0.67
+    },
+    {
+      "id": "DRAMEX_DDR5_16GB_ETT",
+      "name": "DDR5 16Gb (2Gx8) eTT",
+      "category": "DRAM現貨",
+      "high": 31.5,
+      "low": 28.4,
+      "sessionHigh": 31.5,
+      "sessionLow": 28.4,
+      "price": 29.75,
+      "changePct": -0.5
+    },
+    {
+      "id": "DRAMEX_DDR4_16GB",
+      "name": "DDR4 16Gb (2Gx8) 3200",
+      "category": "DRAM現貨",
+      "high": 93.0,
+      "low": 36.5,
+      "sessionHigh": 93.0,
+      "sessionLow": 36.5,
+      "price": 64.875,
+      "changePct": -0.95
+    },
+    {
+      "id": "DRAMEX_DDR4_16GB_ETT",
+      "name": "DDR4 16Gb (2Gx8) eTT",
+      "category": "DRAM現貨",
+      "high": 10.5,
+      "low": 9.4,
+      "sessionHigh": 10.5,
+      "sessionLow": 9.4,
+      "price": 10.1,
+      "changePct": -0.98
+    },
+    {
+      "id": "DRAMEX_DDR4_8GB",
+      "name": "DDR4 8Gb (1Gx8) 3200",
+      "category": "DRAM現貨",
+      "high": 60.0,
+      "low": 23.5,
+      "sessionHigh": 60.0,
+      "sessionLow": 23.5,
+      "price": 38.1,
+      "changePct": -0.52
+    },
+    {
+      "id": "DRAMEX_DDR4_8GB_ETT",
+      "name": "DDR4 8Gb (1Gx8) eTT",
+      "category": "DRAM現貨",
+      "high": 4.45,
+      "low": 4.0,
+      "sessionHigh": 4.45,
+      "sessionLow": 4.0,
+      "price": 4.236,
+      "changePct": -1.03
+    },
+    {
+      "id": "DRAMEX_DDR3_4GB",
+      "name": "DDR3 4Gb 512Mx8 1600/1866",
+      "category": "DRAM現貨",
+      "high": 23.4,
+      "low": 9.1,
+      "sessionHigh": 23.4,
+      "sessionLow": 9.1,
+      "price": 13.849,
+      "changePct": 0.0
+    },
+    {
+      "id": "DRAMEX_DDR5_UDIMM_16GB",
+      "name": "DDR5 UDIMM 16GB 4800/5600",
+      "category": "模組報價",
+      "high": 278.0,
+      "low": 225.0,
+      "sessionHigh": 278.0,
+      "sessionLow": 225.0,
+      "price": 243.6,
+      "changePct": -0.03
+    },
+    {
+      "id": "DRAMEX_DDR5_RDIMM_32GB",
+      "name": "DDR5 RDIMM 32GB 4800/5600",
+      "category": "模組報價",
+      "high": 1400.0,
+      "low": 1150.0,
+      "sessionHigh": 1400.0,
+      "sessionLow": 1150.0,
+      "price": 1320.0,
+      "changePct": -3.3
+    },
+    {
+      "id": "DRAMEX_DDR4_UDIMM_16GB",
+      "name": "DDR4 UDIMM 16GB 3200",
+      "category": "模組報價",
+      "high": 178.0,
+      "low": 151.0,
+      "sessionHigh": 178.0,
+      "sessionLow": 151.0,
+      "price": 162.05,
+      "changePct": -0.19
+    },
+    {
+      "id": "DRAMEX_NAND_SLC_2GB",
+      "name": "SLC 2Gb 256MBx8",
+      "category": "NAND現貨",
+      "high": 4.75,
+      "low": 4.4,
+      "sessionHigh": 4.75,
+      "sessionLow": 4.4,
+      "price": 4.588,
+      "changePct": -0.04
+    },
+    {
+      "id": "DRAMEX_NAND_SLC_1GB",
+      "name": "SLC 1Gb 128MBx8",
+      "category": "NAND現貨",
+      "high": 3.65,
+      "low": 2.8,
+      "sessionHigh": 3.65,
+      "sessionLow": 2.8,
+      "price": 3.335,
+      "changePct": -0.09
+    },
+    {
+      "id": "DRAMEX_NAND_MLC_64GB",
+      "name": "MLC 64Gb 8GBx8",
+      "category": "NAND現貨",
+      "high": 55.0,
+      "low": 42.8,
+      "sessionHigh": 55.0,
+      "sessionLow": 42.8,
+      "price": 45.333,
+      "changePct": 0.55
+    },
+    {
+      "id": "DRAMEX_NAND_MLC_32GB",
+      "name": "MLC 32Gb 4GBx8",
+      "category": "NAND現貨",
+      "high": 24.0,
+      "low": 20.65,
+      "sessionHigh": 24.0,
+      "sessionLow": 20.65,
+      "price": 21.283,
+      "changePct": 0.39
+    },
+    {
+      "id": "DRAMEX_GDDR5_8GB",
+      "name": "GDDR5 8Gb",
+      "category": "GDDR現貨",
+      "high": 17.5,
+      "low": 10.5,
+      "sessionHigh": 17.5,
+      "sessionLow": 10.5,
+      "price": 12.382,
+      "changePct": 0.37
+    },
+    {
+      "id": "DRAMEX_GDDR6_8GB",
+      "name": "GDDR6 8Gb",
+      "category": "GDDR現貨",
+      "high": 18.0,
+      "low": 10.8,
+      "sessionHigh": 18.0,
+      "sessionLow": 10.8,
+      "price": 12.683,
+      "changePct": 0.78
+    },
+    {
+      "id": "DRAMEX_WAFER_512GB_TLC",
+      "name": "512Gb TLC",
+      "category": "Wafer現貨",
+      "high": 14.0,
+      "low": 7.5,
+      "sessionHigh": 14.0,
+      "sessionLow": 7.5,
+      "price": 9.375,
+      "changePct": -6.89
+    },
+    {
+      "id": "DRAMEX_WAFER_256GB_TLC",
+      "name": "256Gb TLC",
+      "category": "Wafer現貨",
+      "high": 14.0,
+      "low": 7.5,
+      "sessionHigh": 14.0,
+      "sessionLow": 7.5,
+      "price": 11.571,
+      "changePct": -8.86
+    },
+    {
+      "id": "DRAMEX_WAFER_128GB_TLC",
+      "name": "128Gb TLC",
+      "category": "Wafer現貨",
+      "high": 15.0,
+      "low": 8.0,
+      "sessionHigh": 15.0,
+      "sessionLow": 8.0,
+      "price": 9.967,
+      "changePct": 0.0
+    },
+    {
+      "id": "DRAMEX_MICROSD_16GB",
+      "name": "MicroSD 16GB",
+      "category": "記憶卡報價",
+      "high": 2.4,
+      "low": 1.7,
+      "sessionHigh": 2.4,
+      "sessionLow": 1.7,
+      "price": 2.05,
+      "changePct": -3.98
+    },
+    {
+      "id": "DRAMEX_MICROSD_32GB",
+      "name": "MicroSD 32GB",
+      "category": "記憶卡報價",
+      "high": 4.1,
+      "low": 2.1,
+      "sessionHigh": 4.1,
+      "sessionLow": 2.1,
+      "price": 2.8,
+      "changePct": -6.67
+    },
+    {
+      "id": "DRAMEX_MICROSD_64GB",
+      "name": "MicroSD 64GB",
+      "category": "記憶卡報價",
+      "high": 5.7,
+      "low": 3.6,
+      "sessionHigh": 5.7,
+      "sessionLow": 3.6,
+      "price": 4.05,
+      "changePct": -8.99
+    },
+    {
+      "id": "DRAMEX_MICROSD_128GB",
+      "name": "MicroSD 128GB",
+      "category": "記憶卡報價",
+      "high": 10.5,
+      "low": 7.4,
+      "sessionHigh": 10.5,
+      "sessionLow": 7.4,
+      "price": 8.65,
+      "changePct": -2.81
+    }
+  ]
+}
