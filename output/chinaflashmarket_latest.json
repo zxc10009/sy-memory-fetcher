@@ -1,8 +1,8 @@
 {
   "source": "chinaflashmarket",
-  "fetchedAt": "2026-12-28 20:08:12",
+  "fetchedAt": "2026-12-28 20:10:48",
   "date": "2026-12-22",
-  "count": 1,
+  "count": 2,
   "items": [
     {
       "sku": "DRAMEX_LPDDR4X_64GB",
@@ -266,6 +266,272 @@
           "changePct": 0.0,
           "unit": "USD",
           "sku": "DRAMEX_LPDDR4X_64GB",
+          "source": "chinaflashmarket"
+        }
+      ]
+    },
+    {
+      "sku": "DRAMEX_LPDDR5X_128GB",
+      "label": "LPDDR5X 128Gb",
+      "category": "行動記憶體",
+      "unit": "USD",
+      "avg": 235.0,
+      "high": 240.0,
+      "low": 230.0,
+      "prevAvg": 235.0,
+      "changeVal": 0.0,
+      "changePct": 0.0,
+      "date": "2026-12-22",
+      "source": "chinaflashmarket",
+      "url": "https://www.chinaflashmarket.com/price/ews/100324",
+      "historyPoints": [
+        {
+          "date": "2026-06-30",
+          "avg": 235.0,
+          "low": 230.0,
+          "high": 240.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR5X_128GB",
+          "source": "chinaflashmarket"
+        },
+        {
+          "date": "2026-07-07",
+          "avg": 235.0,
+          "low": 230.0,
+          "high": 240.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR5X_128GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-07-14",
+          "avg": 235.0,
+          "low": 230.0,
+          "high": 240.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR5X_128GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-07-21",
+          "avg": 235.0,
+          "low": 230.0,
+          "high": 240.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR5X_128GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-07-28",
+          "avg": 235.0,
+          "low": 230.0,
+          "high": 240.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR5X_128GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-08-04",
+          "avg": 235.0,
+          "low": 230.0,
+          "high": 240.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR5X_128GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-08-11",
+          "avg": 235.0,
+          "low": 230.0,
+          "high": 240.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR5X_128GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-08-18",
+          "avg": 235.0,
+          "low": 230.0,
+          "high": 240.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR5X_128GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-08-25",
+          "avg": 235.0,
+          "low": 230.0,
+          "high": 240.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR5X_128GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-09-01",
+          "avg": 235.0,
+          "low": 230.0,
+          "high": 240.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR5X_128GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-09-08",
+          "avg": 235.0,
+          "low": 230.0,
+          "high": 240.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR5X_128GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-09-15",
+          "avg": 235.0,
+          "low": 230.0,
+          "high": 240.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR5X_128GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-09-22",
+          "avg": 235.0,
+          "low": 230.0,
+          "high": 240.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR5X_128GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-09-29",
+          "avg": 235.0,
+          "low": 230.0,
+          "high": 240.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR5X_128GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-10-13",
+          "avg": 235.0,
+          "low": 230.0,
+          "high": 240.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR5X_128GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-10-20",
+          "avg": 235.0,
+          "low": 230.0,
+          "high": 240.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR5X_128GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-10-27",
+          "avg": 235.0,
+          "low": 230.0,
+          "high": 240.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR5X_128GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-11-03",
+          "avg": 235.0,
+          "low": 230.0,
+          "high": 240.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR5X_128GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-11-10",
+          "avg": 235.0,
+          "low": 230.0,
+          "high": 240.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR5X_128GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-11-17",
+          "avg": 235.0,
+          "low": 230.0,
+          "high": 240.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR5X_128GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-11-24",
+          "avg": 235.0,
+          "low": 230.0,
+          "high": 240.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR5X_128GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-12-01",
+          "avg": 235.0,
+          "low": 230.0,
+          "high": 240.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR5X_128GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-12-08",
+          "avg": 235.0,
+          "low": 230.0,
+          "high": 240.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR5X_128GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-12-15",
+          "avg": 235.0,
+          "low": 230.0,
+          "high": 240.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR5X_128GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-12-22",
+          "avg": 235.0,
+          "low": 230.0,
+          "high": 240.0,
+          "changePct": 0.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR5X_128GB",
           "source": "chinaflashmarket"
         }
       ]
