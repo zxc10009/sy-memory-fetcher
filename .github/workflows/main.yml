@@ -62,7 +62,7 @@ jobs:
         continue-on-error: true
         env:
           CFM_JSON_PATH: output/chinaflashmarket_latest.json
-          CFM_MIN_EXPECTED_ITEMS: "1"
+          CFM_MIN_EXPECTED_ITEMS: "2"
         run: python scripts/fetch_chinaflashmarket.py
 
       - name: Sync ChinaFlashMarket quotes to Firestore
@@ -76,7 +76,7 @@ jobs:
           FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
           FIREBASE_DATABASE_ID: ${{ vars.FIREBASE_DATABASE_ID }}
           DRAMEX_JSON_PATH: output/chinaflashmarket_latest.json
-          MIN_EXPECTED_ITEMS: "1"
+          MIN_EXPECTED_ITEMS: "2"
           PRUNE_DATES: ${{ inputs.prune_dates || '' }}
         run: python scripts/sync_firestore.py
 

@@ -361,6 +361,11 @@ class TestFetchChinaFlashMarket(unittest.TestCase):
         self.assertEqual(item["historyPoints"][1]["changePct"], -2.33)
         self.assertEqual(item["historyPoints"][2]["changePct"], 0.0)
 
+    def test_cfm_products_config_contains_expected_skus(self):
+        skus = [p["sku"] for p in cfm_fetcher.CFM_PRODUCTS]
+        self.assertIn("DRAMEX_LPDDR4X_64GB", skus)
+        self.assertIn("DRAMEX_LPDDR5X_128GB", skus)
+
     def test_failed_cfm_fetch_preserves_existing_json(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             out_path = os.path.join(tmpdir, "chinaflashmarket_latest.json")

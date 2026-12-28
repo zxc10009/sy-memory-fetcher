@@ -23,6 +23,15 @@ CFM_PRODUCTS = [
         "unit": "USD",
         "source": "chinaflashmarket",
     },
+    {
+        "id": "100324",
+        "url": "https://www.chinaflashmarket.com/price/ews/100324",
+        "sku": "DRAMEX_LPDDR5X_128GB",
+        "label": "LPDDR5X 128Gb",
+        "category": "行動記憶體",
+        "unit": "USD",
+        "source": "chinaflashmarket",
+    },
 ]
 
 
@@ -191,7 +200,9 @@ def main():
     tw_now = datetime.now(timezone(timedelta(hours=8)))
 
     items = []
-    for cfg in CFM_PRODUCTS:
+    for idx, cfg in enumerate(CFM_PRODUCTS):
+        if idx > 0:
+            time.sleep(0.5)
         html = fetch_html(cfg["url"])
         items.append(parse_cfm_product(html, cfg))
 
