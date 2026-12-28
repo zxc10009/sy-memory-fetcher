@@ -1,11 +1,11 @@
 {
   "source": "chinaflashmarket",
-  "fetchedAt": "2026-12-28 20:10:48",
+  "fetchedAt": "2026-12-28 20:18:23",
   "date": "2026-12-22",
   "count": 2,
   "items": [
     {
-      "sku": "DRAMEX_LPDDR4X_64GB",
+      "sku": "CFM_LPDDR4X_64GB",
       "label": "LPDDR4X 64Gb",
       "category": "行動記憶體",
       "unit": "USD",
@@ -25,7 +25,7 @@
           "low": 99.0,
           "high": 103.0,
           "unit": "USD",
-          "sku": "DRAMEX_LPDDR4X_64GB",
+          "sku": "CFM_LPDDR4X_64GB",
           "source": "chinaflashmarket"
         },
         {
@@ -34,7 +34,7 @@
           "low": 99.0,
           "high": 103.0,
           "unit": "USD",
-          "sku": "DRAMEX_LPDDR4X_64GB",
+          "sku": "CFM_LPDDR4X_64GB",
           "source": "chinaflashmarket",
           "changePct": 0.0
         },
@@ -44,7 +44,7 @@
           "low": 96.0,
           "high": 100.0,
           "unit": "USD",
-          "sku": "DRAMEX_LPDDR4X_64GB",
+          "sku": "CFM_LPDDR4X_64GB",
           "source": "chinaflashmarket",
           "changePct": -2.97
         },
@@ -54,7 +54,7 @@
           "low": 96.0,
           "high": 100.0,
           "unit": "USD",
-          "sku": "DRAMEX_LPDDR4X_64GB",
+          "sku": "CFM_LPDDR4X_64GB",
           "source": "chinaflashmarket",
           "changePct": 0.0
         },
@@ -64,7 +64,7 @@
           "low": 96.0,
           "high": 100.0,
           "unit": "USD",
-          "sku": "DRAMEX_LPDDR4X_64GB",
+          "sku": "CFM_LPDDR4X_64GB",
           "source": "chinaflashmarket",
           "changePct": 0.0
         },
@@ -74,7 +74,7 @@
           "low": 96.0,
           "high": 100.0,
           "unit": "USD",
-          "sku": "DRAMEX_LPDDR4X_64GB",
+          "sku": "CFM_LPDDR4X_64GB",
           "source": "chinaflashmarket",
           "changePct": 0.0
         },
@@ -84,7 +84,7 @@
           "low": 96.0,
           "high": 100.0,
           "unit": "USD",
-          "sku": "DRAMEX_LPDDR4X_64GB",
+          "sku": "CFM_LPDDR4X_64GB",
           "source": "chinaflashmarket",
           "changePct": 0.0
         },
@@ -94,7 +94,7 @@
           "low": 96.0,
           "high": 100.0,
           "unit": "USD",
-          "sku": "DRAMEX_LPDDR4X_64GB",
+          "sku": "CFM_LPDDR4X_64GB",
           "source": "chinaflashmarket",
           "changePct": 0.0
         },
@@ -104,7 +104,7 @@
           "low": 94.0,
           "high": 98.0,
           "unit": "USD",
-          "sku": "DRAMEX_LPDDR4X_64GB",
+          "sku": "CFM_LPDDR4X_64GB",
           "source": "chinaflashmarket",
           "changePct": -2.04
         },
@@ -114,7 +114,7 @@
           "low": 94.0,
           "high": 98.0,
           "unit": "USD",
-          "sku": "DRAMEX_LPDDR4X_64GB",
+          "sku": "CFM_LPDDR4X_64GB",
           "source": "chinaflashmarket",
           "changePct": 0.0
         },
@@ -124,7 +124,7 @@
           "low": 91.0,
           "high": 95.0,
           "unit": "USD",
-          "sku": "DRAMEX_LPDDR4X_64GB",
+          "sku": "CFM_LPDDR4X_64GB",
           "source": "chinaflashmarket",
           "changePct": -3.12
         },
@@ -134,7 +134,7 @@
           "low": 91.0,
           "high": 95.0,
           "unit": "USD",
-          "sku": "DRAMEX_LPDDR4X_64GB",
+          "sku": "CFM_LPDDR4X_64GB",
           "source": "chinaflashmarket",
           "changePct": 0.0
         },
@@ -144,7 +144,7 @@
           "low": 91.0,
           "high": 95.0,
           "unit": "USD",
-          "sku": "DRAMEX_LPDDR4X_64GB",
+          "sku": "CFM_LPDDR4X_64GB",
           "source": "chinaflashmarket",
           "changePct": 0.0
         },
@@ -154,7 +154,7 @@
           "low": 91.0,
           "high": 95.0,
           "unit": "USD",
-          "sku": "DRAMEX_LPDDR4X_64GB",
+          "sku": "CFM_LPDDR4X_64GB",
           "source": "chinaflashmarket",
           "changePct": 0.0
         },
@@ -164,7 +164,7 @@
           "low": 91.0,
           "high": 95.0,
           "unit": "USD",
-          "sku": "DRAMEX_LPDDR4X_64GB",
+          "sku": "CFM_LPDDR4X_64GB",
           "source": "chinaflashmarket",
           "changePct": 0.0
         },
@@ -174,7 +174,7 @@
           "low": 88.0,
           "high": 92.0,
           "unit": "USD",
-          "sku": "DRAMEX_LPDDR4X_64GB",
+          "sku": "CFM_LPDDR4X_64GB",
           "source": "chinaflashmarket",
           "changePct": -3.23
         },
@@ -184,7 +184,7 @@
           "low": 88.0,
           "high": 92.0,
           "unit": "USD",
-          "sku": "DRAMEX_LPDDR4X_64GB",
+          "sku": "CFM_LPDDR4X_64GB",
           "source": "chinaflashmarket",
           "changePct": 0.0
         },
@@ -194,7 +194,7 @@
           "low": 88.0,
           "high": 92.0,
           "unit": "USD",
-          "sku": "DRAMEX_LPDDR4X_64GB",
+          "sku": "CFM_LPDDR4X_64GB",
           "source": "chinaflashmarket",
           "changePct": 0.0
         },
@@ -204,7 +204,7 @@
           "low": 88.0,
           "high": 92.0,
           "unit": "USD",
-          "sku": "DRAMEX_LPDDR4X_64GB",
+          "sku": "CFM_LPDDR4X_64GB",
           "source": "chinaflashmarket",
           "changePct": 0.0
         },
@@ -214,7 +214,7 @@
           "low": 86.0,
           "high": 90.0,
           "unit": "USD",
-          "sku": "DRAMEX_LPDDR4X_64GB",
+          "sku": "CFM_LPDDR4X_64GB",
           "source": "chinaflashmarket",
           "changePct": -2.22
         },
@@ -224,7 +224,7 @@
           "low": 86.0,
           "high": 90.0,
           "unit": "USD",
-          "sku": "DRAMEX_LPDDR4X_64GB",
+          "sku": "CFM_LPDDR4X_64GB",
           "source": "chinaflashmarket",
           "changePct": 0.0
         },
@@ -234,7 +234,7 @@
           "low": 84.0,
           "high": 88.0,
           "unit": "USD",
-          "sku": "DRAMEX_LPDDR4X_64GB",
+          "sku": "CFM_LPDDR4X_64GB",
           "source": "chinaflashmarket",
           "changePct": -2.27
         },
@@ -244,7 +244,7 @@
           "low": 84.0,
           "high": 88.0,
           "unit": "USD",
-          "sku": "DRAMEX_LPDDR4X_64GB",
+          "sku": "CFM_LPDDR4X_64GB",
           "source": "chinaflashmarket",
           "changePct": 0.0
         },
@@ -254,7 +254,7 @@
           "low": 82.0,
           "high": 86.0,
           "unit": "USD",
-          "sku": "DRAMEX_LPDDR4X_64GB",
+          "sku": "CFM_LPDDR4X_64GB",
           "source": "chinaflashmarket",
           "changePct": -2.33
         },
@@ -265,7 +265,7 @@
           "high": 86.0,
           "changePct": 0.0,
           "unit": "USD",
-          "sku": "DRAMEX_LPDDR4X_64GB",
+          "sku": "CFM_LPDDR4X_64GB",
           "source": "chinaflashmarket"
         }
       ]
