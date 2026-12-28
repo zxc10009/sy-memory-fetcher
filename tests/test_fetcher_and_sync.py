@@ -365,6 +365,54 @@ class TestFetchChinaFlashMarket(unittest.TestCase):
         skus = [p["sku"] for p in cfm_fetcher.CFM_PRODUCTS]
         self.assertIn("CFM_LPDDR4X_64GB", skus)
         self.assertIn("DRAMEX_LPDDR5X_128GB", skus)
+        idx_skus = [i["sku"] for i in cfm_fetcher.CFM_INDICES]
+        self.assertEqual(idx_skus, ["CFM_NAND_INDEX", "CFM_DRAM_INDEX"])
+
+    def test_resolve_mmdd_dates_handles_year_rollover(self):
+        dates = cfm_fetcher.resolve_mmdd_dates(["12-15", "12-22", "12-29", "01-05"], "2027-01-05")
+        self.assertEqual(dates, ["2026-12-15", "2026-12-22", "2026-12-29", "2027-01-05"])
+
+    def test_parse_cfm_indices_rounds_to_integers_and_keeps_history(self):
+        sample_index_html = """
+        <html><body>
+          <div id="index-type1">
+            <div class="index-info">
+              <ul>
+                <li>当前指数: <span><b>2435</b> -0.98%</span></li>
+                <li class="time"><span>2026-12-22</span></li>
+              </ul>
+            </div>
+          </div>
+          <div id="index-type2">
+            <div class="index-info">
+              <ul>
+                <li>当前指数: <span><b>4448</b> 0%</span></li>
+                <li class="time"><span>2026-12-22</span></li>
+              </ul>
+            </div>
+          </div>
+          <script>
+            var data = [{"date":"12-15","index":2458.57},{"date":"12-22","index":2434.73}];
+            var data1 = [{"date":"12-15","index":4447.74},{"date":"12-22","index":4447.74}];
+          </script>
+        </body></html>
+        """
+        items = cfm_fetcher.parse_cfm_indices(sample_index_html)
+        self.assertEqual(len(items), 2)
+        nand, dram = items
+        self.assertEqual(nand["sku"], "CFM_NAND_INDEX")
+        self.assertEqual(nand["avg"], 2435)
+        self.assertIsInstance(nand["avg"], int)
+        self.assertEqual(nand["changePct"], -0.98)
+        self.assertEqual(nand["unit"], "pt")
+        self.assertEqual([p["avg"] for p in nand["historyPoints"]], [2459, 2435])
+        self.assertEqual([p["date"] for p in nand["historyPoints"]], ["2026-12-15", "2026-12-22"])
+
+        self.assertEqual(dram["sku"], "CFM_DRAM_INDEX")
+        self.assertEqual(dram["avg"], 4448)
+        self.assertIsInstance(dram["avg"], int)
+        self.assertEqual(dram["changePct"], 0.0)
+        self.assertEqual([p["avg"] for p in dram["historyPoints"]], [4448, 4448])
 
     def test_prune_skus_removes_duplicate_from_history_and_daily(self):
         session = MagicMock()

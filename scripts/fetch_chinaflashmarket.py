@@ -34,6 +34,28 @@ CFM_PRODUCTS = [
     },
 ]
 
+CFM_INDEX_URL = "https://www.chinaflashmarket.com/price"
+CFM_INDICES = [
+    {
+        "pane_id": "index-type1",
+        "js_var": "data",
+        "sku": "CFM_NAND_INDEX",
+        "label": "NAND 價格指數",
+        "category": "價格指數",
+        "unit": "pt",
+        "source": "chinaflashmarket",
+    },
+    {
+        "pane_id": "index-type2",
+        "js_var": "data1",
+        "sku": "CFM_DRAM_INDEX",
+        "label": "DRAM 價格指數",
+        "category": "價格指數",
+        "unit": "pt",
+        "source": "chinaflashmarket",
+    },
+]
+
 
 def clean_text(s: str) -> str:
     return re.sub(r"\s+", " ", s or "").strip()
@@ -65,6 +87,36 @@ def fetch_html(url: str, retries: int = 3, timeout: int = 25, backoff: float = 2
                 print(f"CFM 抓取失敗 (第 {attempt}/{retries} 次)：{exc}，{sleep_sec:.1f} 秒後重試...")
                 time.sleep(sleep_sec)
     raise RuntimeError(f"連續 {retries} 次抓取 {url} 失敗：{last_err}") from last_err
+
+
+def resolve_mmdd_dates(mmdd_list: list, latest_full_date: str) -> list:
+    """將圖表中的 MM-DD 日期序列依最新完整日期（YYYY-MM-DD）由後往前反推正確年份（處理跨年）。"""
+    latest_dt = datetime.strptime(latest_full_date, "%Y-%m-%d")
+    year = latest_dt.year
+    prev_month = None
+    resolved_rev = []
+
+    for raw in reversed(mmdd_list):
+        m = re.fullmatch(r"(\d{1,2})-(\d{1,2})", clean_text(raw))
+        if not m:
+            resolved_rev.append(None)
+            continue
+        month, day = int(m.group(1)), int(m.group(2))
+        if prev_month is None:
+            # 若最後一點月份大於 latest_dt.month（例如 latest 是 1 月、最後一點是 12 月），退回前一年
+            if month > latest_dt.month:
+                year -= 1
+        elif month > prev_month:
+            # 由後往前走時月份反而變大，代表跨回了前一年
+            year -= 1
+        prev_month = month
+        try:
+            resolved_rev.append(datetime(year, month, day).strftime("%Y-%m-%d"))
+        except ValueError:
+            resolved_rev.append(None)
+
+    resolved_rev.reverse()
+    return resolved_rev
 
 
 def parse_cfm_product(html: str, product_cfg: dict) -> dict:
@@ -171,6 +223,96 @@ def parse_cfm_product(html: str, product_cfg: dict) -> dict:
     }
 
 
+def parse_cfm_indices(html: str, index_configs: list = None, url: str = CFM_INDEX_URL) -> list:
+    """解析 https://www.chinaflashmarket.com/price 的 NAND 與 DRAM 價格指數（以整數保存，含歷史走勢）。"""
+    configs = index_configs if index_configs is not None else CFM_INDICES
+    soup = BeautifulSoup(html, "html.parser")
+    results = []
+
+    for cfg in configs:
+        pane = soup.select_one(f"#{cfg['pane_id']}")
+        if not pane:
+            raise RuntimeError(f"找不到 CFM 指數區塊 #{cfg['pane_id']} ({cfg['sku']})")
+
+        b_el = pane.select_one(".index-info b")
+        header_val = parse_float(b_el.get_text(" ", strip=True)) if b_el else None
+
+        time_el = pane.select_one(".index-info .time span")
+        time_txt = clean_text(time_el.get_text(" ", strip=True)) if time_el else ""
+        date_match = re.search(r"(\d{4}-\d{2}-\d{2})", time_txt)
+        if not date_match:
+            raise RuntimeError(f"無法解析 {cfg['sku']} 更新日期：{time_txt!r}")
+        quote_date = date_match.group(1)
+
+        info_text = clean_text(pane.select_one(".index-info").get_text(" ", strip=True))
+        pct_match = re.search(r"([+-]?\d+(?:\.\d+)?)\s*%", info_text)
+        change_pct = float(pct_match.group(1)) if pct_match else None
+
+        # 解析嵌入的圖表陣列 var data = [...] / var data1 = [...]
+        js_match = re.search(rf"\bvar\s+{re.escape(cfg['js_var'])}\s*=\s*(\[.*?\])\s*;", html, re.DOTALL)
+        history_map = {}
+        raw_prev = None
+        if js_match:
+            raw_series = json.loads(js_match.group(1))
+            mmdd_list = [str(row.get("date") or "") for row in raw_series]
+            full_dates = resolve_mmdd_dates(mmdd_list, quote_date)
+            for row, full_d in zip(raw_series, full_dates):
+                raw_idx = parse_float(str(row.get("index")))
+                if not full_d or raw_idx is None or raw_idx <= 0:
+                    continue
+                int_val = int(round(raw_idx))
+                pt_chg = None
+                if raw_prev is not None and raw_prev > 0:
+                    pt_chg = round((raw_idx - raw_prev) / raw_prev * 100.0, 2)
+                history_map[full_d] = {
+                    "date": full_d,
+                    "avg": int_val,
+                    "low": None,
+                    "high": None,
+                    "changePct": pt_chg,
+                    "unit": cfg["unit"],
+                    "sku": cfg["sku"],
+                    "source": cfg["source"],
+                }
+                raw_prev = raw_idx
+
+        if header_val is not None and header_val > 0:
+            latest_int = int(round(header_val))
+        elif quote_date in history_map:
+            latest_int = history_map[quote_date]["avg"]
+        else:
+            raise RuntimeError(f"無法解析 {cfg['sku']} 的有效指數值")
+
+        history_map[quote_date] = {
+            "date": quote_date,
+            "avg": latest_int,
+            "low": None,
+            "high": None,
+            "changePct": change_pct if change_pct is not None else history_map.get(quote_date, {}).get("changePct"),
+            "unit": cfg["unit"],
+            "sku": cfg["sku"],
+            "source": cfg["source"],
+        }
+
+        history_points = [history_map[d] for d in sorted(history_map.keys())]
+        results.append({
+            "sku": cfg["sku"],
+            "label": cfg["label"],
+            "category": cfg["category"],
+            "unit": cfg["unit"],
+            "avg": latest_int,
+            "high": None,
+            "low": None,
+            "changePct": history_map[quote_date]["changePct"],
+            "date": quote_date,
+            "source": cfg["source"],
+            "url": url,
+            "historyPoints": history_points,
+        })
+
+    return results
+
+
 def write_json_atomic(out_path: str, payload: dict) -> None:
     parent = os.path.dirname(out_path)
     if parent:
@@ -196,7 +338,8 @@ def write_json_atomic(out_path: str, payload: dict) -> None:
 
 def main():
     out_path = os.environ.get("CFM_JSON_PATH", "output/chinaflashmarket_latest.json")
-    min_expected = int(os.environ.get("CFM_MIN_EXPECTED_ITEMS", str(len(CFM_PRODUCTS))))
+    default_expected = len(CFM_PRODUCTS) + len(CFM_INDICES)
+    min_expected = int(os.environ.get("CFM_MIN_EXPECTED_ITEMS", str(default_expected)))
     tw_now = datetime.now(timezone(timedelta(hours=8)))
 
     items = []
@@ -205,6 +348,10 @@ def main():
             time.sleep(0.5)
         html = fetch_html(cfg["url"])
         items.append(parse_cfm_product(html, cfg))
+
+    time.sleep(0.5)
+    index_html = fetch_html(CFM_INDEX_URL)
+    items.extend(parse_cfm_indices(index_html))
 
     if len(items) < min_expected:
         raise RuntimeError(
@@ -225,7 +372,7 @@ def main():
         f"{it['sku']}={it['avg']} ({it['date']}, 歷史 {len(it.get('historyPoints') or [])} 筆)"
         for it in items
     )
-    print(f"成功抓取 CFM {len(items)} 筆報價：{summary}，已原子寫入 {out_path}")
+    print(f"成功抓取 CFM {len(items)} 筆報價與指數：{summary}，已原子寫入 {out_path}")
 
 
 if __name__ == "__main__":
