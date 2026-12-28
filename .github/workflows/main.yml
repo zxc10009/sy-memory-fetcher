@@ -10,6 +10,11 @@ on:
         required: false
         default: ""
         type: string
+      prune_skus:
+        description: "選填：需從 Firestore 清理的重複 SKU（逗號分隔，例如 DRAMEX_LPDDR4X_64GB；平常留空）"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -78,6 +83,7 @@ jobs:
           DRAMEX_JSON_PATH: output/chinaflashmarket_latest.json
           MIN_EXPECTED_ITEMS: "2"
           PRUNE_DATES: ${{ inputs.prune_dates || '' }}
+          PRUNE_SKUS: ${{ inputs.prune_skus || '' }}
         run: python scripts/sync_firestore.py
 
       - name: Commit latest JSON

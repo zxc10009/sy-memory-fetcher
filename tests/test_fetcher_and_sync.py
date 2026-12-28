@@ -349,7 +349,7 @@ class TestFetchChinaFlashMarket(unittest.TestCase):
     def test_parse_cfm_product_and_history(self):
         cfg = cfm_fetcher.CFM_PRODUCTS[0]
         item = cfm_fetcher.parse_cfm_product(self.SAMPLE_HTML, cfg)
-        self.assertEqual(item["sku"], "DRAMEX_LPDDR4X_64GB")
+        self.assertEqual(item["sku"], "CFM_LPDDR4X_64GB")
         self.assertEqual(item["category"], "行動記憶體")
         self.assertEqual(item["avg"], 84.0)
         self.assertEqual(item["high"], 86.0)
@@ -363,8 +363,38 @@ class TestFetchChinaFlashMarket(unittest.TestCase):
 
     def test_cfm_products_config_contains_expected_skus(self):
         skus = [p["sku"] for p in cfm_fetcher.CFM_PRODUCTS]
-        self.assertIn("DRAMEX_LPDDR4X_64GB", skus)
+        self.assertIn("CFM_LPDDR4X_64GB", skus)
         self.assertIn("DRAMEX_LPDDR5X_128GB", skus)
+
+    def test_prune_skus_removes_duplicate_from_history_and_daily(self):
+        session = MagicMock()
+        del_resp = MagicMock(status_code=200)
+        daily_get = MagicMock(status_code=200)
+        daily_get.json.return_value = {
+            "fields": {
+                "source": syncer.to_value("chinaflashmarket"),
+                "quotes": syncer.to_value({
+                    "DRAMEX_LPDDR4X_64GB": {"sku": "DRAMEX_LPDDR4X_64GB", "avg": 84.0},
+                    "CFM_LPDDR4X_64GB": {"sku": "CFM_LPDDR4X_64GB", "avg": 84.0},
+                }),
+            }
+        }
+        daily_patch = MagicMock(status_code=200)
+        session.request.side_effect = [del_resp, daily_get, daily_patch]
+
+        items = [{"sku": "CFM_LPDDR4X_64GB", "date": "2026-12-22", "avg": 84.0}]
+        removed = syncer.prune_skus_from_firestore(
+            session, "https://example.test", {}, {"fetchedAt": "2026-12-28 20:20:00"},
+            items, prune_skus={"DRAMEX_LPDDR4X_64GB"},
+        )
+        self.assertEqual(removed, 1)
+        self.assertEqual(session.request.call_args_list[0].args[0], "DELETE")
+        self.assertIn("DRAMEX_LPDDR4X_64GB", session.request.call_args_list[0].args[1])
+        patch_quotes = syncer.from_value(
+            session.request.call_args_list[2].kwargs["json"]["fields"]["quotes"]
+        )
+        self.assertNotIn("DRAMEX_LPDDR4X_64GB", patch_quotes)
+        self.assertIn("CFM_LPDDR4X_64GB", patch_quotes)
 
     def test_failed_cfm_fetch_preserves_existing_json(self):
         with tempfile.TemporaryDirectory() as tmpdir:

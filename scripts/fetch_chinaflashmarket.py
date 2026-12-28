@@ -17,7 +17,7 @@ CFM_PRODUCTS = [
     {
         "id": "100229",
         "url": "https://www.chinaflashmarket.com/price/ews/100229",
-        "sku": "DRAMEX_LPDDR4X_64GB",
+        "sku": "CFM_LPDDR4X_64GB",
         "label": "LPDDR4X 64Gb",
         "category": "行動記憶體",
         "unit": "USD",

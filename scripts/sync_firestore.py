@@ -35,6 +35,7 @@ def load_config() -> dict:
             os.environ.get("MIN_EXPECTED_ITEMS", str(DEFAULT_MIN_EXPECTED_ITEMS))
         ),
         "prune_dates": parse_prune_dates(os.environ.get("PRUNE_DATES", "")),
+        "prune_skus": parse_prune_dates(os.environ.get("PRUNE_SKUS", "")),
     }
 
 
@@ -482,6 +483,100 @@ def sync_daily_snapshot(
     return synced_days
 
 
+def prune_skus_from_firestore(
+    session: requests.Session,
+    base: str,
+    headers: dict,
+    payload: dict,
+    items: list,
+    prune_skus: set,
+) -> int:
+    if not prune_skus:
+        return 0
+
+    active_skus = {str(it["sku"]).strip() for it in items}
+    target_skus = sorted(s for s in prune_skus if s not in active_skus)
+    if not target_skus:
+        return 0
+
+    removed_history = 0
+    for sku in target_skus:
+        doc_url = f"{base}/memory_price_history/{urllib.parse.quote(sku, safe='')}"
+        del_resp = request_with_retry(session, "DELETE", doc_url, headers=headers, timeout=20)
+        if del_resp.status_code == 404:
+            print(f"  SKU 清理：memory_price_history/{sku} 不存在，略過")
+        elif 200 <= del_resp.status_code < 300:
+            print(f"  SKU 清理：已刪除重複文件 memory_price_history/{sku}")
+            removed_history += 1
+        else:
+            raise RuntimeError(
+                f"刪除重複文件 memory_price_history/{sku} 失敗 (HTTP {del_resp.status_code})"
+            )
+
+    dates_to_check = sorted({str(it.get("date") or "").strip() for it in items if it.get("date")})
+    fetched_at = payload.get("fetchedAt") or ""
+    for d in dates_to_check:
+        daily_url = f"{base}/memory_prices_daily/{urllib.parse.quote(d, safe='')}"
+        get_resp = request_with_retry(session, "GET", daily_url, headers=headers, timeout=20)
+        if get_resp.status_code == 404:
+            continue
+        if get_resp.status_code != 200:
+            raise RuntimeError(
+                f"讀取日檔 memory_prices_daily/{d} 進行 SKU 清理失敗 (HTTP {get_resp.status_code})"
+            )
+
+        fields = get_resp.json().get("fields", {})
+        existing_quotes = {}
+        raw_quotes = from_value(fields.get("quotes")) if "quotes" in fields else None
+        if isinstance(raw_quotes, dict):
+            existing_quotes = raw_quotes
+        elif "items" in fields:
+            for entry in from_value(fields.get("items")) or []:
+                if isinstance(entry, dict) and entry.get("sku"):
+                    existing_quotes[str(entry["sku"])] = entry
+
+        removed_in_day = [s for s in target_skus if s in existing_quotes]
+        if not removed_in_day:
+            continue
+
+        remaining = {k: v for k, v in existing_quotes.items() if k not in target_skus}
+        if not remaining:
+            del_resp = request_with_retry(session, "DELETE", daily_url, headers=headers, timeout=20)
+            if not (200 <= del_resp.status_code < 300):
+                raise RuntimeError(
+                    f"刪除空日檔 memory_prices_daily/{d} 失敗 (HTTP {del_resp.status_code})"
+                )
+            print(f"  SKU 清理：已刪除清空後日檔 memory_prices_daily/{d}")
+        else:
+            remaining_items = [remaining[k] for k in sorted(remaining.keys())]
+            doc_fields = {
+                "date": to_value(d),
+                "source": to_value(from_value(fields.get("source")) or "dramexchange"),
+                "updatedAt": to_value(fetched_at),
+                "count": to_value(len(remaining)),
+                "quotes": to_value(remaining),
+                "items": to_value(remaining_items),
+            }
+            patch_resp = request_with_retry(
+                session,
+                "PATCH",
+                daily_url,
+                headers=headers,
+                json={"fields": doc_fields},
+                timeout=20,
+            )
+            if not (200 <= patch_resp.status_code < 300):
+                raise RuntimeError(
+                    f"更新日檔 memory_prices_daily/{d} 移除重複 SKU 失敗 (HTTP {patch_resp.status_code})"
+                )
+            print(
+                f"  SKU 清理：已從 memory_prices_daily/{d} 移除 {removed_in_day}，"
+                f"保留其餘 {len(remaining)} 筆"
+            )
+
+    return removed_history
+
+
 def main():
     cfg = load_config()
     with open(cfg["json_path"], "r", encoding="utf-8") as f:
@@ -506,6 +601,10 @@ def main():
         if cfg["prune_dates"]:
             prune_daily_snapshots(
                 session, base, headers, payload, items, prune_dates=cfg["prune_dates"]
+            )
+        if cfg["prune_skus"]:
+            prune_skus_from_firestore(
+                session, base, headers, payload, items, prune_skus=cfg["prune_skus"]
             )
         synced_days = sync_daily_snapshot(session, base, headers, payload, items)
 
