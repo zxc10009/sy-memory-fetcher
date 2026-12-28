@@ -8,6 +8,7 @@ from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "scripts")))
 
+import fetch_chinaflashmarket as cfm_fetcher
 import fetch_dramexchange as fetcher
 import sync_firestore as syncer
 
@@ -282,6 +283,98 @@ class TestSyncFirestore(unittest.TestCase):
         self.assertIn("HTTP 503", str(ctx.exception))
         methods = [call.args[0] for call in session.request.call_args_list]
         self.assertEqual(set(methods), {"GET"})
+
+    def test_price_history_backfills_history_points(self):
+        session = MagicMock()
+        get_resp = MagicMock(status_code=404)
+        patch_resp = MagicMock(status_code=200)
+        session.request.side_effect = [get_resp, patch_resp]
+
+        items = [{
+            "sku": "DRAMEX_LPDDR4X_64GB",
+            "label": "LPDDR4X 64Gb",
+            "category": "行動記憶體",
+            "unit": "USD",
+            "date": "2026-12-22",
+            "avg": 84.0,
+            "low": 82.0,
+            "high": 86.0,
+            "changePct": 0.0,
+            "source": "chinaflashmarket",
+            "historyPoints": [
+                {"date": "2026-12-08", "avg": 86.0, "low": 84.0, "high": 88.0, "changePct": -2.27},
+                {"date": "2026-12-15", "avg": 84.0, "low": 82.0, "high": 86.0, "changePct": -2.33},
+                {"date": "2026-12-22", "avg": 84.0, "low": 82.0, "high": 86.0, "changePct": 0.0},
+            ],
+        }]
+        updated = syncer.sync_price_history(
+            session, "https://example.test", {}, {"fetchedAt": "2026-12-28 20:10:00"}, items
+        )
+        self.assertEqual(updated, 1)
+        fields = session.request.call_args_list[1].kwargs["json"]["fields"]
+        self.assertEqual(syncer.from_value(fields["source"]), "chinaflashmarket")
+        self.assertEqual(syncer.from_value(fields["category"]), "行動記憶體")
+        self.assertEqual(syncer.from_value(fields["avg"]), 84.0)
+        pts = syncer.from_value(fields["points"])
+        self.assertEqual([p["date"] for p in pts], ["2026-12-08", "2026-12-15", "2026-12-22"])
+
+
+class TestFetchChinaFlashMarket(unittest.TestCase):
+    SAMPLE_HTML = """
+    <html><body>
+      <div class="topprice-info white-box">
+        <h1>LPDDR4X 64Gb</h1>
+        <div class="new-price">
+          <h3><span class="n-price">$84.00</span></h3>
+          <p class="l-gray">2026-12-22 11:00</p>
+        </div>
+        <div class="change">
+          <dl><dt>涨跌额：</dt><dd><span>0.00</span></dd></dl>
+          <dl><dt>涨跌幅：</dt><dd><span>0.00%</span></dd></dl>
+          <dl><dt>上周价：</dt><dd><span>84.00</span></dd></dl>
+          <dl><dt>周高点：</dt><dd><span>86.00</span></dd></dl>
+          <dl><dt>周低点：</dt><dd><span>82.00</span></dd></dl>
+        </div>
+      </div>
+      <table>
+        <tr>
+          <td><i>2026-12-22</i><b>82.00</b><strong>86.00</strong><span>84.00</span></td>
+          <td><i>2026-12-15</i><b>82.00</b><strong>86.00</strong><span>84.00</span></td>
+          <td><i>2026-12-08</i><b>84.00</b><strong>88.00</strong><span>86.00</span></td>
+        </tr>
+      </table>
+    </body></html>
+    """
+
+    def test_parse_cfm_product_and_history(self):
+        cfg = cfm_fetcher.CFM_PRODUCTS[0]
+        item = cfm_fetcher.parse_cfm_product(self.SAMPLE_HTML, cfg)
+        self.assertEqual(item["sku"], "DRAMEX_LPDDR4X_64GB")
+        self.assertEqual(item["category"], "行動記憶體")
+        self.assertEqual(item["avg"], 84.0)
+        self.assertEqual(item["high"], 86.0)
+        self.assertEqual(item["low"], 82.0)
+        self.assertEqual(item["changePct"], 0.0)
+        self.assertEqual(item["date"], "2026-12-22")
+        self.assertEqual(len(item["historyPoints"]), 3)
+        self.assertEqual(item["historyPoints"][0]["date"], "2026-12-08")
+        self.assertEqual(item["historyPoints"][1]["changePct"], -2.33)
+        self.assertEqual(item["historyPoints"][2]["changePct"], 0.0)
+
+    def test_failed_cfm_fetch_preserves_existing_json(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            out_path = os.path.join(tmpdir, "chinaflashmarket_latest.json")
+            original = {"count": 1, "items": [{"sku": "OLD"}]}
+            with open(out_path, "w", encoding="utf-8") as f:
+                json.dump(original, f)
+
+            with patch.dict(os.environ, {"CFM_JSON_PATH": out_path}, clear=False), \
+                 patch.object(cfm_fetcher, "fetch_html", side_effect=RuntimeError("timeout")):
+                with self.assertRaises(RuntimeError):
+                    cfm_fetcher.main()
+
+            with open(out_path, "r", encoding="utf-8") as f:
+                self.assertEqual(json.load(f), original)
 
 
 if __name__ == "__main__":

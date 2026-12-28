@@ -35,41 +35,96 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run fetcher
+      - name: Run DRAMeXchange fetcher
         id: fetcher
+        continue-on-error: true
         env:
           MIN_EXPECTED_ITEMS: "18"
         run: python scripts/fetch_dramexchange.py
 
-      - name: Sync latest quotes to Firestore
+      - name: Sync DRAMeXchange quotes to Firestore
         id: firestore
+        if: steps.fetcher.outcome == 'success'
+        continue-on-error: true
         env:
           FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
           FIREBASE_EMAIL: ${{ secrets.FIREBASE_EMAIL }}
           FIREBASE_PASSWORD: ${{ secrets.FIREBASE_PASSWORD }}
           FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
           FIREBASE_DATABASE_ID: ${{ vars.FIREBASE_DATABASE_ID }}
+          DRAMEX_JSON_PATH: output/dramexchange_latest.json
           MIN_EXPECTED_ITEMS: "18"
+          PRUNE_DATES: ${{ inputs.prune_dates || '' }}
+        run: python scripts/sync_firestore.py
+
+      - name: Run ChinaFlashMarket fetcher
+        id: cfm_fetcher
+        continue-on-error: true
+        env:
+          CFM_JSON_PATH: output/chinaflashmarket_latest.json
+          CFM_MIN_EXPECTED_ITEMS: "1"
+        run: python scripts/fetch_chinaflashmarket.py
+
+      - name: Sync ChinaFlashMarket quotes to Firestore
+        id: cfm_firestore
+        if: steps.cfm_fetcher.outcome == 'success'
+        continue-on-error: true
+        env:
+          FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
+          FIREBASE_EMAIL: ${{ secrets.FIREBASE_EMAIL }}
+          FIREBASE_PASSWORD: ${{ secrets.FIREBASE_PASSWORD }}
+          FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
+          FIREBASE_DATABASE_ID: ${{ vars.FIREBASE_DATABASE_ID }}
+          DRAMEX_JSON_PATH: output/chinaflashmarket_latest.json
+          MIN_EXPECTED_ITEMS: "1"
           PRUNE_DATES: ${{ inputs.prune_dates || '' }}
         run: python scripts/sync_firestore.py
 
       - name: Commit latest JSON
         id: commit_json
+        if: steps.fetcher.outcome == 'success' || steps.cfm_fetcher.outcome == 'success'
+        continue-on-error: true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f output/dramexchange_latest.json
+          if [ -f output/dramexchange_latest.json ]; then git add -f output/dramexchange_latest.json; fi
+          if [ -f output/chinaflashmarket_latest.json ]; then git add -f output/chinaflashmarket_latest.json; fi
           if ! git diff --staged --quiet; then
-            git commit -m "chore: update dramexchange snapshot"
+            git commit -m "chore: update memory price snapshots"
             git pull --rebase origin main
             git push
           fi
 
+      - name: Verify all steps succeeded
+        id: verify_overall
+        env:
+          FETCHER_OUTCOME: ${{ steps.fetcher.outcome }}
+          FIRESTORE_OUTCOME: ${{ steps.firestore.outcome }}
+          CFM_FETCHER_OUTCOME: ${{ steps.cfm_fetcher.outcome }}
+          CFM_FIRESTORE_OUTCOME: ${{ steps.cfm_firestore.outcome }}
+          COMMIT_OUTCOME: ${{ steps.commit_json.outcome }}
+        run: |
+          failed=0
+          for pair in \
+            "Run DRAMeXchange fetcher:$FETCHER_OUTCOME" \
+            "Sync DRAMeXchange quotes to Firestore:$FIRESTORE_OUTCOME" \
+            "Run ChinaFlashMarket fetcher:$CFM_FETCHER_OUTCOME" \
+            "Sync ChinaFlashMarket quotes to Firestore:$CFM_FIRESTORE_OUTCOME" \
+            "Commit latest JSON:$COMMIT_OUTCOME"; do
+            name="${pair%%:*}"
+            status="${pair##*:}"
+            echo "$name => $status"
+            if [ "$status" != "success" ]; then
+              failed=1
+            fi
+          done
+          exit $failed
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dramexchange-quotes
-          path: output/dramexchange_*.json
+          name: memory-price-quotes
+          path: output/*.json
 
       - name: Notify failure via GitHub Issue
         if: failure()
@@ -77,6 +132,8 @@ jobs:
         env:
           FETCHER_OUTCOME: ${{ steps.fetcher.outcome }}
           FIRESTORE_OUTCOME: ${{ steps.firestore.outcome }}
+          CFM_FETCHER_OUTCOME: ${{ steps.cfm_fetcher.outcome }}
+          CFM_FIRESTORE_OUTCOME: ${{ steps.cfm_firestore.outcome }}
           COMMIT_OUTCOME: ${{ steps.commit_json.outcome }}
         with:
           script: |
@@ -94,22 +151,24 @@ jobs:
                   repo,
                   name: label,
                   color: 'd93f0b',
-                  description: 'Automated alert for DRAMeXchange fetch or Firestore sync failures',
+                  description: 'Automated alert for memory price fetch or Firestore sync failures',
                 });
               }
             }
 
             const body = [
-              `## ⚠️ DRAMeXchange 排程執行失敗`,
+              `## ⚠️ 記憶體報價排程執行失敗`,
               `- **時間**：${nowTw}`,
               `- **觸發事件**：\`${context.eventName}\``,
               `- **Run 連結**：${runUrl}`,
               `- **步驟狀態**：`,
-              `  - Run fetcher: \`${process.env.FETCHER_OUTCOME}\``,
-              `  - Sync latest quotes to Firestore: \`${process.env.FIRESTORE_OUTCOME}\``,
+              `  - Run DRAMeXchange fetcher: \`${process.env.FETCHER_OUTCOME}\``,
+              `  - Sync DRAMeXchange quotes to Firestore: \`${process.env.FIRESTORE_OUTCOME}\``,
+              `  - Run ChinaFlashMarket fetcher: \`${process.env.CFM_FETCHER_OUTCOME}\``,
+              `  - Sync ChinaFlashMarket quotes to Firestore: \`${process.env.CFM_FIRESTORE_OUTCOME}\``,
               `  - Commit latest JSON: \`${process.env.COMMIT_OUTCOME}\``,
               ``,
-              `> 本次失敗未覆寫既有 \`output/dramexchange_latest.json\` 或破壞 Firestore 既有歷史資料，請點擊上方 Run 連結檢視詳細錯誤紀錄。`,
+              `> 本次失敗未覆寫失敗來源的既有 JSON 或破壞 Firestore 歷史資料，其餘正常來源仍已獨立完成同步；請點擊上方 Run 連結檢視詳細錯誤紀錄。`,
             ].join('\n');
 
             const { data: openIssues } = await github.rest.issues.listForRepo({
@@ -130,7 +189,7 @@ jobs:
               });
               core.info(`已於既有 Issue #${issueNumber} 新增失敗通知留言`);
             } else {
-              const title = `[Alert] DRAMeXchange 報價抓取/同步失敗 (${nowTw.slice(0, 10)})`;
+              const title = `[Alert] 記憶體報價抓取/同步失敗 (${nowTw.slice(0, 10)})`;
               const { data: created } = await github.rest.issues.create({
                 owner,
                 repo,

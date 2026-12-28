@@ -216,6 +216,29 @@ def sync_price_history(
                 continue
             point_map[p_date] = p
 
+        # 若來源提供歷史點位（例如 CFM 近半年週報），先合併回補歷史，再由最新報價覆蓋當日
+        extra_history = it.get("historyPoints") or []
+        if isinstance(extra_history, list):
+            for hp in extra_history:
+                if not isinstance(hp, dict):
+                    continue
+                hp_date = str(hp.get("date") or "").strip()
+                hp_avg = hp.get("avg")
+                if not hp_date or not isinstance(hp_avg, (int, float)) or hp_avg <= 0:
+                    continue
+                if hp_date in prune_dates and hp_date != date:
+                    continue
+                point_map[hp_date] = {
+                    "date": hp_date,
+                    "avg": hp_avg,
+                    "low": hp.get("low"),
+                    "high": hp.get("high"),
+                    "changePct": hp.get("changePct"),
+                    "unit": hp.get("unit") or it.get("unit", "USD"),
+                    "sku": sku,
+                    "source": str(hp.get("source") or source).strip(),
+                }
+
         point_map[date] = new_point
         merged_points = sorted(point_map.values(), key=lambda x: str(x["date"]))[-365:]
 
@@ -408,8 +431,11 @@ def sync_daily_snapshot(
 
         get_resp = request_with_retry(session, "GET", daily_url, headers=headers, timeout=20)
         existing_quotes = {}
+        existing_doc_source = None
         if get_resp.status_code == 200:
             fields = get_resp.json().get("fields", {})
+            if "source" in fields:
+                existing_doc_source = from_value(fields.get("source"))
             raw_quotes = from_value(fields.get("quotes")) if "quotes" in fields else None
             if isinstance(raw_quotes, dict):
                 existing_quotes = raw_quotes
@@ -429,10 +455,11 @@ def sync_daily_snapshot(
         merged_quotes = dict(existing_quotes)
         merged_quotes.update(new_quotes_map)
         merged_items = [merged_quotes[k] for k in sorted(merged_quotes.keys())]
+        doc_source = existing_doc_source or str(payload.get("source") or "dramexchange")
 
         doc_fields = {
             "date": to_value(date),
-            "source": to_value("dramexchange"),
+            "source": to_value(doc_source),
             "updatedAt": to_value(fetched_at),
             "count": to_value(len(merged_quotes)),
             "quotes": to_value(merged_quotes),
