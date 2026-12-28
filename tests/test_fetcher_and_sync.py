@@ -187,7 +187,9 @@ class TestSyncFirestore(unittest.TestCase):
             "avg": 2.05,
             "low": 1.7,
             "high": 2.4,
+            "changePct": -3.7,
             "date": "2026-12-14",
+            "source": "dramexchange",
         }]
         synced = syncer.sync_daily_snapshot(session, "https://example.test", {}, {"fetchedAt": "2026-12-28 00:00:00"}, items)
         self.assertEqual(synced, 1)
@@ -199,6 +201,76 @@ class TestSyncFirestore(unittest.TestCase):
         quotes = syncer.from_value(fields["quotes"])
         self.assertIn("DRAMEX_DDR5_16GB", quotes)
         self.assertIn("DRAMEX_MICROSD_16GB", quotes)
+        self.assertEqual(quotes["DRAMEX_MICROSD_16GB"]["changePct"], -3.7)
+        self.assertEqual(quotes["DRAMEX_MICROSD_16GB"]["source"], "dramexchange")
+
+    def test_price_history_prune_dates_unblocks_newer_real_quote(self):
+        session = MagicMock()
+        existing_doc = {
+            "fields": {
+                "date": syncer.to_value("2026-12-27"),
+                "avg": syncer.to_value(243.6),
+                "points": syncer.to_value([
+                    {"date": "2026-12-14", "avg": 243.6, "low": 225.0, "high": 278.0, "unit": "USD", "sku": "DRAMEX_DDR5_UDIMM_16GB"},
+                    {"date": "2026-12-27", "avg": 243.6, "low": 225.0, "high": 278.0, "unit": "USD", "sku": "DRAMEX_DDR5_UDIMM_16GB"},
+                ]),
+            }
+        }
+        get_resp = MagicMock(status_code=200)
+        get_resp.json.return_value = existing_doc
+        patch_resp = MagicMock(status_code=200)
+        session.request.side_effect = [get_resp, patch_resp]
+
+        items = [{
+            "sku": "DRAMEX_DDR5_UDIMM_16GB",
+            "date": "2026-12-21",
+            "avg": 243.267,
+            "low": 225.0,
+            "high": 276.0,
+            "changePct": -0.14,
+            "source": "dramexchange",
+        }]
+        updated = syncer.sync_price_history(
+            session, "https://example.test", {}, {"fetchedAt": "2026-12-28 20:00:00"},
+            items, prune_dates={"2026-12-27"},
+        )
+        self.assertEqual(updated, 1)
+
+        fields = session.request.call_args_list[1].kwargs["json"]["fields"]
+        self.assertEqual(syncer.from_value(fields["date"]), "2026-12-21")
+        self.assertEqual(syncer.from_value(fields["avg"]), 243.267)
+        self.assertEqual(syncer.from_value(fields["changePct"]), -0.14)
+        pts = syncer.from_value(fields["points"])
+        self.assertEqual([p["date"] for p in pts], ["2026-12-14", "2026-12-21"])
+        self.assertEqual(pts[-1]["changePct"], -0.14)
+
+    def test_prune_daily_snapshots_preserves_other_sources_and_deletes_empty(self):
+        session = MagicMock()
+        existing_daily_doc = {
+            "fields": {
+                "source": syncer.to_value("mixed"),
+                "quotes": syncer.to_value({
+                    "DRAMEX_DDR5_UDIMM_16GB": {"sku": "DRAMEX_DDR5_UDIMM_16GB", "avg": 243.6, "date": "2026-12-27"},
+                    "OTHER_SOURCE_SKU": {"sku": "OTHER_SOURCE_SKU", "avg": 99.0, "date": "2026-12-27"},
+                }),
+            }
+        }
+        get_resp = MagicMock(status_code=200)
+        get_resp.json.return_value = existing_daily_doc
+        patch_resp = MagicMock(status_code=200)
+        session.request.side_effect = [get_resp, patch_resp]
+
+        items = [{"sku": "DRAMEX_DDR5_UDIMM_16GB", "date": "2026-12-21", "avg": 243.267}]
+        cleaned = syncer.prune_daily_snapshots(
+            session, "https://example.test", {}, {"fetchedAt": "2026-12-28 20:00:00"},
+            items, prune_dates={"2026-12-27"},
+        )
+        self.assertEqual(cleaned, 1)
+        patch_call = session.request.call_args_list[1]
+        self.assertEqual(patch_call.args[0], "PATCH")
+        quotes = syncer.from_value(patch_call.kwargs["json"]["fields"]["quotes"])
+        self.assertNotIn("DRAMEX_DDR5_UDIMM_16GB", quotes)
+        self.assertIn("OTHER_SOURCE_SKU", quotes)
 
     def test_daily_snapshot_aborts_on_get_error(self):
         session = MagicMock()

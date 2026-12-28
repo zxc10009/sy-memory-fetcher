@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "30 10 * * *" # UTC 10:30 = 台灣時間 18:30
   workflow_dispatch:
+    inputs:
+      prune_dates:
+        description: "選填：需從 Firestore 清理的誤寫日期（逗號分隔，例如 2026-12-27；平常留空）"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -44,6 +50,7 @@ jobs:
           FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
           FIREBASE_DATABASE_ID: ${{ vars.FIREBASE_DATABASE_ID }}
           MIN_EXPECTED_ITEMS: "18"
+          PRUNE_DATES: ${{ inputs.prune_dates || '' }}
         run: python scripts/sync_firestore.py
 
       - name: Commit latest JSON

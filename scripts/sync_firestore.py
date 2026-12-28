@@ -8,6 +8,10 @@ DEFAULT_MIN_EXPECTED_ITEMS = 18
 RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
 
 
+def parse_prune_dates(raw: str) -> set:
+    return {d.strip() for d in (raw or "").split(",") if d.strip()}
+
+
 def load_config() -> dict:
     required_keys = [
         "FIREBASE_API_KEY",
@@ -30,6 +34,7 @@ def load_config() -> dict:
         "min_expected_items": int(
             os.environ.get("MIN_EXPECTED_ITEMS", str(DEFAULT_MIN_EXPECTED_ITEMS))
         ),
+        "prune_dates": parse_prune_dates(os.environ.get("PRUNE_DATES", "")),
     }
 
 
@@ -149,17 +154,25 @@ def sync_price_history(
     headers: dict,
     payload: dict,
     items: list,
+    prune_dates: set = None,
 ) -> int:
+    prune_dates = set(prune_dates or ())
     updated = 0
+    pruned_points_count = 0
+
     for it in items:
         sku = str(it["sku"]).strip()
         date = str(it["date"]).strip()
+        source = str(it.get("source") or "dramexchange").strip()
         doc_url = f"{base}/memory_price_history/{urllib.parse.quote(sku, safe='')}"
 
         get_resp = request_with_retry(session, "GET", doc_url, headers=headers, timeout=20)
         existing_points = []
         existing_date = None
         existing_avg = None
+        existing_high = None
+        existing_low = None
+        existing_change_pct = None
 
         if get_resp.status_code == 200:
             fields = get_resp.json().get("fields", {})
@@ -169,6 +182,12 @@ def sync_price_history(
                 existing_date = from_value(fields["date"])
             if "avg" in fields:
                 existing_avg = from_value(fields["avg"])
+            if "high" in fields:
+                existing_high = from_value(fields["high"])
+            if "low" in fields:
+                existing_low = from_value(fields["low"])
+            if "changePct" in fields:
+                existing_change_pct = from_value(fields["changePct"])
         elif get_resp.status_code == 404:
             existing_points = []
         else:
@@ -182,24 +201,50 @@ def sync_price_history(
             "avg": it.get("avg"),
             "low": it.get("low"),
             "high": it.get("high"),
+            "changePct": it.get("changePct"),
             "unit": it.get("unit", "USD"),
             "sku": sku,
+            "source": source,
         }
-        point_map = {
-            str(p.get("date")): p
-            for p in existing_points
-            if isinstance(p, dict) and p.get("date")
-        }
+        point_map = {}
+        for p in existing_points:
+            if not isinstance(p, dict) or not p.get("date"):
+                continue
+            p_date = str(p["date"])
+            if p_date in prune_dates and p_date != date:
+                pruned_points_count += 1
+                continue
+            point_map[p_date] = p
+
         point_map[date] = new_point
         merged_points = sorted(point_map.values(), key=lambda x: str(x["date"]))[-365:]
 
-        # 頂層最新價格維持以最新日期為準，避免較舊資料往回覆寫
+        # 頂層最新價格維持以最新日期為準，避免較舊資料往回覆寫（若舊日期在本次清理清單中則忽略）
         latest_point = merged_points[-1]
         top_date = str(latest_point["date"])
         top_avg = latest_point.get("avg")
-        if existing_date and str(existing_date) > top_date and existing_avg is not None:
+        top_high = latest_point.get("high")
+        top_low = latest_point.get("low")
+        top_change_pct = latest_point.get("changePct")
+
+        if (
+            existing_date
+            and str(existing_date) not in prune_dates
+            and str(existing_date) > top_date
+            and existing_avg is not None
+        ):
             top_date = str(existing_date)
             top_avg = existing_avg
+            top_high = existing_high
+            top_low = existing_low
+            top_change_pct = existing_change_pct
+
+        if top_date > date:
+            recent_dates = [p.get("date") for p in merged_points[-3:]]
+            print(
+                f"  ℹ️ 注意：{sku} 頂層日期 {top_date} 新於本次官網日期 {date}"
+                f"（points 尾端：{recent_dates}）"
+            )
 
         doc_fields = {
             "sku": to_value(sku),
@@ -207,8 +252,11 @@ def sync_price_history(
             "category": to_value(it.get("category") or ""),
             "unit": to_value(it.get("unit") or "USD"),
             "avg": to_value(top_avg),
+            "high": to_value(top_high),
+            "low": to_value(top_low),
+            "changePct": to_value(top_change_pct),
             "date": to_value(top_date),
-            "source": to_value("dramexchange"),
+            "source": to_value(source),
             "updatedAt": to_value(payload.get("fetchedAt") or ""),
             "points": to_value(merged_points),
         }
@@ -227,7 +275,103 @@ def sync_price_history(
             )
         updated += 1
 
+    if prune_dates:
+        print(
+            f"歷史點位清理完成（目標日期：{sorted(prune_dates)}），"
+            f"共移除 {pruned_points_count} 筆誤寫歷史點位"
+        )
+
     return updated
+
+
+def prune_daily_snapshots(
+    session: requests.Session,
+    base: str,
+    headers: dict,
+    payload: dict,
+    items: list,
+    prune_dates: set,
+) -> int:
+    if not prune_dates:
+        return 0
+
+    item_dates_by_sku = {str(it["sku"]).strip(): str(it["date"]).strip() for it in items}
+    fetched_at = payload.get("fetchedAt") or ""
+    cleaned_docs = 0
+
+    for p_date in sorted(prune_dates):
+        daily_url = f"{base}/memory_prices_daily/{urllib.parse.quote(p_date, safe='')}"
+        get_resp = request_with_retry(session, "GET", daily_url, headers=headers, timeout=20)
+        if get_resp.status_code == 404:
+            print(f"  日檔清理：memory_prices_daily/{p_date} 不存在，略過")
+            continue
+        if get_resp.status_code != 200:
+            raise RuntimeError(
+                f"讀取待清理日檔 memory_prices_daily/{p_date} 失敗 (HTTP {get_resp.status_code})"
+            )
+
+        fields = get_resp.json().get("fields", {})
+        existing_quotes = {}
+        raw_quotes = from_value(fields.get("quotes")) if "quotes" in fields else None
+        if isinstance(raw_quotes, dict):
+            existing_quotes = raw_quotes
+        elif "items" in fields:
+            for entry in from_value(fields.get("items")) or []:
+                if isinstance(entry, dict) and entry.get("sku"):
+                    existing_quotes[str(entry["sku"])] = entry
+
+        # 僅移除本 repo 管理的 DRAMEX_* 且官網日期不等於 p_date 的誤寫項目，保留其他來源資料
+        remaining = {}
+        removed_skus = []
+        for sku_key, entry in existing_quotes.items():
+            if sku_key in item_dates_by_sku and item_dates_by_sku[sku_key] != p_date:
+                removed_skus.append(sku_key)
+            else:
+                remaining[sku_key] = entry
+
+        if not removed_skus:
+            print(f"  日檔清理：memory_prices_daily/{p_date} 無需移除的 DRAMEX SKU")
+            continue
+
+        if not remaining:
+            del_resp = request_with_retry(session, "DELETE", daily_url, headers=headers, timeout=20)
+            if not (200 <= del_resp.status_code < 300):
+                raise RuntimeError(
+                    f"刪除空日檔 memory_prices_daily/{p_date} 失敗 (HTTP {del_resp.status_code})"
+                )
+            print(
+                f"  日檔清理：已刪除 memory_prices_daily/{p_date}"
+                f"（移除 {len(removed_skus)} 筆誤寫 SKU，無其他來源資料）"
+            )
+        else:
+            remaining_items = [remaining[k] for k in sorted(remaining.keys())]
+            doc_fields = {
+                "date": to_value(p_date),
+                "source": to_value(from_value(fields.get("source")) or "dramexchange"),
+                "updatedAt": to_value(fetched_at),
+                "count": to_value(len(remaining)),
+                "quotes": to_value(remaining),
+                "items": to_value(remaining_items),
+            }
+            patch_resp = request_with_retry(
+                session,
+                "PATCH",
+                daily_url,
+                headers=headers,
+                json={"fields": doc_fields},
+                timeout=20,
+            )
+            if not (200 <= patch_resp.status_code < 300):
+                raise RuntimeError(
+                    f"更新清理後日檔 memory_prices_daily/{p_date} 失敗 (HTTP {patch_resp.status_code})"
+                )
+            print(
+                f"  日檔清理：已從 memory_prices_daily/{p_date} 移除 {len(removed_skus)} 筆誤寫 SKU，"
+                f"保留其餘 {len(remaining)} 筆非本來源資料"
+            )
+        cleaned_docs += 1
+
+    return cleaned_docs
 
 
 def sync_daily_snapshot(
@@ -252,7 +396,9 @@ def sync_daily_snapshot(
             "avg": it.get("avg"),
             "low": it.get("low"),
             "high": it.get("high"),
+            "changePct": it.get("changePct"),
             "date": date,
+            "source": str(it.get("source") or "dramexchange").strip(),
         }
 
     fetched_at = payload.get("fetchedAt") or ""
@@ -327,7 +473,13 @@ def main():
             f"/databases/{cfg['database_id']}/documents"
         )
 
-        updated = sync_price_history(session, base, headers, payload, items)
+        updated = sync_price_history(
+            session, base, headers, payload, items, prune_dates=cfg["prune_dates"]
+        )
+        if cfg["prune_dates"]:
+            prune_daily_snapshots(
+                session, base, headers, payload, items, prune_dates=cfg["prune_dates"]
+            )
         synced_days = sync_daily_snapshot(session, base, headers, payload, items)
 
     print(
