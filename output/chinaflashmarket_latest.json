@@ -1,0 +1,274 @@
+{
+  "source": "chinaflashmarket",
+  "fetchedAt": "2026-12-28 20:08:12",
+  "date": "2026-12-22",
+  "count": 1,
+  "items": [
+    {
+      "sku": "DRAMEX_LPDDR4X_64GB",
+      "label": "LPDDR4X 64Gb",
+      "category": "行動記憶體",
+      "unit": "USD",
+      "avg": 84.0,
+      "high": 86.0,
+      "low": 82.0,
+      "prevAvg": 84.0,
+      "changeVal": 0.0,
+      "changePct": 0.0,
+      "date": "2026-12-22",
+      "source": "chinaflashmarket",
+      "url": "https://www.chinaflashmarket.com/price/ews/100229",
+      "historyPoints": [
+        {
+          "date": "2026-06-30",
+          "avg": 101.0,
+          "low": 99.0,
+          "high": 103.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR4X_64GB",
+          "source": "chinaflashmarket"
+        },
+        {
+          "date": "2026-07-07",
+          "avg": 101.0,
+          "low": 99.0,
+          "high": 103.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR4X_64GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-07-14",
+          "avg": 98.0,
+          "low": 96.0,
+          "high": 100.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR4X_64GB",
+          "source": "chinaflashmarket",
+          "changePct": -2.97
+        },
+        {
+          "date": "2026-07-21",
+          "avg": 98.0,
+          "low": 96.0,
+          "high": 100.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR4X_64GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-07-28",
+          "avg": 98.0,
+          "low": 96.0,
+          "high": 100.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR4X_64GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-08-04",
+          "avg": 98.0,
+          "low": 96.0,
+          "high": 100.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR4X_64GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-08-11",
+          "avg": 98.0,
+          "low": 96.0,
+          "high": 100.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR4X_64GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-08-18",
+          "avg": 98.0,
+          "low": 96.0,
+          "high": 100.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR4X_64GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-08-25",
+          "avg": 96.0,
+          "low": 94.0,
+          "high": 98.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR4X_64GB",
+          "source": "chinaflashmarket",
+          "changePct": -2.04
+        },
+        {
+          "date": "2026-09-01",
+          "avg": 96.0,
+          "low": 94.0,
+          "high": 98.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR4X_64GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-09-08",
+          "avg": 93.0,
+          "low": 91.0,
+          "high": 95.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR4X_64GB",
+          "source": "chinaflashmarket",
+          "changePct": -3.12
+        },
+        {
+          "date": "2026-09-15",
+          "avg": 93.0,
+          "low": 91.0,
+          "high": 95.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR4X_64GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-09-22",
+          "avg": 93.0,
+          "low": 91.0,
+          "high": 95.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR4X_64GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-09-29",
+          "avg": 93.0,
+          "low": 91.0,
+          "high": 95.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR4X_64GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-10-13",
+          "avg": 93.0,
+          "low": 91.0,
+          "high": 95.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR4X_64GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-10-20",
+          "avg": 90.0,
+          "low": 88.0,
+          "high": 92.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR4X_64GB",
+          "source": "chinaflashmarket",
+          "changePct": -3.23
+        },
+        {
+          "date": "2026-10-27",
+          "avg": 90.0,
+          "low": 88.0,
+          "high": 92.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR4X_64GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-11-03",
+          "avg": 90.0,
+          "low": 88.0,
+          "high": 92.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR4X_64GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-11-10",
+          "avg": 90.0,
+          "low": 88.0,
+          "high": 92.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR4X_64GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-11-17",
+          "avg": 88.0,
+          "low": 86.0,
+          "high": 90.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR4X_64GB",
+          "source": "chinaflashmarket",
+          "changePct": -2.22
+        },
+        {
+          "date": "2026-11-24",
+          "avg": 88.0,
+          "low": 86.0,
+          "high": 90.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR4X_64GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-12-01",
+          "avg": 86.0,
+          "low": 84.0,
+          "high": 88.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR4X_64GB",
+          "source": "chinaflashmarket",
+          "changePct": -2.27
+        },
+        {
+          "date": "2026-12-08",
+          "avg": 86.0,
+          "low": 84.0,
+          "high": 88.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR4X_64GB",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-12-15",
+          "avg": 84.0,
+          "low": 82.0,
+          "high": 86.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR4X_64GB",
+          "source": "chinaflashmarket",
+          "changePct": -2.33
+        },
+        {
+          "date": "2026-12-22",
+          "avg": 84.0,
+          "low": 82.0,
+          "high": 86.0,
+          "changePct": 0.0,
+          "unit": "USD",
+          "sku": "DRAMEX_LPDDR4X_64GB",
+          "source": "chinaflashmarket"
+        }
+      ]
+    }
+  ]
+}
