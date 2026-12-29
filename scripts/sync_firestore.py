@@ -1,3 +1,4 @@
+import base64
 import json
 import os
 import time
@@ -6,6 +7,8 @@ import requests
 
 DEFAULT_MIN_EXPECTED_ITEMS = 18
 RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
+ALLOWED_HISTORY_KEYS = {"sku", "label", "category", "unit", "updatedAt", "points"}
+ALLOWED_DAILY_KEYS = {"date", "updatedAt", "items"}
 
 
 def parse_prune_dates(raw: str) -> set:
@@ -51,6 +54,19 @@ def format_firestore_error(resp: requests.Response) -> str:
     return (getattr(resp, "text", "") or "")[:200].strip()
 
 
+def inspect_token_email_verified(id_token: str):
+    """安全解析 JWT payload 中的 email_verified 布林值（不輸出任何敏感資訊）。"""
+    try:
+        parts = id_token.split(".")
+        if len(parts) < 2:
+            return None
+        pad = "=" * (-len(parts[1]) % 4)
+        payload = json.loads(base64.urlsafe_b64decode(parts[1] + pad).decode("utf-8"))
+        return payload.get("email_verified")
+    except Exception:
+        return None
+
+
 def request_with_retry(
     session: requests.Session,
     method: str,
@@ -85,7 +101,6 @@ def sign_in(session: requests.Session, api_key: str, email: str, password: str) 
             timeout=20,
         )
     except Exception as exc:
-        # 避免錯誤訊息外洩含 API key 的 URL
         msg = str(exc).replace(api_key, "***")
         raise RuntimeError(f"Firebase 登入連線失敗：{msg}") from None
 
@@ -101,6 +116,10 @@ def sign_in(session: requests.Session, api_key: str, email: str, password: str) 
     id_token = data.get("idToken")
     if not id_token:
         raise RuntimeError("Firebase 登入回應缺少 idToken")
+
+    email_verified = inspect_token_email_verified(id_token)
+    if email_verified is False:
+        print("⚠️ 警告：Firebase Auth 登入帳號的 email_verified 為 false，若 Firestore Rules 檢查 email_verified == true 將導致寫入 403")
     return id_token
 
 
@@ -136,6 +155,17 @@ def from_value(val: dict):
     return None
 
 
+def safe_number(val, default: float = 0.0) -> float:
+    if isinstance(val, bool) or val is None:
+        return float(default)
+    if isinstance(val, (int, float)):
+        return float(val)
+    try:
+        return float(val)
+    except (TypeError, ValueError):
+        return float(default)
+
+
 def validate_items(items: list, min_expected_items: int) -> list:
     if not isinstance(items, list):
         raise RuntimeError("報價 JSON 的 items 格式錯誤，已中止同步")
@@ -161,6 +191,42 @@ def validate_items(items: list, min_expected_items: int) -> list:
     return valid
 
 
+def normalize_daily_item(entry: dict, fallback_date: str = "") -> dict:
+    sku = str(entry.get("sku") or "").strip()
+    return {
+        "sku": sku,
+        "label": str(entry.get("label") or entry.get("name") or sku).strip(),
+        "category": str(entry.get("category") or "").strip(),
+        "unit": str(entry.get("unit") or "USD").strip(),
+        "avg": safe_number(entry.get("avg")),
+        "changePct": safe_number(entry.get("changePct"), 0.0),
+        "low": entry.get("low"),
+        "high": entry.get("high"),
+        "date": str(entry.get("date") or fallback_date).strip(),
+        "source": str(entry.get("source") or "dramexchange").strip(),
+    }
+
+
+def extract_existing_daily_quotes(fields: dict, date: str) -> dict:
+    existing_quotes = {}
+    if "items" in fields:
+        for entry in from_value(fields.get("items")) or []:
+            if isinstance(entry, dict) and entry.get("sku"):
+                sku = str(entry["sku"]).strip()
+                existing_quotes[sku] = normalize_daily_item(entry, fallback_date=date)
+    if not existing_quotes and "quotes" in fields:
+        raw_quotes = from_value(fields.get("quotes"))
+        if isinstance(raw_quotes, dict):
+            for sku_k, entry in raw_quotes.items():
+                if isinstance(entry, dict):
+                    merged_entry = dict(entry)
+                    merged_entry.setdefault("sku", sku_k)
+                    existing_quotes[str(merged_entry["sku"]).strip()] = normalize_daily_item(
+                        merged_entry, fallback_date=date
+                    )
+    return existing_quotes
+
+
 def sync_price_history(
     session: requests.Session,
     base: str,
@@ -171,7 +237,9 @@ def sync_price_history(
 ) -> int:
     prune_dates = set(prune_dates or ())
     updated = 0
+    migrated = 0
     pruned_points_count = 0
+    updated_at = str(payload.get("fetchedAt") or "unknown").strip() or "unknown"
 
     for it in items:
         sku = str(it["sku"]).strip()
@@ -181,41 +249,32 @@ def sync_price_history(
 
         get_resp = request_with_retry(session, "GET", doc_url, headers=headers, timeout=20)
         existing_points = []
-        existing_date = None
-        existing_avg = None
-        existing_high = None
-        existing_low = None
-        existing_change_pct = None
+        needs_recreate = False
 
         if get_resp.status_code == 200:
             fields = get_resp.json().get("fields", {})
             if "points" in fields:
                 existing_points = from_value(fields["points"]) or []
-            if "date" in fields:
-                existing_date = from_value(fields["date"])
-            if "avg" in fields:
-                existing_avg = from_value(fields["avg"])
-            if "high" in fields:
-                existing_high = from_value(fields["high"])
-            if "low" in fields:
-                existing_low = from_value(fields["low"])
-            if "changePct" in fields:
-                existing_change_pct = from_value(fields["changePct"])
+            # 若既有文件殘留舊版額外頂層欄位，需 DELETE 後以合規 6 欄位重建，避免觸發 update affectedKeys 規則
+            if not set(fields.keys()).issubset(ALLOWED_HISTORY_KEYS):
+                needs_recreate = True
         elif get_resp.status_code == 404:
             existing_points = []
         else:
+            detail = format_firestore_error(get_resp)
             raise RuntimeError(
-                f"讀取 memory_price_history/{sku} 失敗 (HTTP {get_resp.status_code})，"
-                "為避免清空既有歷史資料已中止同步"
+                f"讀取 memory_price_history/{sku} 失敗 (HTTP {get_resp.status_code})"
+                + (f": {detail}" if detail else "")
+                + "，為避免清空既有歷史資料已中止同步"
             )
 
         new_point = {
             "date": date,
-            "avg": it.get("avg"),
+            "avg": safe_number(it.get("avg")),
             "low": it.get("low"),
             "high": it.get("high"),
-            "changePct": it.get("changePct"),
-            "unit": it.get("unit", "USD"),
+            "changePct": safe_number(it.get("changePct"), 0.0),
+            "unit": str(it.get("unit") or "USD").strip(),
             "sku": sku,
             "source": source,
         }
@@ -223,13 +282,15 @@ def sync_price_history(
         for p in existing_points:
             if not isinstance(p, dict) or not p.get("date"):
                 continue
-            p_date = str(p["date"])
+            p_date = str(p["date"]).strip()
+            p_avg = p.get("avg")
+            if not isinstance(p_avg, (int, float)) or p_avg <= 0:
+                continue
             if p_date in prune_dates and p_date != date:
                 pruned_points_count += 1
                 continue
             point_map[p_date] = p
 
-        # 若來源提供歷史點位（例如 CFM 近半年週報），先合併回補歷史，再由最新報價覆蓋當日
         extra_history = it.get("historyPoints") or []
         if isinstance(extra_history, list):
             for hp in extra_history:
@@ -243,11 +304,11 @@ def sync_price_history(
                     continue
                 point_map[hp_date] = {
                     "date": hp_date,
-                    "avg": hp_avg,
+                    "avg": safe_number(hp_avg),
                     "low": hp.get("low"),
                     "high": hp.get("high"),
-                    "changePct": hp.get("changePct"),
-                    "unit": hp.get("unit") or it.get("unit", "USD"),
+                    "changePct": safe_number(hp.get("changePct"), 0.0),
+                    "unit": str(hp.get("unit") or it.get("unit") or "USD").strip(),
                     "sku": sku,
                     "source": str(hp.get("source") or source).strip(),
                 }
@@ -255,47 +316,33 @@ def sync_price_history(
         point_map[date] = new_point
         merged_points = sorted(point_map.values(), key=lambda x: str(x["date"]))[-365:]
 
-        # 頂層最新價格維持以最新日期為準，避免較舊資料往回覆寫（若舊日期在本次清理清單中則忽略）
-        latest_point = merged_points[-1]
-        top_date = str(latest_point["date"])
-        top_avg = latest_point.get("avg")
-        top_high = latest_point.get("high")
-        top_low = latest_point.get("low")
-        top_change_pct = latest_point.get("changePct")
-
-        if (
-            existing_date
-            and str(existing_date) not in prune_dates
-            and str(existing_date) > top_date
-            and existing_avg is not None
-        ):
-            top_date = str(existing_date)
-            top_avg = existing_avg
-            top_high = existing_high
-            top_low = existing_low
-            top_change_pct = existing_change_pct
-
-        if top_date > date:
+        latest_point_date = str(merged_points[-1]["date"])
+        if latest_point_date > date:
             recent_dates = [p.get("date") for p in merged_points[-3:]]
             print(
-                f"  ℹ️ 注意：{sku} 頂層日期 {top_date} 新於本次官網日期 {date}"
+                f"  ℹ️ 注意：{sku} 最新歷史點位日期 {latest_point_date} 新於本次官網日期 {date}"
                 f"（points 尾端：{recent_dates}）"
             )
 
+        # 嚴格符合 Firestore Rules isValidMemoryPriceHistory 的 6 個頂層欄位
         doc_fields = {
             "sku": to_value(sku),
-            "label": to_value(it.get("label") or it.get("name") or sku),
-            "category": to_value(it.get("category") or ""),
-            "unit": to_value(it.get("unit") or "USD"),
-            "avg": to_value(top_avg),
-            "high": to_value(top_high),
-            "low": to_value(top_low),
-            "changePct": to_value(top_change_pct),
-            "date": to_value(top_date),
-            "source": to_value(source),
-            "updatedAt": to_value(payload.get("fetchedAt") or ""),
+            "label": to_value(str(it.get("label") or it.get("name") or sku).strip()),
+            "category": to_value(str(it.get("category") or "").strip()),
+            "unit": to_value(str(it.get("unit") or "USD").strip()),
+            "updatedAt": to_value(updated_at),
             "points": to_value(merged_points),
         }
+
+        if needs_recreate:
+            del_resp = request_with_retry(session, "DELETE", doc_url, headers=headers, timeout=20)
+            if not (200 <= del_resp.status_code < 300):
+                detail = format_firestore_error(del_resp)
+                raise RuntimeError(
+                    f"遷移舊格式 memory_price_history/{sku} 刪除失敗 (HTTP {del_resp.status_code})"
+                    + (f": {detail}" if detail else "")
+                )
+            migrated += 1
 
         patch_resp = request_with_retry(
             session,
@@ -313,6 +360,8 @@ def sync_price_history(
             )
         updated += 1
 
+    if migrated:
+        print(f"已完成 {migrated} 份舊格式 memory_price_history 文件遷移至嚴格 6 欄位結構")
     if prune_dates:
         print(
             f"歷史點位清理完成（目標日期：{sorted(prune_dates)}），"
@@ -334,7 +383,7 @@ def prune_daily_snapshots(
         return 0
 
     item_dates_by_sku = {str(it["sku"]).strip(): str(it["date"]).strip() for it in items}
-    fetched_at = payload.get("fetchedAt") or ""
+    updated_at = str(payload.get("fetchedAt") or "unknown").strip() or "unknown"
     cleaned_docs = 0
 
     for p_date in sorted(prune_dates):
@@ -349,16 +398,9 @@ def prune_daily_snapshots(
             )
 
         fields = get_resp.json().get("fields", {})
-        existing_quotes = {}
-        raw_quotes = from_value(fields.get("quotes")) if "quotes" in fields else None
-        if isinstance(raw_quotes, dict):
-            existing_quotes = raw_quotes
-        elif "items" in fields:
-            for entry in from_value(fields.get("items")) or []:
-                if isinstance(entry, dict) and entry.get("sku"):
-                    existing_quotes[str(entry["sku"])] = entry
+        existing_quotes = extract_existing_daily_quotes(fields, p_date)
+        needs_recreate = not set(fields.keys()).issubset(ALLOWED_DAILY_KEYS)
 
-        # 僅移除本 repo 管理的 DRAMEX_* 且官網日期不等於 p_date 的誤寫項目，保留其他來源資料
         remaining = {}
         removed_skus = []
         for sku_key, entry in existing_quotes.items():
@@ -368,7 +410,7 @@ def prune_daily_snapshots(
                 remaining[sku_key] = entry
 
         if not removed_skus:
-            print(f"  日檔清理：memory_prices_daily/{p_date} 無需移除的 DRAMEX SKU")
+            print(f"  日檔清理：memory_prices_daily/{p_date} 無需移除的本來源 SKU")
             continue
 
         if not remaining:
@@ -382,13 +424,16 @@ def prune_daily_snapshots(
                 f"（移除 {len(removed_skus)} 筆誤寫 SKU，無其他來源資料）"
             )
         else:
+            if needs_recreate:
+                del_resp = request_with_retry(session, "DELETE", daily_url, headers=headers, timeout=20)
+                if not (200 <= del_resp.status_code < 300):
+                    raise RuntimeError(
+                        f"遷移清理日檔 memory_prices_daily/{p_date} 刪除失敗 (HTTP {del_resp.status_code})"
+                    )
             remaining_items = [remaining[k] for k in sorted(remaining.keys())]
             doc_fields = {
                 "date": to_value(p_date),
-                "source": to_value(from_value(fields.get("source")) or "dramexchange"),
-                "updatedAt": to_value(fetched_at),
-                "count": to_value(len(remaining)),
-                "quotes": to_value(remaining),
+                "updatedAt": to_value(updated_at),
                 "items": to_value(remaining_items),
             }
             patch_resp = request_with_retry(
@@ -400,8 +445,10 @@ def prune_daily_snapshots(
                 timeout=20,
             )
             if not (200 <= patch_resp.status_code < 300):
+                detail = format_firestore_error(patch_resp)
                 raise RuntimeError(
                     f"更新清理後日檔 memory_prices_daily/{p_date} 失敗 (HTTP {patch_resp.status_code})"
+                    + (f": {detail}" if detail else "")
                 )
             print(
                 f"  日檔清理：已從 memory_prices_daily/{p_date} 移除 {len(removed_skus)} 筆誤寫 SKU，"
@@ -426,60 +473,54 @@ def sync_daily_snapshot(
         date = str(it.get("date") or "").strip()
         if not sku or not date:
             continue
-        by_date.setdefault(date, {})[sku] = {
-            "sku": sku,
-            "label": it.get("label") or it.get("name") or sku,
-            "category": it.get("category") or "",
-            "unit": it.get("unit") or "USD",
-            "avg": it.get("avg"),
-            "low": it.get("low"),
-            "high": it.get("high"),
-            "changePct": it.get("changePct"),
-            "date": date,
-            "source": str(it.get("source") or "dramexchange").strip(),
-        }
+        by_date.setdefault(date, {})[sku] = normalize_daily_item(it, fallback_date=date)
 
-    fetched_at = payload.get("fetchedAt") or ""
+    updated_at = str(payload.get("fetchedAt") or "unknown").strip() or "unknown"
     synced_days = 0
+    migrated_days = 0
+
     for date, new_quotes_map in sorted(by_date.items()):
         daily_url = f"{base}/memory_prices_daily/{urllib.parse.quote(date, safe='')}"
 
         get_resp = request_with_retry(session, "GET", daily_url, headers=headers, timeout=20)
         existing_quotes = {}
-        existing_doc_source = None
+        needs_recreate = False
         if get_resp.status_code == 200:
             fields = get_resp.json().get("fields", {})
-            if "source" in fields:
-                existing_doc_source = from_value(fields.get("source"))
-            raw_quotes = from_value(fields.get("quotes")) if "quotes" in fields else None
-            if isinstance(raw_quotes, dict):
-                existing_quotes = raw_quotes
-            elif "items" in fields:
-                raw_items = from_value(fields.get("items")) or []
-                for entry in raw_items:
-                    if isinstance(entry, dict) and entry.get("sku"):
-                        existing_quotes[str(entry["sku"])] = entry
+            existing_quotes = extract_existing_daily_quotes(fields, date)
+            if not set(fields.keys()).issubset(ALLOWED_DAILY_KEYS):
+                needs_recreate = True
         elif get_resp.status_code == 404:
             existing_quotes = {}
         else:
+            detail = format_firestore_error(get_resp)
             raise RuntimeError(
-                f"讀取 memory_prices_daily/{date} 失敗 (HTTP {get_resp.status_code})，"
-                "為避免覆寫既有日檔已中止同步"
+                f"讀取 memory_prices_daily/{date} 失敗 (HTTP {get_resp.status_code})"
+                + (f": {detail}" if detail else "")
+                + "，為避免覆寫既有日檔已中止同步"
             )
 
         merged_quotes = dict(existing_quotes)
         merged_quotes.update(new_quotes_map)
         merged_items = [merged_quotes[k] for k in sorted(merged_quotes.keys())]
-        doc_source = existing_doc_source or str(payload.get("source") or "dramexchange")
 
+        # 嚴格符合 Firestore Rules isValidMemoryPriceDaily 的 3 個頂層欄位
         doc_fields = {
             "date": to_value(date),
-            "source": to_value(doc_source),
-            "updatedAt": to_value(fetched_at),
-            "count": to_value(len(merged_quotes)),
-            "quotes": to_value(merged_quotes),
+            "updatedAt": to_value(updated_at),
             "items": to_value(merged_items),
         }
+
+        if needs_recreate:
+            del_resp = request_with_retry(session, "DELETE", daily_url, headers=headers, timeout=20)
+            if not (200 <= del_resp.status_code < 300):
+                detail = format_firestore_error(del_resp)
+                raise RuntimeError(
+                    f"遷移舊格式 memory_prices_daily/{date} 刪除失敗 (HTTP {del_resp.status_code})"
+                    + (f": {detail}" if detail else "")
+                )
+            migrated_days += 1
+
         resp = request_with_retry(
             session,
             "PATCH",
@@ -495,6 +536,9 @@ def sync_daily_snapshot(
                 + (f": {detail}" if detail else "")
             )
         synced_days += 1
+
+    if migrated_days:
+        print(f"已完成 {migrated_days} 份舊格式 memory_prices_daily 文件遷移至嚴格 3 欄位結構")
 
     return synced_days
 
@@ -525,12 +569,14 @@ def prune_skus_from_firestore(
             print(f"  SKU 清理：已刪除重複文件 memory_price_history/{sku}")
             removed_history += 1
         else:
+            detail = format_firestore_error(del_resp)
             raise RuntimeError(
                 f"刪除重複文件 memory_price_history/{sku} 失敗 (HTTP {del_resp.status_code})"
+                + (f": {detail}" if detail else "")
             )
 
     dates_to_check = sorted({str(it.get("date") or "").strip() for it in items if it.get("date")})
-    fetched_at = payload.get("fetchedAt") or ""
+    updated_at = str(payload.get("fetchedAt") or "unknown").strip() or "unknown"
     for d in dates_to_check:
         daily_url = f"{base}/memory_prices_daily/{urllib.parse.quote(d, safe='')}"
         get_resp = request_with_retry(session, "GET", daily_url, headers=headers, timeout=20)
@@ -542,14 +588,8 @@ def prune_skus_from_firestore(
             )
 
         fields = get_resp.json().get("fields", {})
-        existing_quotes = {}
-        raw_quotes = from_value(fields.get("quotes")) if "quotes" in fields else None
-        if isinstance(raw_quotes, dict):
-            existing_quotes = raw_quotes
-        elif "items" in fields:
-            for entry in from_value(fields.get("items")) or []:
-                if isinstance(entry, dict) and entry.get("sku"):
-                    existing_quotes[str(entry["sku"])] = entry
+        existing_quotes = extract_existing_daily_quotes(fields, d)
+        needs_recreate = not set(fields.keys()).issubset(ALLOWED_DAILY_KEYS)
 
         removed_in_day = [s for s in target_skus if s in existing_quotes]
         if not removed_in_day:
@@ -564,13 +604,16 @@ def prune_skus_from_firestore(
                 )
             print(f"  SKU 清理：已刪除清空後日檔 memory_prices_daily/{d}")
         else:
+            if needs_recreate:
+                del_resp = request_with_retry(session, "DELETE", daily_url, headers=headers, timeout=20)
+                if not (200 <= del_resp.status_code < 300):
+                    raise RuntimeError(
+                        f"遷移日檔 memory_prices_daily/{d} 刪除失敗 (HTTP {del_resp.status_code})"
+                    )
             remaining_items = [remaining[k] for k in sorted(remaining.keys())]
             doc_fields = {
                 "date": to_value(d),
-                "source": to_value(from_value(fields.get("source")) or "dramexchange"),
-                "updatedAt": to_value(fetched_at),
-                "count": to_value(len(remaining)),
-                "quotes": to_value(remaining),
+                "updatedAt": to_value(updated_at),
                 "items": to_value(remaining_items),
             }
             patch_resp = request_with_retry(
@@ -582,8 +625,10 @@ def prune_skus_from_firestore(
                 timeout=20,
             )
             if not (200 <= patch_resp.status_code < 300):
+                detail = format_firestore_error(patch_resp)
                 raise RuntimeError(
                     f"更新日檔 memory_prices_daily/{d} 移除重複 SKU 失敗 (HTTP {patch_resp.status_code})"
+                    + (f": {detail}" if detail else "")
                 )
             print(
                 f"  SKU 清理：已從 memory_prices_daily/{d} 移除 {removed_in_day}，"

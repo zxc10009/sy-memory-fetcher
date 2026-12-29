@@ -129,7 +129,7 @@ class TestSyncFirestore(unittest.TestCase):
         methods = [call.args[0] for call in session.request.call_args_list]
         self.assertEqual(set(methods), {"GET"})
 
-    def test_price_history_merges_and_keeps_newer_top_date(self):
+    def test_price_history_migrates_legacy_keys_and_writes_strict_6_fields(self):
         session = MagicMock()
         existing_doc = {
             "fields": {
@@ -142,37 +142,39 @@ class TestSyncFirestore(unittest.TestCase):
         }
         get_resp = MagicMock(status_code=200)
         get_resp.json.return_value = existing_doc
+        del_resp = MagicMock(status_code=200)
         patch_resp = MagicMock(status_code=200)
-        session.request.side_effect = [get_resp, patch_resp]
+        session.request.side_effect = [get_resp, del_resp, patch_resp]
 
-        items = [{"sku": "DRAMEX_DDR5_16GB", "date": "2026-12-24", "avg": 49.0, "low": 40.0, "high": 55.0}]
+        items = [{"sku": "DRAMEX_DDR5_16GB", "label": "DDR5 16Gb", "category": "晶粒現貨", "unit": "USD", "date": "2026-12-24", "avg": 49.0, "low": 40.0, "high": 55.0}]
         updated = syncer.sync_price_history(session, "https://example.test", {}, {"fetchedAt": "2026-12-28 00:00:00"}, items)
         self.assertEqual(updated, 1)
 
-        patch_call = session.request.call_args_list[1]
-        self.assertEqual(patch_call.args[0], "PATCH")
-        fields = patch_call.kwargs["json"]["fields"]
-        self.assertEqual(syncer.from_value(fields["date"]), "2026-12-25")
-        self.assertEqual(syncer.from_value(fields["avg"]), 55.0)
+        self.assertEqual([c.args[0] for c in session.request.call_args_list], ["GET", "DELETE", "PATCH"])
+        fields = session.request.call_args_list[2].kwargs["json"]["fields"]
+        self.assertEqual(set(fields.keys()), syncer.ALLOWED_HISTORY_KEYS)
         pts = syncer.from_value(fields["points"])
         self.assertEqual([p["date"] for p in pts], ["2026-12-24", "2026-12-25"])
 
-    def test_daily_snapshot_merges_existing_quotes_instead_of_overwriting(self):
+    def test_daily_snapshot_merges_existing_and_writes_strict_3_fields(self):
         session = MagicMock()
         existing_daily_doc = {
             "fields": {
-                "quotes": syncer.to_value({
-                    "DRAMEX_DDR5_16GB": {
+                "date": syncer.to_value("2026-12-14"),
+                "updatedAt": syncer.to_value("2026-12-28 00:00:00"),
+                "items": syncer.to_value([
+                    {
                         "sku": "DRAMEX_DDR5_16GB",
                         "label": "DDR5 16Gb",
                         "category": "晶粒現貨",
                         "unit": "USD",
                         "avg": 48.0,
+                        "changePct": 0.0,
                         "low": 34.0,
                         "high": 60.0,
                         "date": "2026-12-14",
                     }
-                })
+                ]),
             }
         }
         get_resp = MagicMock(status_code=200)
@@ -195,22 +197,25 @@ class TestSyncFirestore(unittest.TestCase):
         synced = syncer.sync_daily_snapshot(session, "https://example.test", {}, {"fetchedAt": "2026-12-28 00:00:00"}, items)
         self.assertEqual(synced, 1)
 
-        patch_call = session.request.call_args_list[1]
-        self.assertEqual(patch_call.args[0], "PATCH")
-        fields = patch_call.kwargs["json"]["fields"]
-        self.assertEqual(syncer.from_value(fields["count"]), 2)
-        quotes = syncer.from_value(fields["quotes"])
-        self.assertIn("DRAMEX_DDR5_16GB", quotes)
-        self.assertIn("DRAMEX_MICROSD_16GB", quotes)
-        self.assertEqual(quotes["DRAMEX_MICROSD_16GB"]["changePct"], -3.7)
-        self.assertEqual(quotes["DRAMEX_MICROSD_16GB"]["source"], "dramexchange")
+        self.assertEqual([c.args[0] for c in session.request.call_args_list], ["GET", "PATCH"])
+        fields = session.request.call_args_list[1].kwargs["json"]["fields"]
+        self.assertEqual(set(fields.keys()), syncer.ALLOWED_DAILY_KEYS)
+        out_items = syncer.from_value(fields["items"])
+        by_sku = {x["sku"]: x for x in out_items}
+        self.assertIn("DRAMEX_DDR5_16GB", by_sku)
+        self.assertIn("DRAMEX_MICROSD_16GB", by_sku)
+        self.assertEqual(by_sku["DRAMEX_MICROSD_16GB"]["changePct"], -3.7)
+        self.assertEqual(by_sku["DRAMEX_MICROSD_16GB"]["source"], "dramexchange")
 
     def test_price_history_prune_dates_unblocks_newer_real_quote(self):
         session = MagicMock()
         existing_doc = {
             "fields": {
-                "date": syncer.to_value("2026-12-27"),
-                "avg": syncer.to_value(243.6),
+                "sku": syncer.to_value("DRAMEX_DDR5_UDIMM_16GB"),
+                "label": syncer.to_value("DDR5 UDIMM 16GB"),
+                "category": syncer.to_value("模組報價"),
+                "unit": syncer.to_value("USD"),
+                "updatedAt": syncer.to_value("2026-12-27 21:00:00"),
                 "points": syncer.to_value([
                     {"date": "2026-12-14", "avg": 243.6, "low": 225.0, "high": 278.0, "unit": "USD", "sku": "DRAMEX_DDR5_UDIMM_16GB"},
                     {"date": "2026-12-27", "avg": 243.6, "low": 225.0, "high": 278.0, "unit": "USD", "sku": "DRAMEX_DDR5_UDIMM_16GB"},
@@ -224,6 +229,9 @@ class TestSyncFirestore(unittest.TestCase):
 
         items = [{
             "sku": "DRAMEX_DDR5_UDIMM_16GB",
+            "label": "DDR5 UDIMM 16GB",
+            "category": "模組報價",
+            "unit": "USD",
             "date": "2026-12-21",
             "avg": 243.267,
             "low": 225.0,
@@ -238,28 +246,28 @@ class TestSyncFirestore(unittest.TestCase):
         self.assertEqual(updated, 1)
 
         fields = session.request.call_args_list[1].kwargs["json"]["fields"]
-        self.assertEqual(syncer.from_value(fields["date"]), "2026-12-21")
-        self.assertEqual(syncer.from_value(fields["avg"]), 243.267)
-        self.assertEqual(syncer.from_value(fields["changePct"]), -0.14)
+        self.assertEqual(set(fields.keys()), syncer.ALLOWED_HISTORY_KEYS)
         pts = syncer.from_value(fields["points"])
         self.assertEqual([p["date"] for p in pts], ["2026-12-14", "2026-12-21"])
+        self.assertEqual(pts[-1]["avg"], 243.267)
         self.assertEqual(pts[-1]["changePct"], -0.14)
 
-    def test_prune_daily_snapshots_preserves_other_sources_and_deletes_empty(self):
+    def test_prune_daily_snapshots_preserves_other_sources_and_migrates_legacy(self):
         session = MagicMock()
         existing_daily_doc = {
             "fields": {
                 "source": syncer.to_value("mixed"),
                 "quotes": syncer.to_value({
                     "DRAMEX_DDR5_UDIMM_16GB": {"sku": "DRAMEX_DDR5_UDIMM_16GB", "avg": 243.6, "date": "2026-12-27"},
-                    "OTHER_SOURCE_SKU": {"sku": "OTHER_SOURCE_SKU", "avg": 99.0, "date": "2026-12-27"},
+                    "OTHER_SOURCE_SKU": {"sku": "OTHER_SOURCE_SKU", "avg": 99.0, "category": "行動記憶體", "date": "2026-12-27"},
                 }),
             }
         }
         get_resp = MagicMock(status_code=200)
         get_resp.json.return_value = existing_daily_doc
+        del_resp = MagicMock(status_code=200)
         patch_resp = MagicMock(status_code=200)
-        session.request.side_effect = [get_resp, patch_resp]
+        session.request.side_effect = [get_resp, del_resp, patch_resp]
 
         items = [{"sku": "DRAMEX_DDR5_UDIMM_16GB", "date": "2026-12-21", "avg": 243.267}]
         cleaned = syncer.prune_daily_snapshots(
@@ -267,11 +275,12 @@ class TestSyncFirestore(unittest.TestCase):
             items, prune_dates={"2026-12-27"},
         )
         self.assertEqual(cleaned, 1)
-        patch_call = session.request.call_args_list[1]
-        self.assertEqual(patch_call.args[0], "PATCH")
-        quotes = syncer.from_value(patch_call.kwargs["json"]["fields"]["quotes"])
-        self.assertNotIn("DRAMEX_DDR5_UDIMM_16GB", quotes)
-        self.assertIn("OTHER_SOURCE_SKU", quotes)
+        self.assertEqual([c.args[0] for c in session.request.call_args_list], ["GET", "DELETE", "PATCH"])
+        fields = session.request.call_args_list[2].kwargs["json"]["fields"]
+        self.assertEqual(set(fields.keys()), syncer.ALLOWED_DAILY_KEYS)
+        skus = [x["sku"] for x in syncer.from_value(fields["items"])]
+        self.assertNotIn("DRAMEX_DDR5_UDIMM_16GB", skus)
+        self.assertIn("OTHER_SOURCE_SKU", skus)
 
     def test_daily_snapshot_aborts_on_get_error(self):
         session = MagicMock()
@@ -291,7 +300,7 @@ class TestSyncFirestore(unittest.TestCase):
         session.request.side_effect = [get_resp, patch_resp]
 
         items = [{
-            "sku": "DRAMEX_LPDDR4X_64GB",
+            "sku": "CFM_LPDDR4X_64GB",
             "label": "LPDDR4X 64Gb",
             "category": "行動記憶體",
             "unit": "USD",
@@ -312,11 +321,11 @@ class TestSyncFirestore(unittest.TestCase):
         )
         self.assertEqual(updated, 1)
         fields = session.request.call_args_list[1].kwargs["json"]["fields"]
-        self.assertEqual(syncer.from_value(fields["source"]), "chinaflashmarket")
+        self.assertEqual(set(fields.keys()), syncer.ALLOWED_HISTORY_KEYS)
         self.assertEqual(syncer.from_value(fields["category"]), "行動記憶體")
-        self.assertEqual(syncer.from_value(fields["avg"]), 84.0)
         pts = syncer.from_value(fields["points"])
         self.assertEqual([p["date"] for p in pts], ["2026-12-08", "2026-12-15", "2026-12-22"])
+        self.assertEqual(pts[-1]["source"], "chinaflashmarket")
 
 
 class TestFetchChinaFlashMarket(unittest.TestCase):
@@ -420,11 +429,12 @@ class TestFetchChinaFlashMarket(unittest.TestCase):
         daily_get = MagicMock(status_code=200)
         daily_get.json.return_value = {
             "fields": {
-                "source": syncer.to_value("chinaflashmarket"),
-                "quotes": syncer.to_value({
-                    "DRAMEX_LPDDR4X_64GB": {"sku": "DRAMEX_LPDDR4X_64GB", "avg": 84.0},
-                    "CFM_LPDDR4X_64GB": {"sku": "CFM_LPDDR4X_64GB", "avg": 84.0},
-                }),
+                "date": syncer.to_value("2026-12-22"),
+                "updatedAt": syncer.to_value("2026-12-28 20:00:00"),
+                "items": syncer.to_value([
+                    {"sku": "DRAMEX_LPDDR4X_64GB", "label": "LPDDR4X 64Gb", "category": "行動記憶體", "unit": "USD", "avg": 84.0, "changePct": 0.0},
+                    {"sku": "CFM_LPDDR4X_64GB", "label": "LPDDR4X 64Gb", "category": "行動記憶體", "unit": "USD", "avg": 84.0, "changePct": 0.0},
+                ]),
             }
         }
         daily_patch = MagicMock(status_code=200)
@@ -438,11 +448,11 @@ class TestFetchChinaFlashMarket(unittest.TestCase):
         self.assertEqual(removed, 1)
         self.assertEqual(session.request.call_args_list[0].args[0], "DELETE")
         self.assertIn("DRAMEX_LPDDR4X_64GB", session.request.call_args_list[0].args[1])
-        patch_quotes = syncer.from_value(
-            session.request.call_args_list[2].kwargs["json"]["fields"]["quotes"]
-        )
-        self.assertNotIn("DRAMEX_LPDDR4X_64GB", patch_quotes)
-        self.assertIn("CFM_LPDDR4X_64GB", patch_quotes)
+        patch_fields = session.request.call_args_list[2].kwargs["json"]["fields"]
+        self.assertEqual(set(patch_fields.keys()), syncer.ALLOWED_DAILY_KEYS)
+        skus = [x["sku"] for x in syncer.from_value(patch_fields["items"])]
+        self.assertNotIn("DRAMEX_LPDDR4X_64GB", skus)
+        self.assertIn("CFM_LPDDR4X_64GB", skus)
 
     def test_failed_cfm_fetch_preserves_existing_json(self):
         with tempfile.TemporaryDirectory() as tmpdir:
