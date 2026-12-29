@@ -39,6 +39,18 @@ def load_config() -> dict:
     }
 
 
+def format_firestore_error(resp: requests.Response) -> str:
+    try:
+        err = resp.json().get("error", {})
+        status = err.get("status") or ""
+        msg = err.get("message") or ""
+        if status or msg:
+            return f"{status}: {msg}".strip(": ")
+    except Exception:
+        pass
+    return (getattr(resp, "text", "") or "")[:200].strip()
+
+
 def request_with_retry(
     session: requests.Session,
     method: str,
@@ -294,8 +306,10 @@ def sync_price_history(
             timeout=20,
         )
         if not (200 <= patch_resp.status_code < 300):
+            detail = format_firestore_error(patch_resp)
             raise RuntimeError(
                 f"寫入 memory_price_history/{sku} 失敗 (HTTP {patch_resp.status_code})"
+                + (f": {detail}" if detail else "")
             )
         updated += 1
 
@@ -475,8 +489,10 @@ def sync_daily_snapshot(
             timeout=20,
         )
         if not (200 <= resp.status_code < 300):
+            detail = format_firestore_error(resp)
             raise RuntimeError(
                 f"寫入 memory_prices_daily/{date} 失敗 (HTTP {resp.status_code})"
+                + (f": {detail}" if detail else "")
             )
         synced_days += 1
 
