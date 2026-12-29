@@ -2,8 +2,9 @@ name: Fetch DRAMeXchange Snapshot
 
 on:
   schedule:
-    - cron: "23 10 * * *" # UTC 10:23 = 台灣時間 18:23（避開整半點排程尖峰）
-    - cron: "43 11 * * *" # UTC 11:43 = 台灣時間 19:43（備援補跑，冪等不重複）
+    - cron: "13 3 * * *"  # UTC 03:13 = 台灣時間 11:13（DRAMeXchange 上午盤 / CFM 11:00 更新後）
+    - cron: "23 10 * * *" # UTC 10:23 = 台灣時間 18:23（DRAMeXchange 18:10 收盤後，同日覆蓋最新價）
+    - cron: "43 11 * * *" # UTC 11:43 = 台灣時間 19:43（晚間備援補跑，冪等不重複）
   workflow_dispatch:
     inputs:
       prune_dates:
