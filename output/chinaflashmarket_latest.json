@@ -1,8 +1,8 @@
 {
   "source": "chinaflashmarket",
-  "fetchedAt": "2026-12-30 20:24:10",
+  "fetchedAt": "2026-12-30 23:23:40",
   "date": "2026-12-29",
-  "count": 4,
+  "count": 6,
   "items": [
     {
       "sku": "CFM_LPDDR4X_64GB",
@@ -555,6 +555,560 @@
           "source": "chinaflashmarket"
         }
       ]
+    },
+    {
+      "sku": "CFM_OEM_SSD_1TB_SATA",
+      "label": "OEM SSD 1TB SATA（OEM 品牌廠／工控價格）",
+      "category": "合約報價",
+      "unit": "USD",
+      "avg": 146.0,
+      "high": 148.0,
+      "low": 144.0,
+      "prevAvg": 149.0,
+      "changeVal": -3.0,
+      "changePct": -2.01,
+      "date": "2026-12-29",
+      "source": "chinaflashmarket",
+      "url": "https://www.chinaflashmarket.com/price/ews/100249",
+      "historyPoints": [
+        {
+          "date": "2026-06-30",
+          "avg": 195.0,
+          "low": 193.0,
+          "high": 197.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_1TB_SATA",
+          "source": "chinaflashmarket"
+        },
+        {
+          "date": "2026-07-07",
+          "avg": 195.0,
+          "low": 193.0,
+          "high": 197.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_1TB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-07-14",
+          "avg": 195.0,
+          "low": 193.0,
+          "high": 197.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_1TB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-07-21",
+          "avg": 195.0,
+          "low": 193.0,
+          "high": 197.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_1TB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-07-28",
+          "avg": 195.0,
+          "low": 193.0,
+          "high": 197.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_1TB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-08-04",
+          "avg": 195.0,
+          "low": 193.0,
+          "high": 197.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_1TB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-08-11",
+          "avg": 195.0,
+          "low": 193.0,
+          "high": 197.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_1TB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-08-18",
+          "avg": 195.0,
+          "low": 193.0,
+          "high": 197.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_1TB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-08-25",
+          "avg": 195.0,
+          "low": 193.0,
+          "high": 197.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_1TB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-09-01",
+          "avg": 195.0,
+          "low": 193.0,
+          "high": 197.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_1TB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-09-08",
+          "avg": 195.0,
+          "low": 193.0,
+          "high": 197.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_1TB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-09-15",
+          "avg": 195.0,
+          "low": 193.0,
+          "high": 197.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_1TB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-09-22",
+          "avg": 195.0,
+          "low": 193.0,
+          "high": 197.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_1TB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-09-29",
+          "avg": 195.0,
+          "low": 193.0,
+          "high": 197.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_1TB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-10-13",
+          "avg": 195.0,
+          "low": 193.0,
+          "high": 197.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_1TB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-10-20",
+          "avg": 195.0,
+          "low": 193.0,
+          "high": 197.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_1TB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-10-27",
+          "avg": 195.0,
+          "low": 193.0,
+          "high": 197.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_1TB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-11-03",
+          "avg": 195.0,
+          "low": 193.0,
+          "high": 197.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_1TB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-11-10",
+          "avg": 195.0,
+          "low": 193.0,
+          "high": 197.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_1TB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-11-17",
+          "avg": 180.0,
+          "low": 178.0,
+          "high": 182.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_1TB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": -7.69
+        },
+        {
+          "date": "2026-11-24",
+          "avg": 175.0,
+          "low": 173.0,
+          "high": 177.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_1TB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": -2.78
+        },
+        {
+          "date": "2026-12-01",
+          "avg": 160.0,
+          "low": 158.0,
+          "high": 162.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_1TB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": -8.57
+        },
+        {
+          "date": "2026-12-08",
+          "avg": 155.0,
+          "low": 153.0,
+          "high": 157.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_1TB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": -3.12
+        },
+        {
+          "date": "2026-12-15",
+          "avg": 152.0,
+          "low": 150.0,
+          "high": 154.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_1TB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": -1.94
+        },
+        {
+          "date": "2026-12-22",
+          "avg": 149.0,
+          "low": 147.0,
+          "high": 151.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_1TB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": -1.97
+        },
+        {
+          "date": "2026-12-29",
+          "avg": 146.0,
+          "low": 144.0,
+          "high": 148.0,
+          "changePct": -2.01,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_1TB_SATA",
+          "source": "chinaflashmarket"
+        }
+      ],
+      "note": "OEM 品牌廠／工控價格"
+    },
+    {
+      "sku": "CFM_OEM_SSD_2TB_PCIE4",
+      "label": "OEM SSD 2TB PCIe 4.0（OEM 品牌廠／工控價格）",
+      "category": "合約報價",
+      "unit": "USD",
+      "avg": 376.0,
+      "high": 381.0,
+      "low": 374.0,
+      "prevAvg": 379.0,
+      "changeVal": -3.0,
+      "changePct": -0.79,
+      "date": "2026-12-29",
+      "source": "chinaflashmarket",
+      "url": "https://www.chinaflashmarket.com/price/ews/100253",
+      "historyPoints": [
+        {
+          "date": "2026-06-30",
+          "avg": 400.0,
+          "low": 398.0,
+          "high": 405.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket"
+        },
+        {
+          "date": "2026-07-07",
+          "avg": 400.0,
+          "low": 398.0,
+          "high": 405.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-07-14",
+          "avg": 400.0,
+          "low": 398.0,
+          "high": 405.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-07-21",
+          "avg": 400.0,
+          "low": 398.0,
+          "high": 405.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-07-28",
+          "avg": 400.0,
+          "low": 398.0,
+          "high": 405.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-08-04",
+          "avg": 400.0,
+          "low": 398.0,
+          "high": 405.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-08-11",
+          "avg": 400.0,
+          "low": 398.0,
+          "high": 405.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-08-18",
+          "avg": 400.0,
+          "low": 398.0,
+          "high": 405.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-08-25",
+          "avg": 400.0,
+          "low": 398.0,
+          "high": 405.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-09-01",
+          "avg": 400.0,
+          "low": 398.0,
+          "high": 405.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-09-08",
+          "avg": 400.0,
+          "low": 398.0,
+          "high": 405.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-09-15",
+          "avg": 400.0,
+          "low": 398.0,
+          "high": 405.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-09-22",
+          "avg": 400.0,
+          "low": 398.0,
+          "high": 405.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-09-29",
+          "avg": 400.0,
+          "low": 398.0,
+          "high": 405.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-10-13",
+          "avg": 400.0,
+          "low": 398.0,
+          "high": 405.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-10-20",
+          "avg": 400.0,
+          "low": 398.0,
+          "high": 405.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-10-27",
+          "avg": 400.0,
+          "low": 398.0,
+          "high": 405.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-11-03",
+          "avg": 400.0,
+          "low": 398.0,
+          "high": 405.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-11-10",
+          "avg": 400.0,
+          "low": 398.0,
+          "high": 405.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-11-17",
+          "avg": 400.0,
+          "low": 398.0,
+          "high": 405.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-11-24",
+          "avg": 390.0,
+          "low": 388.0,
+          "high": 395.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": -2.5
+        },
+        {
+          "date": "2026-12-01",
+          "avg": 385.0,
+          "low": 383.0,
+          "high": 390.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": -1.28
+        },
+        {
+          "date": "2026-12-08",
+          "avg": 385.0,
+          "low": 383.0,
+          "high": 390.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-12-15",
+          "avg": 382.0,
+          "low": 380.0,
+          "high": 387.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": -0.78
+        },
+        {
+          "date": "2026-12-22",
+          "avg": 379.0,
+          "low": 377.0,
+          "high": 384.0,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": -0.79
+        },
+        {
+          "date": "2026-12-29",
+          "avg": 376.0,
+          "low": 374.0,
+          "high": 381.0,
+          "changePct": -0.79,
+          "unit": "USD",
+          "sku": "CFM_OEM_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket"
+        }
+      ],
+      "note": "OEM 品牌廠／工控價格"
     },
     {
       "sku": "CFM_NAND_INDEX",
