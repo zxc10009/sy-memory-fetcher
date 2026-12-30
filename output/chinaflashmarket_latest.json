@@ -1,8 +1,8 @@
 {
   "source": "chinaflashmarket",
-  "fetchedAt": "2026-12-30 23:23:40",
+  "fetchedAt": "2026-12-30 23:27:09",
   "date": "2026-12-29",
-  "count": 6,
+  "count": 8,
   "items": [
     {
       "sku": "CFM_LPDDR4X_64GB",
@@ -1109,6 +1109,560 @@
         }
       ],
       "note": "OEM 品牌廠／工控價格"
+    },
+    {
+      "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
+      "label": "Channel SSD 2TB PCIe 4.0（批發流通現貨）",
+      "category": "閃存現貨",
+      "unit": "USD",
+      "avg": 220.0,
+      "high": 224.0,
+      "low": 217.0,
+      "prevAvg": 220.0,
+      "changeVal": 0.0,
+      "changePct": 0.0,
+      "date": "2026-12-29",
+      "source": "chinaflashmarket",
+      "url": "https://www.chinaflashmarket.com/price/ews/100245",
+      "historyPoints": [
+        {
+          "date": "2026-06-30",
+          "avg": 250.0,
+          "low": 247.0,
+          "high": 254.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket"
+        },
+        {
+          "date": "2026-07-07",
+          "avg": 250.0,
+          "low": 247.0,
+          "high": 254.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-07-14",
+          "avg": 250.0,
+          "low": 247.0,
+          "high": 254.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-07-21",
+          "avg": 250.0,
+          "low": 247.0,
+          "high": 254.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-07-28",
+          "avg": 250.0,
+          "low": 247.0,
+          "high": 254.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-08-04",
+          "avg": 250.0,
+          "low": 247.0,
+          "high": 254.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-08-11",
+          "avg": 250.0,
+          "low": 247.0,
+          "high": 254.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-08-18",
+          "avg": 250.0,
+          "low": 247.0,
+          "high": 254.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-08-25",
+          "avg": 250.0,
+          "low": 247.0,
+          "high": 254.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-09-01",
+          "avg": 250.0,
+          "low": 247.0,
+          "high": 254.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-09-08",
+          "avg": 250.0,
+          "low": 247.0,
+          "high": 254.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-09-15",
+          "avg": 250.0,
+          "low": 247.0,
+          "high": 254.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-09-22",
+          "avg": 250.0,
+          "low": 247.0,
+          "high": 254.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-09-29",
+          "avg": 250.0,
+          "low": 247.0,
+          "high": 254.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-10-13",
+          "avg": 250.0,
+          "low": 247.0,
+          "high": 254.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-10-20",
+          "avg": 250.0,
+          "low": 247.0,
+          "high": 254.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-10-27",
+          "avg": 240.0,
+          "low": 237.0,
+          "high": 244.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": -4.0
+        },
+        {
+          "date": "2026-11-03",
+          "avg": 235.0,
+          "low": 232.0,
+          "high": 239.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": -2.08
+        },
+        {
+          "date": "2026-11-10",
+          "avg": 235.0,
+          "low": 232.0,
+          "high": 239.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-11-17",
+          "avg": 235.0,
+          "low": 232.0,
+          "high": 239.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-11-24",
+          "avg": 230.0,
+          "low": 227.0,
+          "high": 234.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": -2.13
+        },
+        {
+          "date": "2026-12-01",
+          "avg": 225.0,
+          "low": 222.0,
+          "high": 229.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": -2.17
+        },
+        {
+          "date": "2026-12-08",
+          "avg": 220.0,
+          "low": 217.0,
+          "high": 224.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": -2.22
+        },
+        {
+          "date": "2026-12-15",
+          "avg": 220.0,
+          "low": 217.0,
+          "high": 224.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-12-22",
+          "avg": 220.0,
+          "low": 217.0,
+          "high": 224.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-12-29",
+          "avg": 220.0,
+          "low": 217.0,
+          "high": 224.0,
+          "changePct": 0.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
+          "source": "chinaflashmarket"
+        }
+      ],
+      "note": "批發流通現貨"
+    },
+    {
+      "sku": "CFM_CHANNEL_SSD_480GB_SATA",
+      "label": "Channel SSD 480GB SATA（批發流通現貨）",
+      "category": "閃存現貨",
+      "unit": "USD",
+      "avg": 51.0,
+      "high": 52.0,
+      "low": 48.5,
+      "prevAvg": 51.0,
+      "changeVal": 0.0,
+      "changePct": 0.0,
+      "date": "2026-12-29",
+      "source": "chinaflashmarket",
+      "url": "https://www.chinaflashmarket.com/price/ews/100179",
+      "historyPoints": [
+        {
+          "date": "2026-06-30",
+          "avg": 65.0,
+          "low": 62.5,
+          "high": 66.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_480GB_SATA",
+          "source": "chinaflashmarket"
+        },
+        {
+          "date": "2026-07-07",
+          "avg": 65.0,
+          "low": 62.5,
+          "high": 66.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_480GB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-07-14",
+          "avg": 65.0,
+          "low": 62.5,
+          "high": 66.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_480GB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-07-21",
+          "avg": 65.0,
+          "low": 62.5,
+          "high": 66.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_480GB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-07-28",
+          "avg": 65.0,
+          "low": 62.5,
+          "high": 66.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_480GB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-08-04",
+          "avg": 65.0,
+          "low": 62.5,
+          "high": 66.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_480GB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-08-11",
+          "avg": 65.0,
+          "low": 62.5,
+          "high": 66.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_480GB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-08-18",
+          "avg": 65.0,
+          "low": 62.5,
+          "high": 66.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_480GB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-08-25",
+          "avg": 65.0,
+          "low": 62.5,
+          "high": 66.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_480GB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-09-01",
+          "avg": 65.0,
+          "low": 62.5,
+          "high": 66.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_480GB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-09-08",
+          "avg": 65.0,
+          "low": 62.5,
+          "high": 66.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_480GB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-09-15",
+          "avg": 65.0,
+          "low": 62.5,
+          "high": 66.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_480GB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-09-22",
+          "avg": 65.0,
+          "low": 62.5,
+          "high": 66.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_480GB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-09-29",
+          "avg": 65.0,
+          "low": 62.5,
+          "high": 66.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_480GB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-10-13",
+          "avg": 65.0,
+          "low": 62.5,
+          "high": 66.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_480GB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-10-20",
+          "avg": 65.0,
+          "low": 62.5,
+          "high": 66.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_480GB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-10-27",
+          "avg": 60.0,
+          "low": 57.5,
+          "high": 61.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_480GB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": -7.69
+        },
+        {
+          "date": "2026-11-03",
+          "avg": 58.0,
+          "low": 55.5,
+          "high": 59.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_480GB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": -3.33
+        },
+        {
+          "date": "2026-11-10",
+          "avg": 58.0,
+          "low": 55.5,
+          "high": 59.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_480GB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-11-17",
+          "avg": 58.0,
+          "low": 55.5,
+          "high": 59.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_480GB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-11-24",
+          "avg": 55.0,
+          "low": 52.5,
+          "high": 56.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_480GB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": -5.17
+        },
+        {
+          "date": "2026-12-01",
+          "avg": 54.0,
+          "low": 51.5,
+          "high": 55.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_480GB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": -1.82
+        },
+        {
+          "date": "2026-12-08",
+          "avg": 51.0,
+          "low": 48.5,
+          "high": 52.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_480GB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": -5.56
+        },
+        {
+          "date": "2026-12-15",
+          "avg": 51.0,
+          "low": 48.5,
+          "high": 52.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_480GB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-12-22",
+          "avg": 51.0,
+          "low": 48.5,
+          "high": 52.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_480GB_SATA",
+          "source": "chinaflashmarket",
+          "changePct": 0.0
+        },
+        {
+          "date": "2026-12-29",
+          "avg": 51.0,
+          "low": 48.5,
+          "high": 52.0,
+          "changePct": 0.0,
+          "unit": "USD",
+          "sku": "CFM_CHANNEL_SSD_480GB_SATA",
+          "source": "chinaflashmarket"
+        }
+      ],
+      "note": "批發流通現貨"
     },
     {
       "sku": "CFM_NAND_INDEX",
