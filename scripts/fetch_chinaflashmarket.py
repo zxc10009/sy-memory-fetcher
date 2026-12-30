@@ -36,7 +36,8 @@ CFM_PRODUCTS = [
         "id": "100249",
         "url": "https://www.chinaflashmarket.com/price/ews/100249",
         "sku": "CFM_OEM_SSD_1TB_SATA",
-        "label": "OEM SSD 1TB SATA",
+        "label": "SSD 1TB SATA",
+        "use_config_label": True,
         "note": "OEM 品牌廠／工控價格",
         "category": "合約報價",
         "unit": "USD",
@@ -46,7 +47,8 @@ CFM_PRODUCTS = [
         "id": "100253",
         "url": "https://www.chinaflashmarket.com/price/ews/100253",
         "sku": "CFM_OEM_SSD_2TB_PCIE4",
-        "label": "OEM SSD 2TB PCIe 4.0",
+        "label": "SSD 2TB PCIe 4.0",
+        "use_config_label": True,
         "note": "OEM 品牌廠／工控價格",
         "category": "合約報價",
         "unit": "USD",
@@ -56,7 +58,8 @@ CFM_PRODUCTS = [
         "id": "100245",
         "url": "https://www.chinaflashmarket.com/price/ews/100245",
         "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
-        "label": "Channel SSD 2TB PCIe 4.0",
+        "label": "SSD 2TB PCIe 4.0",
+        "use_config_label": True,
         "note": "批發流通現貨",
         "category": "閃存現貨",
         "unit": "USD",
@@ -66,7 +69,8 @@ CFM_PRODUCTS = [
         "id": "100179",
         "url": "https://www.chinaflashmarket.com/price/ews/100179",
         "sku": "CFM_CHANNEL_SSD_480GB_SATA",
-        "label": "Channel SSD 480GB SATA",
+        "label": "SSD 480GB SATA",
+        "use_config_label": True,
         "note": "批發流通現貨",
         "category": "閃存現貨",
         "unit": "USD",
@@ -166,7 +170,10 @@ def parse_cfm_product(html: str, product_cfg: dict) -> dict:
         raise RuntimeError(f"找不到 {product_cfg['url']} 的報價區塊 (.topprice-info)")
 
     h1 = info_box.select_one("h1")
-    base_label = clean_text(h1.get_text(" ", strip=True)) if h1 else product_cfg["label"]
+    if product_cfg.get("use_config_label"):
+        base_label = clean_text(product_cfg["label"])
+    else:
+        base_label = clean_text(h1.get_text(" ", strip=True)) if h1 else product_cfg["label"]
     note = clean_text(product_cfg.get("note") or "")
     label = f"{base_label}（{note}）" if note else base_label
 
