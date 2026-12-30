@@ -1,6 +1,6 @@
 {
   "source": "chinaflashmarket",
-  "fetchedAt": "2026-12-30 23:27:09",
+  "fetchedAt": "2026-12-30 23:41:10",
   "date": "2026-12-29",
   "count": 8,
   "items": [
@@ -558,7 +558,7 @@
     },
     {
       "sku": "CFM_OEM_SSD_1TB_SATA",
-      "label": "OEM SSD 1TB SATA（OEM 品牌廠／工控價格）",
+      "label": "SSD 1TB SATA（OEM 品牌廠／工控價格）",
       "category": "合約報價",
       "unit": "USD",
       "avg": 146.0,
@@ -835,7 +835,7 @@
     },
     {
       "sku": "CFM_OEM_SSD_2TB_PCIE4",
-      "label": "OEM SSD 2TB PCIe 4.0（OEM 品牌廠／工控價格）",
+      "label": "SSD 2TB PCIe 4.0（OEM 品牌廠／工控價格）",
       "category": "合約報價",
       "unit": "USD",
       "avg": 376.0,
@@ -1112,7 +1112,7 @@
     },
     {
       "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
-      "label": "Channel SSD 2TB PCIe 4.0（批發流通現貨）",
+      "label": "SSD 2TB PCIe 4.0（批發流通現貨）",
       "category": "閃存現貨",
       "unit": "USD",
       "avg": 220.0,
@@ -1389,7 +1389,7 @@
     },
     {
       "sku": "CFM_CHANNEL_SSD_480GB_SATA",
-      "label": "Channel SSD 480GB SATA（批發流通現貨）",
+      "label": "SSD 480GB SATA（批發流通現貨）",
       "category": "閃存現貨",
       "unit": "USD",
       "avg": 51.0,
