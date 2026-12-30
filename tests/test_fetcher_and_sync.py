@@ -376,10 +376,15 @@ class TestFetchChinaFlashMarket(unittest.TestCase):
         self.assertIn("DRAMEX_LPDDR5X_128GB", skus)
         self.assertIn("CFM_OEM_SSD_1TB_SATA", skus)
         self.assertIn("CFM_OEM_SSD_2TB_PCIE4", skus)
+        self.assertIn("CFM_CHANNEL_SSD_2TB_PCIE4", skus)
+        self.assertIn("CFM_CHANNEL_SSD_480GB_SATA", skus)
         for p in cfm_fetcher.CFM_PRODUCTS:
             if p["sku"].startswith("CFM_OEM_SSD_"):
                 self.assertEqual(p["note"], "OEM 品牌廠／工控價格")
                 self.assertEqual(p["category"], "合約報價")
+            elif p["sku"].startswith("CFM_CHANNEL_SSD_"):
+                self.assertEqual(p["note"], "批發流通現貨")
+                self.assertEqual(p["category"], "閃存現貨")
         idx_skus = [i["sku"] for i in cfm_fetcher.CFM_INDICES]
         self.assertEqual(idx_skus, ["CFM_NAND_INDEX", "CFM_DRAM_INDEX"])
 

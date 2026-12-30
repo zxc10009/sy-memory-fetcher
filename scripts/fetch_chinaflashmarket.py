@@ -52,6 +52,26 @@ CFM_PRODUCTS = [
         "unit": "USD",
         "source": "chinaflashmarket",
     },
+    {
+        "id": "100245",
+        "url": "https://www.chinaflashmarket.com/price/ews/100245",
+        "sku": "CFM_CHANNEL_SSD_2TB_PCIE4",
+        "label": "Channel SSD 2TB PCIe 4.0",
+        "note": "批發流通現貨",
+        "category": "閃存現貨",
+        "unit": "USD",
+        "source": "chinaflashmarket",
+    },
+    {
+        "id": "100179",
+        "url": "https://www.chinaflashmarket.com/price/ews/100179",
+        "sku": "CFM_CHANNEL_SSD_480GB_SATA",
+        "label": "Channel SSD 480GB SATA",
+        "note": "批發流通現貨",
+        "category": "閃存現貨",
+        "unit": "USD",
+        "source": "chinaflashmarket",
+    },
 ]
 
 CFM_INDEX_URL = "https://www.chinaflashmarket.com/price"
