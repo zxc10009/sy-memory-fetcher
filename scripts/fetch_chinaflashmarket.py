@@ -32,6 +32,26 @@ CFM_PRODUCTS = [
         "unit": "USD",
         "source": "chinaflashmarket",
     },
+    {
+        "id": "100249",
+        "url": "https://www.chinaflashmarket.com/price/ews/100249",
+        "sku": "CFM_OEM_SSD_1TB_SATA",
+        "label": "OEM SSD 1TB SATA",
+        "note": "OEM 品牌廠／工控價格",
+        "category": "合約報價",
+        "unit": "USD",
+        "source": "chinaflashmarket",
+    },
+    {
+        "id": "100253",
+        "url": "https://www.chinaflashmarket.com/price/ews/100253",
+        "sku": "CFM_OEM_SSD_2TB_PCIE4",
+        "label": "OEM SSD 2TB PCIe 4.0",
+        "note": "OEM 品牌廠／工控價格",
+        "category": "合約報價",
+        "unit": "USD",
+        "source": "chinaflashmarket",
+    },
 ]
 
 CFM_INDEX_URL = "https://www.chinaflashmarket.com/price"
@@ -126,7 +146,9 @@ def parse_cfm_product(html: str, product_cfg: dict) -> dict:
         raise RuntimeError(f"找不到 {product_cfg['url']} 的報價區塊 (.topprice-info)")
 
     h1 = info_box.select_one("h1")
-    label = clean_text(h1.get_text(" ", strip=True)) if h1 else product_cfg["label"]
+    base_label = clean_text(h1.get_text(" ", strip=True)) if h1 else product_cfg["label"]
+    note = clean_text(product_cfg.get("note") or "")
+    label = f"{base_label}（{note}）" if note else base_label
 
     price_el = info_box.select_one(".n-price")
     avg = parse_float(price_el.get_text(" ", strip=True)) if price_el else None
@@ -205,7 +227,7 @@ def parse_cfm_product(html: str, product_cfg: dict) -> dict:
         history_points.append(pt)
         prev_point_avg = pt["avg"]
 
-    return {
+    item = {
         "sku": product_cfg["sku"],
         "label": label,
         "category": product_cfg["category"],
@@ -221,6 +243,9 @@ def parse_cfm_product(html: str, product_cfg: dict) -> dict:
         "url": product_cfg["url"],
         "historyPoints": history_points,
     }
+    if note:
+        item["note"] = note
+    return item
 
 
 def parse_cfm_indices(html: str, index_configs: list = None, url: str = CFM_INDEX_URL) -> list:

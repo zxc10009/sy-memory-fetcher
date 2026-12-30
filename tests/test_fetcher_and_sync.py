@@ -374,8 +374,29 @@ class TestFetchChinaFlashMarket(unittest.TestCase):
         skus = [p["sku"] for p in cfm_fetcher.CFM_PRODUCTS]
         self.assertIn("CFM_LPDDR4X_64GB", skus)
         self.assertIn("DRAMEX_LPDDR5X_128GB", skus)
+        self.assertIn("CFM_OEM_SSD_1TB_SATA", skus)
+        self.assertIn("CFM_OEM_SSD_2TB_PCIE4", skus)
+        for p in cfm_fetcher.CFM_PRODUCTS:
+            if p["sku"].startswith("CFM_OEM_SSD_"):
+                self.assertEqual(p["note"], "OEM 品牌廠／工控價格")
+                self.assertEqual(p["category"], "合約報價")
         idx_skus = [i["sku"] for i in cfm_fetcher.CFM_INDICES]
         self.assertEqual(idx_skus, ["CFM_NAND_INDEX", "CFM_DRAM_INDEX"])
+
+    def test_parse_cfm_product_appends_note_to_label(self):
+        cfg = {
+            "id": "100249",
+            "url": "https://www.chinaflashmarket.com/price/ews/100249",
+            "sku": "CFM_OEM_SSD_1TB_SATA",
+            "label": "OEM SSD 1TB SATA",
+            "note": "OEM 品牌廠／工控價格",
+            "category": "合約報價",
+            "unit": "USD",
+            "source": "chinaflashmarket",
+        }
+        item = cfm_fetcher.parse_cfm_product(self.SAMPLE_HTML, cfg)
+        self.assertEqual(item["note"], "OEM 品牌廠／工控價格")
+        self.assertIn("OEM 品牌廠／工控價格", item["label"])
 
     def test_resolve_mmdd_dates_handles_year_rollover(self):
         dates = cfm_fetcher.resolve_mmdd_dates(["12-15", "12-22", "12-29", "01-05"], "2027-01-05")

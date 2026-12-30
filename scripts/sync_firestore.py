@@ -193,7 +193,7 @@ def validate_items(items: list, min_expected_items: int) -> list:
 
 def normalize_daily_item(entry: dict, fallback_date: str = "") -> dict:
     sku = str(entry.get("sku") or "").strip()
-    return {
+    item = {
         "sku": sku,
         "label": str(entry.get("label") or entry.get("name") or sku).strip(),
         "category": str(entry.get("category") or "").strip(),
@@ -205,6 +205,10 @@ def normalize_daily_item(entry: dict, fallback_date: str = "") -> dict:
         "date": str(entry.get("date") or fallback_date).strip(),
         "source": str(entry.get("source") or "dramexchange").strip(),
     }
+    note = str(entry.get("note") or "").strip()
+    if note:
+        item["note"] = note
+    return item
 
 
 def extract_existing_daily_quotes(fields: dict, date: str) -> dict:
