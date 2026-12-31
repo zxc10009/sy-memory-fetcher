@@ -1,7 +1,7 @@
 {
   "source": "dramexchange",
   "url": "https://www.dramexchange.com/",
-  "fetchedAt": "2026-12-31 11:59:02",
+  "fetchedAt": "2026-12-31 19:07:44",
   "date": "2026-12-31",
   "sectionDates": {
     "DRAM Spot Price": "2026-12-31",
@@ -48,12 +48,12 @@
       "label": "DDR4 16Gb (2Gx8) 3200",
       "category": "晶粒現貨",
       "unit": "USD",
-      "avg": 60.75,
+      "avg": 60.625,
       "high": 90.0,
       "low": 35.0,
       "sessionHigh": 90.0,
       "sessionLow": 35.0,
-      "changePct": -1.62,
+      "changePct": -1.82,
       "date": "2026-12-31",
       "source": "dramexchange"
     },
