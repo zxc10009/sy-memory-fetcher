@@ -56,6 +56,32 @@ FRED_SERIES: dict[str, str] = {
     "us10y": "DGS10",
     "fedRate": "DFEDTARU",
 }
+FRED_CPI_SERIES: dict[str, str] = {
+    "cpiYoy": "CPIAUCSL",
+    "coreCpiYoy": "CPILFESL",
+}
+CPI_LOOKBACK_YEARS = 16
+
+YAHOO_CHART_URL = (
+    "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}"
+    "?interval=1d&period1={period1}&period2={period2}"
+)
+DXY_SYMBOL = "DX-Y.NYB"
+DXY_MIN, DXY_MAX, DXY_DECIMALS = 60.0, 140.0, 2
+
+USDTWD_SYMBOL = "TWD=X"
+USDTWD_FRED_FALLBACK = "DEXTAUS"
+USDTWD_MIN, USDTWD_MAX, USDTWD_DECIMALS = 20.0, 45.0, 3
+
+DAILY_FIELDS: tuple[str, ...] = (
+    "wti",
+    "brent",
+    "us2y",
+    "us10y",
+    "fedRate",
+    "dxy",
+    "usdTwd",
+)
 
 CBC_DISCOUNT_RATE_URL = "https://www.cbc.gov.tw/tw/lp-640-1-1-20.html"
 NDC_DATASET_API_URL = "https://data.gov.tw/api/v2/rest/dataset/6099"
@@ -65,7 +91,7 @@ DGBAS_GDP_SDMX_URL = (
 )
 
 SOURCES_META = {
-    "us": "FRED",
+    "us": "FRED / Yahoo Finance",
     "tw": "CBC / NDC / DGBAS",
 }
 
@@ -179,7 +205,7 @@ def _merge_daily_records(
     fetched_series: dict[str, dict[str, float]],
     failed_fields: set[str],
 ) -> list[dict[str, Any]]:
-    """合併各 FRED 欄位成日頻陣列；失敗欄位保留舊值，不清空既有資料。"""
+    """合併各日頻欄位（FRED + Yahoo Finance）成陣列；失敗欄位保留舊值，不清空既有資料。"""
     old_by_date: dict[str, dict[str, Any]] = {}
     for row in existing_daily:
         if isinstance(row, dict):
@@ -198,7 +224,7 @@ def _merge_daily_records(
         entry: dict[str, Any] = {"date": d}
         has_any_value = False
         old_row = old_by_date.get(d, {})
-        for field in FRED_SERIES:
+        for field in DAILY_FIELDS:
             if field in failed_fields:
                 val = old_row.get(field)
             else:
@@ -207,6 +233,174 @@ def _merge_daily_records(
                 has_any_value = True
             entry[field] = val
         if has_any_value:
+            merged.append(entry)
+    return merged
+
+
+def parse_yahoo_chart(
+    payload: dict[str, Any],
+    cutoff_iso: str,
+    min_val: float,
+    max_val: float,
+    decimals: int,
+    filter_weekends: bool = False,
+) -> dict[str, float]:
+    """解析 Yahoo Finance Chart API v8 回應，執行數值防呆與週末過濾。"""
+    chart = payload.get("chart") or {}
+    results = chart.get("result") or []
+    if not results:
+        err = chart.get("error")
+        raise RuntimeError(f"Yahoo Finance 回傳空 result：{err}")
+
+    first = results[0] or {}
+    timestamps = first.get("timestamp") or []
+    indicators = first.get("indicators") or {}
+    quotes = indicators.get("quote") or []
+    closes = (quotes[0].get("close") if quotes else None) or []
+
+    data: dict[str, float] = {}
+    for ts, close in zip(timestamps, closes):
+        if ts is None or close is None:
+            continue
+        try:
+            val = float(close)
+        except (TypeError, ValueError):
+            continue
+        if not math.isfinite(val) or not (min_val <= val <= max_val):
+            continue
+        dt = datetime.fromtimestamp(int(ts), tz=timezone.utc).date()
+        if filter_weekends and dt.weekday() >= 5:
+            continue
+        iso = dt.isoformat()
+        if iso < cutoff_iso:
+            continue
+        data[iso] = round(val, decimals)
+
+    if not data:
+        raise RuntimeError("Yahoo Finance 過濾後無任何有效資料")
+    return data
+
+
+def fetch_yahoo_daily_series(
+    session: requests.Session,
+    symbol: str,
+    cutoff_iso: str,
+    now_ts: int,
+    min_val: float,
+    max_val: float,
+    decimals: int,
+    filter_weekends: bool = False,
+) -> dict[str, float]:
+    """抓取 Yahoo Finance 日頻收盤價序列。"""
+    period1 = now_ts - CPI_LOOKBACK_YEARS * 366 * 86400
+    url = YAHOO_CHART_URL.format(symbol=symbol, period1=period1, period2=now_ts)
+    resp = _get_with_retry(session, url)
+    return parse_yahoo_chart(
+        resp.json(),
+        cutoff_iso=cutoff_iso,
+        min_val=min_val,
+        max_val=max_val,
+        decimals=decimals,
+        filter_weekends=filter_weekends,
+    )
+
+
+def fetch_usd_twd_with_fallback(
+    session: requests.Session,
+    cutoff_iso: str,
+    now_ts: int,
+) -> tuple[dict[str, float], str]:
+    """抓取 USD/TWD 匯率：優先 Yahoo Finance `TWD=X`，失敗自動備援 FRED `DEXTAUS`。"""
+    try:
+        data = fetch_yahoo_daily_series(
+            session,
+            symbol=USDTWD_SYMBOL,
+            cutoff_iso=cutoff_iso,
+            now_ts=now_ts,
+            min_val=USDTWD_MIN,
+            max_val=USDTWD_MAX,
+            decimals=USDTWD_DECIMALS,
+            filter_weekends=True,
+        )
+        return data, f"Yahoo/{USDTWD_SYMBOL}"
+    except Exception as yf_exc:
+        print(
+            f"[WARN] Yahoo {USDTWD_SYMBOL} 失敗，改用備援 FRED {USDTWD_FRED_FALLBACK}：{yf_exc}",
+            file=sys.stderr,
+        )
+        raw = fetch_fred_series(session, USDTWD_FRED_FALLBACK, cutoff_iso=cutoff_iso)
+        cleaned: dict[str, float] = {}
+        for d, val in raw.items():
+            if not (USDTWD_MIN <= val <= USDTWD_MAX):
+                continue
+            if date.fromisoformat(d).weekday() >= 5:
+                continue
+            cleaned[d] = round(val, USDTWD_DECIMALS)
+        if not cleaned:
+            raise RuntimeError(
+                f"Yahoo {USDTWD_SYMBOL} 失敗且備援 FRED {USDTWD_FRED_FALLBACK} 無有效資料"
+            ) from yf_exc
+        return cleaned, f"FRED/{USDTWD_FRED_FALLBACK}"
+
+
+def compute_cpi_yoy(index_by_date: dict[str, float], cutoff_month: str) -> dict[str, float]:
+    """將月頻 CPI 指數序列換算為 YoY (%)，僅保留 >= cutoff_month 的月份。"""
+    by_month: dict[str, float] = {}
+    for d, val in index_by_date.items():
+        if val <= 0:
+            continue
+        by_month[d[:7]] = val
+
+    result: dict[str, float] = {}
+    for month_str in sorted(by_month.keys()):
+        if month_str < cutoff_month:
+            continue
+        year_str, mm_str = month_str.split("-")
+        prev_month = f"{int(year_str) - 1:04d}-{mm_str}"
+        prev_val = by_month.get(prev_month)
+        if prev_val is None or prev_val <= 0:
+            continue
+        result[month_str] = round((by_month[month_str] / prev_val - 1.0) * 100.0, 2)
+
+    if not result:
+        raise RuntimeError("CPI YoY 計算後無任何有效資料")
+    return result
+
+
+def _merge_us_cpi_records(
+    cutoff_month: str,
+    existing_cpi: list[dict[str, Any]],
+    fetched_cpi: dict[str, dict[str, float]],
+    failed_fields: set[str],
+) -> list[dict[str, Any]]:
+    """合併美國整體與核心 CPI YoY 月頻序列；失敗欄位保留舊值。"""
+    old_by_month: dict[str, dict[str, Any]] = {}
+    for row in existing_cpi:
+        if isinstance(row, dict):
+            m = row.get("month")
+            if isinstance(m, str) and m >= cutoff_month:
+                old_by_month[m] = row
+
+    all_months: set[str] = set()
+    for field_data in fetched_cpi.values():
+        all_months.update(field_data.keys())
+    if failed_fields:
+        all_months.update(old_by_month.keys())
+
+    merged: list[dict[str, Any]] = []
+    for m in sorted(all_months):
+        old_row = old_by_month.get(m, {})
+        entry: dict[str, Any] = {"month": m}
+        has_any = False
+        for field in ("cpiYoy", "coreCpiYoy"):
+            if field in failed_fields:
+                val = old_row.get(field)
+            else:
+                val = fetched_cpi.get(field, {}).get(m)
+            if val is not None:
+                has_any = True
+            entry[field] = val
+        if has_any:
             merged.append(entry)
     return merged
 
@@ -467,39 +661,83 @@ def write_output_json(path: Path, payload: dict[str, Any]) -> None:
 
 def run(output_path: Path = DEFAULT_OUTPUT_PATH) -> dict[str, Any]:
     now_tw = datetime.now(TW_TZ)
+    now_ts = int(now_tw.timestamp())
     today = now_tw.date()
     cutoff_date = subtract_years(today, LOOKBACK_YEARS)
     cutoff_iso = cutoff_date.isoformat()
     cutoff_month = f"{cutoff_date.year:04d}-{cutoff_date.month:02d}"
+    cutoff_16y_iso = subtract_years(today, CPI_LOOKBACK_YEARS).isoformat()
 
     existing = load_existing_macro(output_path)
     existing_daily = existing.get("daily") if isinstance(existing.get("daily"), list) else []
+    existing_us_cpi = existing.get("usCpi") if isinstance(existing.get("usCpi"), list) else []
     errors: list[str] = []
 
     with _create_session() as session:
         # 1. FRED 5 大日頻序列（單源單欄隔離容錯）
-        fetched_fred: dict[str, dict[str, float]] = {}
-        failed_fred: set[str] = set()
+        fetched_daily: dict[str, dict[str, float]] = {}
+        failed_daily: set[str] = set()
         for field, series_id in FRED_SERIES.items():
             try:
                 series_data = fetch_fred_series(session, series_id, cutoff_iso=cutoff_iso)
-                fetched_fred[field] = series_data
+                fetched_daily[field] = series_data
                 latest_d = max(series_data.keys())
                 print(
                     f"[FRED:{field}/{series_id}] 取得 {len(series_data)} 筆"
                     f"（最新 {latest_d} = {series_data[latest_d]}）"
                 )
             except Exception as exc:
-                failed_fred.add(field)
+                failed_daily.add(field)
                 msg = f"FRED {field} ({series_id}) 抓取失敗：{exc}"
                 errors.append(msg)
                 print(f"[WARN] {msg}", file=sys.stderr)
 
+        # 1b. Yahoo Finance 美元指數 (dxy)
+        try:
+            dxy_data = fetch_yahoo_daily_series(
+                session,
+                symbol=DXY_SYMBOL,
+                cutoff_iso=cutoff_iso,
+                now_ts=now_ts,
+                min_val=DXY_MIN,
+                max_val=DXY_MAX,
+                decimals=DXY_DECIMALS,
+                filter_weekends=False,
+            )
+            fetched_daily["dxy"] = dxy_data
+            latest_d = max(dxy_data.keys())
+            print(
+                f"[Yahoo:dxy/{DXY_SYMBOL}] 取得 {len(dxy_data)} 筆"
+                f"（最新 {latest_d} = {dxy_data[latest_d]}）"
+            )
+        except Exception as exc:
+            failed_daily.add("dxy")
+            msg = f"Yahoo dxy ({DXY_SYMBOL}) 抓取失敗：{exc}"
+            errors.append(msg)
+            print(f"[WARN] {msg}", file=sys.stderr)
+
+        # 1c. 美元／台幣匯率 (usdTwd，Yahoo 優先、FRED DEXTAUS 備援)
+        try:
+            twd_data, twd_source = fetch_usd_twd_with_fallback(
+                session, cutoff_iso=cutoff_iso, now_ts=now_ts
+            )
+            fetched_daily["usdTwd"] = twd_data
+            latest_d = max(twd_data.keys())
+            print(
+                f"[{twd_source}:usdTwd] 取得 {len(twd_data)} 筆"
+                f"（最新 {latest_d} = {twd_data[latest_d]}）"
+            )
+        except Exception as exc:
+            failed_daily.add("usdTwd")
+            msg = f"usdTwd ({USDTWD_SYMBOL} / {USDTWD_FRED_FALLBACK}) 抓取失敗：{exc}"
+            errors.append(msg)
+            print(f"[WARN] {msg}", file=sys.stderr)
+
         daily = _merge_daily_records(
             cutoff_iso=cutoff_iso,
             existing_daily=existing_daily,
-            fetched_series=fetched_fred,
-            failed_fields=failed_fred,
+            fetched_series=fetched_daily,
+            failed_fields=failed_daily,
         )
 
         # 2. 台灣央行重貼現率（twRateChanges）
@@ -553,6 +791,32 @@ def run(output_path: Path = DEFAULT_OUTPUT_PATH) -> dict[str, Any]:
             errors.append(msg)
             print(f"[WARN] {msg}", file=sys.stderr)
 
+        # 5. 美國整體／核心 CPI 年增率（usCpi，往前抓 16 年以計算近 15 年 YoY）
+        fetched_cpi: dict[str, dict[str, float]] = {}
+        failed_cpi: set[str] = set()
+        for field, series_id in FRED_CPI_SERIES.items():
+            try:
+                raw_index = fetch_fred_series(session, series_id, cutoff_iso=cutoff_16y_iso)
+                yoy_map = compute_cpi_yoy(raw_index, cutoff_month=cutoff_month)
+                fetched_cpi[field] = yoy_map
+                latest_m = max(yoy_map.keys())
+                print(
+                    f"[FRED:{field}/{series_id}] 取得 {len(yoy_map)} 筆月資料"
+                    f"（最新 {latest_m} = {yoy_map[latest_m]}%）"
+                )
+            except Exception as exc:
+                failed_cpi.add(field)
+                msg = f"FRED {field} ({series_id}) 抓取失敗：{exc}"
+                errors.append(msg)
+                print(f"[WARN] {msg}", file=sys.stderr)
+
+        us_cpi = _merge_us_cpi_records(
+            cutoff_month=cutoff_month,
+            existing_cpi=existing_us_cpi,
+            fetched_cpi=fetched_cpi,
+            failed_fields=failed_cpi,
+        )
+
     payload: dict[str, Any] = {
         "updatedAt": now_tw.isoformat(timespec="seconds"),
         "sources": dict(SOURCES_META),
@@ -560,6 +824,7 @@ def run(output_path: Path = DEFAULT_OUTPUT_PATH) -> dict[str, Any]:
         "twRateChanges": tw_rate_changes,
         "twBusinessSignal": tw_business_signal,
         "twGdpYoy": tw_gdp_yoy,
+        "usCpi": us_cpi,
         "errors": errors,
     }
     write_output_json(output_path, payload)
@@ -567,7 +832,7 @@ def run(output_path: Path = DEFAULT_OUTPUT_PATH) -> dict[str, Any]:
         f"[done] 已寫入 {output_path}："
         f"daily={len(daily)} / twRateChanges={len(tw_rate_changes)} / "
         f"twBusinessSignal={len(tw_business_signal)} / twGdpYoy={len(tw_gdp_yoy)} / "
-        f"errors={len(errors)}"
+        f"usCpi={len(us_cpi)} / errors={len(errors)}"
     )
     return payload
 
@@ -582,7 +847,7 @@ def main() -> int:
 
     has_any_data = any(
         bool(payload.get(k))
-        for k in ("daily", "twRateChanges", "twBusinessSignal", "twGdpYoy")
+        for k in ("daily", "twRateChanges", "twBusinessSignal", "twGdpYoy", "usCpi")
     )
     if not has_any_data and payload.get("errors"):
         print("[ERROR] 所有資料源皆抓取失敗且無既有資料可保留", file=sys.stderr)

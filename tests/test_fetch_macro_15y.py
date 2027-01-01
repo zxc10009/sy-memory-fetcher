@@ -122,12 +122,83 @@ class TestFetchMacro15Y(unittest.TestCase):
         result = fm.parse_dgbas_gdp_yoy(payload, cutoff_quarter="2026-Q1")
         self.assertEqual(result, [{"quarter": "2026-Q3", "yoy": 14.39}])
 
+    def test_parse_yahoo_chart_dxy_and_usdtwd(self):
+        # 2026-12-26 is Saturday (weekend), 2026-12-31 is Thursday
+        ts_thu = int(fm.datetime(2026, 12, 31, 0, 0, tzinfo=fm.timezone.utc).timestamp())
+        ts_sat = int(fm.datetime(2026, 12, 26, 0, 0, tzinfo=fm.timezone.utc).timestamp())
+        payload = {
+            "chart": {
+                "result": [
+                    {
+                        "timestamp": [ts_sat, ts_thu],
+                        "indicators": {"quote": [{"close": [31.5, 32.7854]}]},
+                    }
+                ]
+            }
+        }
+        twd = fm.parse_yahoo_chart(
+            payload,
+            cutoff_iso="2012-01-01",
+            min_val=20.0,
+            max_val=45.0,
+            decimals=3,
+            filter_weekends=True,
+        )
+        self.assertEqual(twd, {"2026-12-31": 32.785})
+
+        dxy_payload = {
+            "chart": {
+                "result": [
+                    {
+                        "timestamp": [ts_sat, ts_thu],
+                        "indicators": {"quote": [{"close": [150.0, 108.424]}]},
+                    }
+                ]
+            }
+        }
+        dxy = fm.parse_yahoo_chart(
+            dxy_payload,
+            cutoff_iso="2012-01-01",
+            min_val=60.0,
+            max_val=140.0,
+            decimals=2,
+            filter_weekends=False,
+        )
+        self.assertEqual(dxy, {"2026-12-31": 108.42})
+
+    def test_usdtwd_fallback_to_fred_dextaus(self):
+        with (
+            patch.object(fm, "fetch_yahoo_daily_series", side_effect=RuntimeError("YF down")),
+            patch.object(
+                fm,
+                "fetch_fred_series",
+                return_value={
+                    "2026-12-26": 32.0,  # Saturday -> filtered
+                    "2026-12-30": 15.0,  # out of range -> filtered
+                    "2026-12-31": 32.7854,
+                },
+            ),
+        ):
+            data, src = fm.fetch_usd_twd_with_fallback(None, "2012-01-01", 1800000000)
+        self.assertEqual(src, "FRED/DEXTAUS")
+        self.assertEqual(data, {"2026-12-31": 32.785})
+
+    def test_compute_cpi_yoy(self):
+        index = {
+            "2011-11-01": 226.23,
+            "2012-11-01": 230.22,
+            "2025-11-01": 315.49,
+            "2026-11-01": 324.17,
+        }
+        yoy = fm.compute_cpi_yoy(index, cutoff_month="2012-01")
+        self.assertEqual(yoy, {"2012-11": 1.76, "2026-11": 2.75})
+
     def test_fault_isolation_preserves_existing_data(self):
         with tempfile.TemporaryDirectory() as tmp:
             out_path = Path(tmp) / "macro_15y.json"
             existing = {
                 "updatedAt": "2026-12-31T08:00:00+08:00",
-                "sources": {"us": "FRED", "tw": "CBC / NDC / DGBAS"},
+                "sources": {"us": "FRED / Yahoo Finance", "tw": "CBC / NDC / DGBAS"},
                 "daily": [
                     {
                         "date": "2026-12-30",
@@ -136,11 +207,14 @@ class TestFetchMacro15Y(unittest.TestCase):
                         "us2y": 4.2,
                         "us10y": 4.5,
                         "fedRate": 4.25,
+                        "dxy": 107.1,
+                        "usdTwd": 32.99,
                     }
                 ],
                 "twRateChanges": [{"date": "2026-12-18", "rate": 2.125}],
                 "twBusinessSignal": [{"month": "2026-11", "score": 39, "light": "紅"}],
                 "twGdpYoy": [{"quarter": "2026-Q3", "yoy": 14.39}],
+                "usCpi": [{"month": "2026-11", "cpiYoy": 2.75, "coreCpiYoy": 3.31}],
                 "errors": [],
             }
             out_path.write_text(json.dumps(existing, ensure_ascii=False), encoding="utf-8")
@@ -148,29 +222,38 @@ class TestFetchMacro15Y(unittest.TestCase):
             def fake_fred(_session, series_id, cutoff_iso):
                 if series_id == "DCOILWTICO":
                     return {"2026-12-30": 72.5}
+                if series_id == "CPIAUCSL":
+                    return {"2025-11-01": 100.0, "2026-11-01": 103.0}
                 raise RuntimeError(f"simulated outage for {series_id}")
 
             with (
                 patch.object(fm, "fetch_fred_series", side_effect=fake_fred),
+                patch.object(fm, "fetch_yahoo_daily_series", side_effect=RuntimeError("YF down")),
+                patch.object(fm, "fetch_usd_twd_with_fallback", side_effect=RuntimeError("TWD down")),
                 patch.object(fm, "fetch_cbc_discount_rates", side_effect=RuntimeError("CBC down")),
                 patch.object(fm, "fetch_ndc_business_signal", return_value=[{"month": "2026-12", "score": 38, "light": "紅"}]),
                 patch.object(fm, "fetch_dgbas_gdp_yoy", side_effect=RuntimeError("DGBAS down")),
             ):
                 result = fm.run(output_path=out_path)
 
-            # wti updated, other FRED fields preserved
+            # wti updated, other daily fields preserved
             self.assertEqual(result["daily"][0]["wti"], 72.5)
             self.assertEqual(result["daily"][0]["brent"], 75.0)
             self.assertEqual(result["daily"][0]["fedRate"], 4.25)
+            self.assertEqual(result["daily"][0]["dxy"], 107.1)
+            self.assertEqual(result["daily"][0]["usdTwd"], 32.99)
             # CBC & DGBAS preserved old values
             self.assertEqual(result["twRateChanges"], existing["twRateChanges"])
             self.assertEqual(result["twGdpYoy"], existing["twGdpYoy"])
             # NDC updated to fresh value
             self.assertEqual(result["twBusinessSignal"], [{"month": "2026-12", "score": 38, "light": "紅"}])
+            # usCpi: cpiYoy updated, coreCpiYoy preserved
+            self.assertEqual(result["usCpi"], [{"month": "2026-11", "cpiYoy": 3.0, "coreCpiYoy": 3.31}])
             # errors recorded
-            self.assertGreaterEqual(len(result["errors"]), 6)
+            self.assertGreaterEqual(len(result["errors"]), 9)
             self.assertTrue(any("CBC" in e for e in result["errors"]))
             self.assertTrue(any("DGBAS" in e for e in result["errors"]))
+            self.assertTrue(any("CPILFESL" in e for e in result["errors"]))
 
 
 if __name__ == "__main__":
