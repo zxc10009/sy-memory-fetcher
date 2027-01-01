@@ -1,0 +1,9747 @@
+{
+  "updatedAt": "2027-01-01T14:53:59+08:00",
+  "source": "FinMind",
+  "unit": "億元",
+  "data": [
+    {
+      "date": "2017-01-03",
+      "foreignNetBillion": -1.07
+    },
+    {
+      "date": "2017-01-04",
+      "foreignNetBillion": 0.71
+    },
+    {
+      "date": "2017-01-05",
+      "foreignNetBillion": 28.57
+    },
+    {
+      "date": "2017-01-06",
+      "foreignNetBillion": 25.83
+    },
+    {
+      "date": "2017-01-09",
+      "foreignNetBillion": 9.84
+    },
+    {
+      "date": "2017-01-10",
+      "foreignNetBillion": 32.83
+    },
+    {
+      "date": "2017-01-11",
+      "foreignNetBillion": 36.47
+    },
+    {
+      "date": "2017-01-12",
+      "foreignNetBillion": 103.89
+    },
+    {
+      "date": "2017-01-13",
+      "foreignNetBillion": 10.75
+    },
+    {
+      "date": "2017-01-16",
+      "foreignNetBillion": -58.33
+    },
+    {
+      "date": "2017-01-17",
+      "foreignNetBillion": 34.18
+    },
+    {
+      "date": "2017-01-18",
+      "foreignNetBillion": 19.99
+    },
+    {
+      "date": "2017-01-19",
+      "foreignNetBillion": -30.69
+    },
+    {
+      "date": "2017-01-20",
+      "foreignNetBillion": 22.02
+    },
+    {
+      "date": "2017-01-23",
+      "foreignNetBillion": 101.87
+    },
+    {
+      "date": "2017-01-24",
+      "foreignNetBillion": 123.14
+    },
+    {
+      "date": "2017-02-02",
+      "foreignNetBillion": 5.91
+    },
+    {
+      "date": "2017-02-03",
+      "foreignNetBillion": -52.35
+    },
+    {
+      "date": "2017-02-06",
+      "foreignNetBillion": 20.58
+    },
+    {
+      "date": "2017-02-07",
+      "foreignNetBillion": 32.57
+    },
+    {
+      "date": "2017-02-08",
+      "foreignNetBillion": -60.93
+    },
+    {
+      "date": "2017-02-09",
+      "foreignNetBillion": 41.22
+    },
+    {
+      "date": "2017-02-10",
+      "foreignNetBillion": 56.3
+    },
+    {
+      "date": "2017-02-13",
+      "foreignNetBillion": 44.43
+    },
+    {
+      "date": "2017-02-14",
+      "foreignNetBillion": 56.04
+    },
+    {
+      "date": "2017-02-15",
+      "foreignNetBillion": 130.02
+    },
+    {
+      "date": "2017-02-16",
+      "foreignNetBillion": 33.09
+    },
+    {
+      "date": "2017-02-17",
+      "foreignNetBillion": 16.56
+    },
+    {
+      "date": "2017-02-18",
+      "foreignNetBillion": 9.37
+    },
+    {
+      "date": "2017-02-20",
+      "foreignNetBillion": 22.0
+    },
+    {
+      "date": "2017-02-21",
+      "foreignNetBillion": 77.16
+    },
+    {
+      "date": "2017-02-22",
+      "foreignNetBillion": 28.28
+    },
+    {
+      "date": "2017-02-23",
+      "foreignNetBillion": 48.9
+    },
+    {
+      "date": "2017-02-24",
+      "foreignNetBillion": -16.16
+    },
+    {
+      "date": "2017-03-01",
+      "foreignNetBillion": -38.98
+    },
+    {
+      "date": "2017-03-02",
+      "foreignNetBillion": 27.55
+    },
+    {
+      "date": "2017-03-03",
+      "foreignNetBillion": -49.94
+    },
+    {
+      "date": "2017-03-06",
+      "foreignNetBillion": -12.29
+    },
+    {
+      "date": "2017-03-07",
+      "foreignNetBillion": 13.77
+    },
+    {
+      "date": "2017-03-08",
+      "foreignNetBillion": 12.51
+    },
+    {
+      "date": "2017-03-09",
+      "foreignNetBillion": -106.15
+    },
+    {
+      "date": "2017-03-10",
+      "foreignNetBillion": -49.89
+    },
+    {
+      "date": "2017-03-13",
+      "foreignNetBillion": 56.72
+    },
+    {
+      "date": "2017-03-14",
+      "foreignNetBillion": 85.5
+    },
+    {
+      "date": "2017-03-15",
+      "foreignNetBillion": -2.01
+    },
+    {
+      "date": "2017-03-16",
+      "foreignNetBillion": 125.81
+    },
+    {
+      "date": "2017-03-17",
+      "foreignNetBillion": 135.7
+    },
+    {
+      "date": "2017-03-20",
+      "foreignNetBillion": 28.36
+    },
+    {
+      "date": "2017-03-21",
+      "foreignNetBillion": 159.76
+    },
+    {
+      "date": "2017-03-22",
+      "foreignNetBillion": 7.39
+    },
+    {
+      "date": "2017-03-23",
+      "foreignNetBillion": 38.4
+    },
+    {
+      "date": "2017-03-24",
+      "foreignNetBillion": 20.37
+    },
+    {
+      "date": "2017-03-27",
+      "foreignNetBillion": 94.66
+    },
+    {
+      "date": "2017-03-28",
+      "foreignNetBillion": 121.57
+    },
+    {
+      "date": "2017-03-29",
+      "foreignNetBillion": 27.81
+    },
+    {
+      "date": "2017-03-30",
+      "foreignNetBillion": 21.96
+    },
+    {
+      "date": "2017-03-31",
+      "foreignNetBillion": -15.03
+    },
+    {
+      "date": "2017-04-05",
+      "foreignNetBillion": 114.64
+    },
+    {
+      "date": "2017-04-06",
+      "foreignNetBillion": -3.25
+    },
+    {
+      "date": "2017-04-07",
+      "foreignNetBillion": -44.87
+    },
+    {
+      "date": "2017-04-10",
+      "foreignNetBillion": -11.71
+    },
+    {
+      "date": "2017-04-11",
+      "foreignNetBillion": -5.3
+    },
+    {
+      "date": "2017-04-12",
+      "foreignNetBillion": 28.86
+    },
+    {
+      "date": "2017-04-13",
+      "foreignNetBillion": 10.67
+    },
+    {
+      "date": "2017-04-14",
+      "foreignNetBillion": -15.75
+    },
+    {
+      "date": "2017-04-17",
+      "foreignNetBillion": 0.29
+    },
+    {
+      "date": "2017-04-18",
+      "foreignNetBillion": 1.06
+    },
+    {
+      "date": "2017-04-19",
+      "foreignNetBillion": -109.69
+    },
+    {
+      "date": "2017-04-20",
+      "foreignNetBillion": -5.84
+    },
+    {
+      "date": "2017-04-21",
+      "foreignNetBillion": 25.17
+    },
+    {
+      "date": "2017-04-24",
+      "foreignNetBillion": 25.32
+    },
+    {
+      "date": "2017-04-25",
+      "foreignNetBillion": 130.72
+    },
+    {
+      "date": "2017-04-26",
+      "foreignNetBillion": 111.53
+    },
+    {
+      "date": "2017-04-27",
+      "foreignNetBillion": 36.4
+    },
+    {
+      "date": "2017-04-28",
+      "foreignNetBillion": 32.78
+    },
+    {
+      "date": "2017-05-02",
+      "foreignNetBillion": 111.29
+    },
+    {
+      "date": "2017-05-03",
+      "foreignNetBillion": 70.46
+    },
+    {
+      "date": "2017-05-04",
+      "foreignNetBillion": 49.53
+    },
+    {
+      "date": "2017-05-05",
+      "foreignNetBillion": -9.39
+    },
+    {
+      "date": "2017-05-08",
+      "foreignNetBillion": 60.58
+    },
+    {
+      "date": "2017-05-09",
+      "foreignNetBillion": 56.06
+    },
+    {
+      "date": "2017-05-10",
+      "foreignNetBillion": 51.62
+    },
+    {
+      "date": "2017-05-11",
+      "foreignNetBillion": 40.7
+    },
+    {
+      "date": "2017-05-12",
+      "foreignNetBillion": 17.11
+    },
+    {
+      "date": "2017-05-15",
+      "foreignNetBillion": 6.65
+    },
+    {
+      "date": "2017-05-16",
+      "foreignNetBillion": 7.47
+    },
+    {
+      "date": "2017-05-17",
+      "foreignNetBillion": 9.54
+    },
+    {
+      "date": "2017-05-18",
+      "foreignNetBillion": -38.6
+    },
+    {
+      "date": "2017-05-19",
+      "foreignNetBillion": -12.73
+    },
+    {
+      "date": "2017-05-22",
+      "foreignNetBillion": 11.09
+    },
+    {
+      "date": "2017-05-23",
+      "foreignNetBillion": 29.75
+    },
+    {
+      "date": "2017-05-24",
+      "foreignNetBillion": 10.87
+    },
+    {
+      "date": "2017-05-25",
+      "foreignNetBillion": 61.71
+    },
+    {
+      "date": "2017-05-26",
+      "foreignNetBillion": 16.34
+    },
+    {
+      "date": "2017-05-31",
+      "foreignNetBillion": -51.98
+    },
+    {
+      "date": "2017-06-01",
+      "foreignNetBillion": 25.66
+    },
+    {
+      "date": "2017-06-02",
+      "foreignNetBillion": 42.79
+    },
+    {
+      "date": "2017-06-03",
+      "foreignNetBillion": 0.64
+    },
+    {
+      "date": "2017-06-05",
+      "foreignNetBillion": 38.97
+    },
+    {
+      "date": "2017-06-06",
+      "foreignNetBillion": 9.03
+    },
+    {
+      "date": "2017-06-07",
+      "foreignNetBillion": 23.01
+    },
+    {
+      "date": "2017-06-08",
+      "foreignNetBillion": 25.0
+    },
+    {
+      "date": "2017-06-09",
+      "foreignNetBillion": -33.77
+    },
+    {
+      "date": "2017-06-12",
+      "foreignNetBillion": -138.22
+    },
+    {
+      "date": "2017-06-13",
+      "foreignNetBillion": -83.85
+    },
+    {
+      "date": "2017-06-14",
+      "foreignNetBillion": -20.98
+    },
+    {
+      "date": "2017-06-15",
+      "foreignNetBillion": 2.94
+    },
+    {
+      "date": "2017-06-16",
+      "foreignNetBillion": 28.18
+    },
+    {
+      "date": "2017-06-19",
+      "foreignNetBillion": 25.1
+    },
+    {
+      "date": "2017-06-20",
+      "foreignNetBillion": 14.03
+    },
+    {
+      "date": "2017-06-21",
+      "foreignNetBillion": 24.6
+    },
+    {
+      "date": "2017-06-22",
+      "foreignNetBillion": 28.68
+    },
+    {
+      "date": "2017-06-23",
+      "foreignNetBillion": -29.27
+    },
+    {
+      "date": "2017-06-26",
+      "foreignNetBillion": 171.44
+    },
+    {
+      "date": "2017-06-27",
+      "foreignNetBillion": 1.1
+    },
+    {
+      "date": "2017-06-28",
+      "foreignNetBillion": -12.92
+    },
+    {
+      "date": "2017-06-29",
+      "foreignNetBillion": 40.9
+    },
+    {
+      "date": "2017-06-30",
+      "foreignNetBillion": 4.01
+    },
+    {
+      "date": "2017-07-03",
+      "foreignNetBillion": -3.25
+    },
+    {
+      "date": "2017-07-04",
+      "foreignNetBillion": -43.96
+    },
+    {
+      "date": "2017-07-05",
+      "foreignNetBillion": -22.26
+    },
+    {
+      "date": "2017-07-06",
+      "foreignNetBillion": 0.0
+    },
+    {
+      "date": "2017-07-07",
+      "foreignNetBillion": -62.46
+    },
+    {
+      "date": "2017-07-10",
+      "foreignNetBillion": -21.42
+    },
+    {
+      "date": "2017-07-11",
+      "foreignNetBillion": 111.95
+    },
+    {
+      "date": "2017-07-12",
+      "foreignNetBillion": 30.84
+    },
+    {
+      "date": "2017-07-13",
+      "foreignNetBillion": 9.43
+    },
+    {
+      "date": "2017-07-14",
+      "foreignNetBillion": -21.03
+    },
+    {
+      "date": "2017-07-17",
+      "foreignNetBillion": 10.77
+    },
+    {
+      "date": "2017-07-18",
+      "foreignNetBillion": 10.7
+    },
+    {
+      "date": "2017-07-19",
+      "foreignNetBillion": 41.99
+    },
+    {
+      "date": "2017-07-20",
+      "foreignNetBillion": -12.13
+    },
+    {
+      "date": "2017-07-21",
+      "foreignNetBillion": -47.94
+    },
+    {
+      "date": "2017-07-24",
+      "foreignNetBillion": 12.26
+    },
+    {
+      "date": "2017-07-25",
+      "foreignNetBillion": 4.58
+    },
+    {
+      "date": "2017-07-26",
+      "foreignNetBillion": -24.69
+    },
+    {
+      "date": "2017-07-27",
+      "foreignNetBillion": 49.76
+    },
+    {
+      "date": "2017-07-28",
+      "foreignNetBillion": -63.38
+    },
+    {
+      "date": "2017-07-31",
+      "foreignNetBillion": -12.12
+    },
+    {
+      "date": "2017-08-01",
+      "foreignNetBillion": 2.88
+    },
+    {
+      "date": "2017-08-02",
+      "foreignNetBillion": 86.98
+    },
+    {
+      "date": "2017-08-03",
+      "foreignNetBillion": -56.21
+    },
+    {
+      "date": "2017-08-04",
+      "foreignNetBillion": -19.45
+    },
+    {
+      "date": "2017-08-07",
+      "foreignNetBillion": -5.23
+    },
+    {
+      "date": "2017-08-08",
+      "foreignNetBillion": -6.83
+    },
+    {
+      "date": "2017-08-09",
+      "foreignNetBillion": -69.51
+    },
+    {
+      "date": "2017-08-10",
+      "foreignNetBillion": 12.71
+    },
+    {
+      "date": "2017-08-11",
+      "foreignNetBillion": -90.85
+    },
+    {
+      "date": "2017-08-14",
+      "foreignNetBillion": -19.24
+    },
+    {
+      "date": "2017-08-15",
+      "foreignNetBillion": 19.96
+    },
+    {
+      "date": "2017-08-16",
+      "foreignNetBillion": -45.67
+    },
+    {
+      "date": "2017-08-17",
+      "foreignNetBillion": 31.46
+    },
+    {
+      "date": "2017-08-18",
+      "foreignNetBillion": -48.05
+    },
+    {
+      "date": "2017-08-21",
+      "foreignNetBillion": -25.5
+    },
+    {
+      "date": "2017-08-22",
+      "foreignNetBillion": 39.49
+    },
+    {
+      "date": "2017-08-23",
+      "foreignNetBillion": 4.98
+    },
+    {
+      "date": "2017-08-24",
+      "foreignNetBillion": 78.24
+    },
+    {
+      "date": "2017-08-25",
+      "foreignNetBillion": 58.93
+    },
+    {
+      "date": "2017-08-28",
+      "foreignNetBillion": -17.18
+    },
+    {
+      "date": "2017-08-29",
+      "foreignNetBillion": -42.19
+    },
+    {
+      "date": "2017-08-30",
+      "foreignNetBillion": 32.7
+    },
+    {
+      "date": "2017-08-31",
+      "foreignNetBillion": 13.59
+    },
+    {
+      "date": "2017-09-01",
+      "foreignNetBillion": 8.86
+    },
+    {
+      "date": "2017-09-04",
+      "foreignNetBillion": -17.4
+    },
+    {
+      "date": "2017-09-05",
+      "foreignNetBillion": -3.15
+    },
+    {
+      "date": "2017-09-06",
+      "foreignNetBillion": -40.84
+    },
+    {
+      "date": "2017-09-07",
+      "foreignNetBillion": -24.71
+    },
+    {
+      "date": "2017-09-08",
+      "foreignNetBillion": 35.7
+    },
+    {
+      "date": "2017-09-11",
+      "foreignNetBillion": -35.98
+    },
+    {
+      "date": "2017-09-12",
+      "foreignNetBillion": -31.66
+    },
+    {
+      "date": "2017-09-13",
+      "foreignNetBillion": -91.35
+    },
+    {
+      "date": "2017-09-14",
+      "foreignNetBillion": -25.62
+    },
+    {
+      "date": "2017-09-15",
+      "foreignNetBillion": -8.61
+    },
+    {
+      "date": "2017-09-18",
+      "foreignNetBillion": 30.0
+    },
+    {
+      "date": "2017-09-19",
+      "foreignNetBillion": -60.22
+    },
+    {
+      "date": "2017-09-20",
+      "foreignNetBillion": -38.95
+    },
+    {
+      "date": "2017-09-21",
+      "foreignNetBillion": -52.52
+    },
+    {
+      "date": "2017-09-22",
+      "foreignNetBillion": -84.7
+    },
+    {
+      "date": "2017-09-25",
+      "foreignNetBillion": -41.85
+    },
+    {
+      "date": "2017-09-26",
+      "foreignNetBillion": -81.93
+    },
+    {
+      "date": "2017-09-27",
+      "foreignNetBillion": -20.61
+    },
+    {
+      "date": "2017-09-28",
+      "foreignNetBillion": -82.74
+    },
+    {
+      "date": "2017-09-29",
+      "foreignNetBillion": 44.75
+    },
+    {
+      "date": "2017-09-30",
+      "foreignNetBillion": 3.22
+    },
+    {
+      "date": "2017-10-02",
+      "foreignNetBillion": 11.93
+    },
+    {
+      "date": "2017-10-03",
+      "foreignNetBillion": -38.72
+    },
+    {
+      "date": "2017-10-05",
+      "foreignNetBillion": 36.91
+    },
+    {
+      "date": "2017-10-06",
+      "foreignNetBillion": 30.27
+    },
+    {
+      "date": "2017-10-11",
+      "foreignNetBillion": 95.32
+    },
+    {
+      "date": "2017-10-12",
+      "foreignNetBillion": 62.84
+    },
+    {
+      "date": "2017-10-13",
+      "foreignNetBillion": 26.45
+    },
+    {
+      "date": "2017-10-16",
+      "foreignNetBillion": 49.4
+    },
+    {
+      "date": "2017-10-17",
+      "foreignNetBillion": 3.39
+    },
+    {
+      "date": "2017-10-18",
+      "foreignNetBillion": 35.09
+    },
+    {
+      "date": "2017-10-19",
+      "foreignNetBillion": 55.01
+    },
+    {
+      "date": "2017-10-20",
+      "foreignNetBillion": 32.65
+    },
+    {
+      "date": "2017-10-23",
+      "foreignNetBillion": 7.86
+    },
+    {
+      "date": "2017-10-24",
+      "foreignNetBillion": 7.62
+    },
+    {
+      "date": "2017-10-25",
+      "foreignNetBillion": 4.07
+    },
+    {
+      "date": "2017-10-26",
+      "foreignNetBillion": 11.41
+    },
+    {
+      "date": "2017-10-27",
+      "foreignNetBillion": -10.3
+    },
+    {
+      "date": "2017-10-30",
+      "foreignNetBillion": 34.38
+    },
+    {
+      "date": "2017-10-31",
+      "foreignNetBillion": -14.44
+    },
+    {
+      "date": "2017-11-01",
+      "foreignNetBillion": -16.09
+    },
+    {
+      "date": "2017-11-02",
+      "foreignNetBillion": -11.6
+    },
+    {
+      "date": "2017-11-03",
+      "foreignNetBillion": -3.71
+    },
+    {
+      "date": "2017-11-06",
+      "foreignNetBillion": -30.24
+    },
+    {
+      "date": "2017-11-07",
+      "foreignNetBillion": 5.54
+    },
+    {
+      "date": "2017-11-08",
+      "foreignNetBillion": -33.14
+    },
+    {
+      "date": "2017-11-09",
+      "foreignNetBillion": -31.41
+    },
+    {
+      "date": "2017-11-10",
+      "foreignNetBillion": -17.58
+    },
+    {
+      "date": "2017-11-13",
+      "foreignNetBillion": 29.04
+    },
+    {
+      "date": "2017-11-14",
+      "foreignNetBillion": 7.42
+    },
+    {
+      "date": "2017-11-15",
+      "foreignNetBillion": -131.66
+    },
+    {
+      "date": "2017-11-16",
+      "foreignNetBillion": -18.54
+    },
+    {
+      "date": "2017-11-17",
+      "foreignNetBillion": 25.39
+    },
+    {
+      "date": "2017-11-20",
+      "foreignNetBillion": -23.66
+    },
+    {
+      "date": "2017-11-21",
+      "foreignNetBillion": 76.57
+    },
+    {
+      "date": "2017-11-22",
+      "foreignNetBillion": 84.62
+    },
+    {
+      "date": "2017-11-23",
+      "foreignNetBillion": 17.5
+    },
+    {
+      "date": "2017-11-24",
+      "foreignNetBillion": -30.6
+    },
+    {
+      "date": "2017-11-27",
+      "foreignNetBillion": -82.89
+    },
+    {
+      "date": "2017-11-28",
+      "foreignNetBillion": -85.9
+    },
+    {
+      "date": "2017-11-29",
+      "foreignNetBillion": -66.81
+    },
+    {
+      "date": "2017-11-30",
+      "foreignNetBillion": -136.86
+    },
+    {
+      "date": "2017-12-01",
+      "foreignNetBillion": -76.87
+    },
+    {
+      "date": "2017-12-04",
+      "foreignNetBillion": -14.16
+    },
+    {
+      "date": "2017-12-05",
+      "foreignNetBillion": -5.68
+    },
+    {
+      "date": "2017-12-06",
+      "foreignNetBillion": -110.38
+    },
+    {
+      "date": "2017-12-07",
+      "foreignNetBillion": -67.56
+    },
+    {
+      "date": "2017-12-08",
+      "foreignNetBillion": -23.69
+    },
+    {
+      "date": "2017-12-11",
+      "foreignNetBillion": -37.75
+    },
+    {
+      "date": "2017-12-12",
+      "foreignNetBillion": -49.11
+    },
+    {
+      "date": "2017-12-13",
+      "foreignNetBillion": -12.38
+    },
+    {
+      "date": "2017-12-14",
+      "foreignNetBillion": 29.78
+    },
+    {
+      "date": "2017-12-15",
+      "foreignNetBillion": -42.8
+    },
+    {
+      "date": "2017-12-18",
+      "foreignNetBillion": -1.26
+    },
+    {
+      "date": "2017-12-19",
+      "foreignNetBillion": -53.23
+    },
+    {
+      "date": "2017-12-20",
+      "foreignNetBillion": -0.74
+    },
+    {
+      "date": "2017-12-21",
+      "foreignNetBillion": -24.58
+    },
+    {
+      "date": "2017-12-22",
+      "foreignNetBillion": 12.33
+    },
+    {
+      "date": "2017-12-25",
+      "foreignNetBillion": 6.62
+    },
+    {
+      "date": "2017-12-26",
+      "foreignNetBillion": -25.19
+    },
+    {
+      "date": "2017-12-27",
+      "foreignNetBillion": 25.76
+    },
+    {
+      "date": "2017-12-28",
+      "foreignNetBillion": 65.02
+    },
+    {
+      "date": "2017-12-29",
+      "foreignNetBillion": 65.61
+    },
+    {
+      "date": "2018-01-02",
+      "foreignNetBillion": 86.48
+    },
+    {
+      "date": "2018-01-03",
+      "foreignNetBillion": 37.26
+    },
+    {
+      "date": "2018-01-04",
+      "foreignNetBillion": 54.74
+    },
+    {
+      "date": "2018-01-05",
+      "foreignNetBillion": 34.8
+    },
+    {
+      "date": "2018-01-08",
+      "foreignNetBillion": 50.1
+    },
+    {
+      "date": "2018-01-09",
+      "foreignNetBillion": -11.21
+    },
+    {
+      "date": "2018-01-10",
+      "foreignNetBillion": -32.21
+    },
+    {
+      "date": "2018-01-11",
+      "foreignNetBillion": -16.13
+    },
+    {
+      "date": "2018-01-12",
+      "foreignNetBillion": -1.81
+    },
+    {
+      "date": "2018-01-15",
+      "foreignNetBillion": 24.26
+    },
+    {
+      "date": "2018-01-16",
+      "foreignNetBillion": 36.8
+    },
+    {
+      "date": "2018-01-17",
+      "foreignNetBillion": 110.76
+    },
+    {
+      "date": "2018-01-18",
+      "foreignNetBillion": 86.65
+    },
+    {
+      "date": "2018-01-19",
+      "foreignNetBillion": 86.11
+    },
+    {
+      "date": "2018-01-22",
+      "foreignNetBillion": 25.28
+    },
+    {
+      "date": "2018-01-23",
+      "foreignNetBillion": 51.44
+    },
+    {
+      "date": "2018-01-24",
+      "foreignNetBillion": 34.87
+    },
+    {
+      "date": "2018-01-25",
+      "foreignNetBillion": 57.99
+    },
+    {
+      "date": "2018-01-26",
+      "foreignNetBillion": 21.31
+    },
+    {
+      "date": "2018-01-29",
+      "foreignNetBillion": 19.75
+    },
+    {
+      "date": "2018-01-30",
+      "foreignNetBillion": -26.36
+    },
+    {
+      "date": "2018-01-31",
+      "foreignNetBillion": 24.33
+    },
+    {
+      "date": "2018-02-01",
+      "foreignNetBillion": 13.78
+    },
+    {
+      "date": "2018-02-02",
+      "foreignNetBillion": -4.28
+    },
+    {
+      "date": "2018-02-05",
+      "foreignNetBillion": -83.46
+    },
+    {
+      "date": "2018-02-06",
+      "foreignNetBillion": -313.89
+    },
+    {
+      "date": "2018-02-07",
+      "foreignNetBillion": -166.66
+    },
+    {
+      "date": "2018-02-08",
+      "foreignNetBillion": -83.68
+    },
+    {
+      "date": "2018-02-09",
+      "foreignNetBillion": -187.46
+    },
+    {
+      "date": "2018-02-12",
+      "foreignNetBillion": -193.58
+    },
+    {
+      "date": "2018-02-21",
+      "foreignNetBillion": 89.77
+    },
+    {
+      "date": "2018-02-22",
+      "foreignNetBillion": -67.91
+    },
+    {
+      "date": "2018-02-23",
+      "foreignNetBillion": 20.89
+    },
+    {
+      "date": "2018-02-26",
+      "foreignNetBillion": 2.12
+    },
+    {
+      "date": "2018-02-27",
+      "foreignNetBillion": -20.04
+    },
+    {
+      "date": "2018-03-01",
+      "foreignNetBillion": -30.15
+    },
+    {
+      "date": "2018-03-02",
+      "foreignNetBillion": -154.68
+    },
+    {
+      "date": "2018-03-05",
+      "foreignNetBillion": -102.54
+    },
+    {
+      "date": "2018-03-06",
+      "foreignNetBillion": 37.26
+    },
+    {
+      "date": "2018-03-07",
+      "foreignNetBillion": -6.31
+    },
+    {
+      "date": "2018-03-08",
+      "foreignNetBillion": -10.35
+    },
+    {
+      "date": "2018-03-09",
+      "foreignNetBillion": -19.23
+    },
+    {
+      "date": "2018-03-12",
+      "foreignNetBillion": 122.39
+    },
+    {
+      "date": "2018-03-13",
+      "foreignNetBillion": 77.33
+    },
+    {
+      "date": "2018-03-14",
+      "foreignNetBillion": -83.15
+    },
+    {
+      "date": "2018-03-15",
+      "foreignNetBillion": -20.92
+    },
+    {
+      "date": "2018-03-16",
+      "foreignNetBillion": 16.85
+    },
+    {
+      "date": "2018-03-19",
+      "foreignNetBillion": 21.27
+    },
+    {
+      "date": "2018-03-20",
+      "foreignNetBillion": 1.71
+    },
+    {
+      "date": "2018-03-21",
+      "foreignNetBillion": -6.71
+    },
+    {
+      "date": "2018-03-22",
+      "foreignNetBillion": 32.45
+    },
+    {
+      "date": "2018-03-23",
+      "foreignNetBillion": -61.29
+    },
+    {
+      "date": "2018-03-26",
+      "foreignNetBillion": -90.94
+    },
+    {
+      "date": "2018-03-27",
+      "foreignNetBillion": 25.09
+    },
+    {
+      "date": "2018-03-28",
+      "foreignNetBillion": -93.15
+    },
+    {
+      "date": "2018-03-29",
+      "foreignNetBillion": -125.46
+    },
+    {
+      "date": "2018-03-30",
+      "foreignNetBillion": 19.23
+    },
+    {
+      "date": "2018-03-31",
+      "foreignNetBillion": 0.47
+    },
+    {
+      "date": "2018-04-02",
+      "foreignNetBillion": -22.14
+    },
+    {
+      "date": "2018-04-03",
+      "foreignNetBillion": -87.19
+    },
+    {
+      "date": "2018-04-09",
+      "foreignNetBillion": -13.23
+    },
+    {
+      "date": "2018-04-10",
+      "foreignNetBillion": 18.31
+    },
+    {
+      "date": "2018-04-11",
+      "foreignNetBillion": -4.92
+    },
+    {
+      "date": "2018-04-12",
+      "foreignNetBillion": -66.06
+    },
+    {
+      "date": "2018-04-13",
+      "foreignNetBillion": -21.73
+    },
+    {
+      "date": "2018-04-16",
+      "foreignNetBillion": -28.96
+    },
+    {
+      "date": "2018-04-17",
+      "foreignNetBillion": -91.31
+    },
+    {
+      "date": "2018-04-18",
+      "foreignNetBillion": -18.48
+    },
+    {
+      "date": "2018-04-19",
+      "foreignNetBillion": 56.75
+    },
+    {
+      "date": "2018-04-20",
+      "foreignNetBillion": -206.75
+    },
+    {
+      "date": "2018-04-23",
+      "foreignNetBillion": -123.54
+    },
+    {
+      "date": "2018-04-24",
+      "foreignNetBillion": -77.21
+    },
+    {
+      "date": "2018-04-25",
+      "foreignNetBillion": -74.75
+    },
+    {
+      "date": "2018-04-26",
+      "foreignNetBillion": -53.31
+    },
+    {
+      "date": "2018-04-27",
+      "foreignNetBillion": -8.27
+    },
+    {
+      "date": "2018-04-30",
+      "foreignNetBillion": -0.7
+    },
+    {
+      "date": "2018-05-02",
+      "foreignNetBillion": -60.4
+    },
+    {
+      "date": "2018-05-03",
+      "foreignNetBillion": -107.74
+    },
+    {
+      "date": "2018-05-04",
+      "foreignNetBillion": -32.65
+    },
+    {
+      "date": "2018-05-07",
+      "foreignNetBillion": -26.77
+    },
+    {
+      "date": "2018-05-08",
+      "foreignNetBillion": -2.39
+    },
+    {
+      "date": "2018-05-09",
+      "foreignNetBillion": 5.75
+    },
+    {
+      "date": "2018-05-10",
+      "foreignNetBillion": 27.63
+    },
+    {
+      "date": "2018-05-11",
+      "foreignNetBillion": 89.83
+    },
+    {
+      "date": "2018-05-14",
+      "foreignNetBillion": 84.54
+    },
+    {
+      "date": "2018-05-15",
+      "foreignNetBillion": -7.88
+    },
+    {
+      "date": "2018-05-16",
+      "foreignNetBillion": 2.62
+    },
+    {
+      "date": "2018-05-17",
+      "foreignNetBillion": -33.53
+    },
+    {
+      "date": "2018-05-18",
+      "foreignNetBillion": 8.28
+    },
+    {
+      "date": "2018-05-21",
+      "foreignNetBillion": 29.49
+    },
+    {
+      "date": "2018-05-22",
+      "foreignNetBillion": -9.85
+    },
+    {
+      "date": "2018-05-23",
+      "foreignNetBillion": -21.53
+    },
+    {
+      "date": "2018-05-24",
+      "foreignNetBillion": 2.04
+    },
+    {
+      "date": "2018-05-25",
+      "foreignNetBillion": -7.68
+    },
+    {
+      "date": "2018-05-28",
+      "foreignNetBillion": 17.48
+    },
+    {
+      "date": "2018-05-29",
+      "foreignNetBillion": -55.56
+    },
+    {
+      "date": "2018-05-30",
+      "foreignNetBillion": -153.46
+    },
+    {
+      "date": "2018-05-31",
+      "foreignNetBillion": -29.55
+    },
+    {
+      "date": "2018-06-01",
+      "foreignNetBillion": 23.82
+    },
+    {
+      "date": "2018-06-04",
+      "foreignNetBillion": 74.72
+    },
+    {
+      "date": "2018-06-05",
+      "foreignNetBillion": 24.93
+    },
+    {
+      "date": "2018-06-06",
+      "foreignNetBillion": 103.24
+    },
+    {
+      "date": "2018-06-07",
+      "foreignNetBillion": 54.46
+    },
+    {
+      "date": "2018-06-08",
+      "foreignNetBillion": -34.91
+    },
+    {
+      "date": "2018-06-11",
+      "foreignNetBillion": 4.77
+    },
+    {
+      "date": "2018-06-12",
+      "foreignNetBillion": -35.05
+    },
+    {
+      "date": "2018-06-13",
+      "foreignNetBillion": 1.05
+    },
+    {
+      "date": "2018-06-14",
+      "foreignNetBillion": -143.55
+    },
+    {
+      "date": "2018-06-15",
+      "foreignNetBillion": -92.49
+    },
+    {
+      "date": "2018-06-19",
+      "foreignNetBillion": -214.35
+    },
+    {
+      "date": "2018-06-20",
+      "foreignNetBillion": -76.29
+    },
+    {
+      "date": "2018-06-21",
+      "foreignNetBillion": -90.69
+    },
+    {
+      "date": "2018-06-22",
+      "foreignNetBillion": -98.33
+    },
+    {
+      "date": "2018-06-25",
+      "foreignNetBillion": -89.11
+    },
+    {
+      "date": "2018-06-26",
+      "foreignNetBillion": -60.93
+    },
+    {
+      "date": "2018-06-27",
+      "foreignNetBillion": -122.91
+    },
+    {
+      "date": "2018-06-28",
+      "foreignNetBillion": -81.51
+    },
+    {
+      "date": "2018-06-29",
+      "foreignNetBillion": 21.01
+    },
+    {
+      "date": "2018-07-02",
+      "foreignNetBillion": -84.5
+    },
+    {
+      "date": "2018-07-03",
+      "foreignNetBillion": -81.83
+    },
+    {
+      "date": "2018-07-04",
+      "foreignNetBillion": 17.23
+    },
+    {
+      "date": "2018-07-05",
+      "foreignNetBillion": -59.46
+    },
+    {
+      "date": "2018-07-06",
+      "foreignNetBillion": -40.12
+    },
+    {
+      "date": "2018-07-09",
+      "foreignNetBillion": 59.47
+    },
+    {
+      "date": "2018-07-10",
+      "foreignNetBillion": 23.46
+    },
+    {
+      "date": "2018-07-11",
+      "foreignNetBillion": -82.08
+    },
+    {
+      "date": "2018-07-12",
+      "foreignNetBillion": 6.52
+    },
+    {
+      "date": "2018-07-13",
+      "foreignNetBillion": 15.96
+    },
+    {
+      "date": "2018-07-16",
+      "foreignNetBillion": -38.17
+    },
+    {
+      "date": "2018-07-17",
+      "foreignNetBillion": 12.34
+    },
+    {
+      "date": "2018-07-18",
+      "foreignNetBillion": 88.28
+    },
+    {
+      "date": "2018-07-19",
+      "foreignNetBillion": 5.02
+    },
+    {
+      "date": "2018-07-20",
+      "foreignNetBillion": 78.43
+    },
+    {
+      "date": "2018-07-23",
+      "foreignNetBillion": 67.02
+    },
+    {
+      "date": "2018-07-24",
+      "foreignNetBillion": 2.06
+    },
+    {
+      "date": "2018-07-25",
+      "foreignNetBillion": -13.49
+    },
+    {
+      "date": "2018-07-26",
+      "foreignNetBillion": 28.95
+    },
+    {
+      "date": "2018-07-27",
+      "foreignNetBillion": 69.73
+    },
+    {
+      "date": "2018-07-30",
+      "foreignNetBillion": 9.09
+    },
+    {
+      "date": "2018-07-31",
+      "foreignNetBillion": -0.86
+    },
+    {
+      "date": "2018-08-01",
+      "foreignNetBillion": 11.31
+    },
+    {
+      "date": "2018-08-02",
+      "foreignNetBillion": -57.22
+    },
+    {
+      "date": "2018-08-03",
+      "foreignNetBillion": 16.16
+    },
+    {
+      "date": "2018-08-06",
+      "foreignNetBillion": -17.31
+    },
+    {
+      "date": "2018-08-07",
+      "foreignNetBillion": -19.24
+    },
+    {
+      "date": "2018-08-08",
+      "foreignNetBillion": 89.98
+    },
+    {
+      "date": "2018-08-09",
+      "foreignNetBillion": -5.67
+    },
+    {
+      "date": "2018-08-10",
+      "foreignNetBillion": -26.14
+    },
+    {
+      "date": "2018-08-13",
+      "foreignNetBillion": -28.41
+    },
+    {
+      "date": "2018-08-14",
+      "foreignNetBillion": -4.98
+    },
+    {
+      "date": "2018-08-15",
+      "foreignNetBillion": -32.99
+    },
+    {
+      "date": "2018-08-16",
+      "foreignNetBillion": 0.08
+    },
+    {
+      "date": "2018-08-17",
+      "foreignNetBillion": -59.37
+    },
+    {
+      "date": "2018-08-20",
+      "foreignNetBillion": 37.4
+    },
+    {
+      "date": "2018-08-21",
+      "foreignNetBillion": 61.13
+    },
+    {
+      "date": "2018-08-22",
+      "foreignNetBillion": -16.52
+    },
+    {
+      "date": "2018-08-23",
+      "foreignNetBillion": 32.31
+    },
+    {
+      "date": "2018-08-24",
+      "foreignNetBillion": -21.84
+    },
+    {
+      "date": "2018-08-27",
+      "foreignNetBillion": 92.21
+    },
+    {
+      "date": "2018-08-28",
+      "foreignNetBillion": 81.09
+    },
+    {
+      "date": "2018-08-29",
+      "foreignNetBillion": 134.39
+    },
+    {
+      "date": "2018-08-30",
+      "foreignNetBillion": 27.86
+    },
+    {
+      "date": "2018-08-31",
+      "foreignNetBillion": 33.65
+    },
+    {
+      "date": "2018-09-03",
+      "foreignNetBillion": -20.84
+    },
+    {
+      "date": "2018-09-04",
+      "foreignNetBillion": 35.78
+    },
+    {
+      "date": "2018-09-05",
+      "foreignNetBillion": -29.46
+    },
+    {
+      "date": "2018-09-06",
+      "foreignNetBillion": -2.92
+    },
+    {
+      "date": "2018-09-07",
+      "foreignNetBillion": 10.67
+    },
+    {
+      "date": "2018-09-10",
+      "foreignNetBillion": 40.09
+    },
+    {
+      "date": "2018-09-11",
+      "foreignNetBillion": 11.34
+    },
+    {
+      "date": "2018-09-12",
+      "foreignNetBillion": -3.13
+    },
+    {
+      "date": "2018-09-13",
+      "foreignNetBillion": 15.77
+    },
+    {
+      "date": "2018-09-14",
+      "foreignNetBillion": 95.44
+    },
+    {
+      "date": "2018-09-17",
+      "foreignNetBillion": -11.61
+    },
+    {
+      "date": "2018-09-18",
+      "foreignNetBillion": 17.42
+    },
+    {
+      "date": "2018-09-19",
+      "foreignNetBillion": 106.59
+    },
+    {
+      "date": "2018-09-20",
+      "foreignNetBillion": 47.22
+    },
+    {
+      "date": "2018-09-21",
+      "foreignNetBillion": 136.66
+    },
+    {
+      "date": "2018-09-25",
+      "foreignNetBillion": 47.28
+    },
+    {
+      "date": "2018-09-26",
+      "foreignNetBillion": 7.7
+    },
+    {
+      "date": "2018-09-27",
+      "foreignNetBillion": 128.88
+    },
+    {
+      "date": "2018-09-28",
+      "foreignNetBillion": 26.19
+    },
+    {
+      "date": "2018-10-01",
+      "foreignNetBillion": 24.43
+    },
+    {
+      "date": "2018-10-02",
+      "foreignNetBillion": -122.37
+    },
+    {
+      "date": "2018-10-03",
+      "foreignNetBillion": 3.23
+    },
+    {
+      "date": "2018-10-04",
+      "foreignNetBillion": -129.72
+    },
+    {
+      "date": "2018-10-05",
+      "foreignNetBillion": -68.41
+    },
+    {
+      "date": "2018-10-08",
+      "foreignNetBillion": -111.49
+    },
+    {
+      "date": "2018-10-09",
+      "foreignNetBillion": -57.24
+    },
+    {
+      "date": "2018-10-11",
+      "foreignNetBillion": -301.97
+    },
+    {
+      "date": "2018-10-12",
+      "foreignNetBillion": -41.2
+    },
+    {
+      "date": "2018-10-15",
+      "foreignNetBillion": -195.33
+    },
+    {
+      "date": "2018-10-16",
+      "foreignNetBillion": -96.12
+    },
+    {
+      "date": "2018-10-17",
+      "foreignNetBillion": -55.47
+    },
+    {
+      "date": "2018-10-18",
+      "foreignNetBillion": -35.19
+    },
+    {
+      "date": "2018-10-19",
+      "foreignNetBillion": -32.38
+    },
+    {
+      "date": "2018-10-22",
+      "foreignNetBillion": 0.11
+    },
+    {
+      "date": "2018-10-23",
+      "foreignNetBillion": -131.82
+    },
+    {
+      "date": "2018-10-24",
+      "foreignNetBillion": -63.96
+    },
+    {
+      "date": "2018-10-25",
+      "foreignNetBillion": -93.49
+    },
+    {
+      "date": "2018-10-26",
+      "foreignNetBillion": -23.23
+    },
+    {
+      "date": "2018-10-29",
+      "foreignNetBillion": 0.97
+    },
+    {
+      "date": "2018-10-30",
+      "foreignNetBillion": 10.87
+    },
+    {
+      "date": "2018-10-31",
+      "foreignNetBillion": 89.88
+    },
+    {
+      "date": "2018-11-01",
+      "foreignNetBillion": 40.92
+    },
+    {
+      "date": "2018-11-02",
+      "foreignNetBillion": 55.72
+    },
+    {
+      "date": "2018-11-05",
+      "foreignNetBillion": 10.31
+    },
+    {
+      "date": "2018-11-06",
+      "foreignNetBillion": -44.37
+    },
+    {
+      "date": "2018-11-07",
+      "foreignNetBillion": 57.07
+    },
+    {
+      "date": "2018-11-08",
+      "foreignNetBillion": 31.2
+    },
+    {
+      "date": "2018-11-09",
+      "foreignNetBillion": -68.16
+    },
+    {
+      "date": "2018-11-12",
+      "foreignNetBillion": 10.05
+    },
+    {
+      "date": "2018-11-13",
+      "foreignNetBillion": 22.39
+    },
+    {
+      "date": "2018-11-14",
+      "foreignNetBillion": -8.44
+    },
+    {
+      "date": "2018-11-15",
+      "foreignNetBillion": 22.39
+    },
+    {
+      "date": "2018-11-16",
+      "foreignNetBillion": -6.25
+    },
+    {
+      "date": "2018-11-19",
+      "foreignNetBillion": 39.94
+    },
+    {
+      "date": "2018-11-20",
+      "foreignNetBillion": -69.96
+    },
+    {
+      "date": "2018-11-21",
+      "foreignNetBillion": 4.55
+    },
+    {
+      "date": "2018-11-22",
+      "foreignNetBillion": -19.0
+    },
+    {
+      "date": "2018-11-23",
+      "foreignNetBillion": 1.36
+    },
+    {
+      "date": "2018-11-26",
+      "foreignNetBillion": 51.03
+    },
+    {
+      "date": "2018-11-27",
+      "foreignNetBillion": -42.72
+    },
+    {
+      "date": "2018-11-28",
+      "foreignNetBillion": 28.53
+    },
+    {
+      "date": "2018-11-29",
+      "foreignNetBillion": -16.03
+    },
+    {
+      "date": "2018-11-30",
+      "foreignNetBillion": 3.63
+    },
+    {
+      "date": "2018-12-03",
+      "foreignNetBillion": 56.93
+    },
+    {
+      "date": "2018-12-04",
+      "foreignNetBillion": -36.81
+    },
+    {
+      "date": "2018-12-05",
+      "foreignNetBillion": -91.71
+    },
+    {
+      "date": "2018-12-06",
+      "foreignNetBillion": -207.43
+    },
+    {
+      "date": "2018-12-07",
+      "foreignNetBillion": -51.44
+    },
+    {
+      "date": "2018-12-10",
+      "foreignNetBillion": -90.53
+    },
+    {
+      "date": "2018-12-11",
+      "foreignNetBillion": -51.08
+    },
+    {
+      "date": "2018-12-12",
+      "foreignNetBillion": -20.48
+    },
+    {
+      "date": "2018-12-13",
+      "foreignNetBillion": 31.27
+    },
+    {
+      "date": "2018-12-14",
+      "foreignNetBillion": -67.81
+    },
+    {
+      "date": "2018-12-17",
+      "foreignNetBillion": -1.7
+    },
+    {
+      "date": "2018-12-18",
+      "foreignNetBillion": -56.7
+    },
+    {
+      "date": "2018-12-19",
+      "foreignNetBillion": 23.12
+    },
+    {
+      "date": "2018-12-20",
+      "foreignNetBillion": -65.22
+    },
+    {
+      "date": "2018-12-21",
+      "foreignNetBillion": -37.31
+    },
+    {
+      "date": "2018-12-22",
+      "foreignNetBillion": -10.81
+    },
+    {
+      "date": "2018-12-24",
+      "foreignNetBillion": -25.91
+    },
+    {
+      "date": "2018-12-25",
+      "foreignNetBillion": -49.66
+    },
+    {
+      "date": "2018-12-26",
+      "foreignNetBillion": -25.44
+    },
+    {
+      "date": "2018-12-27",
+      "foreignNetBillion": 76.13
+    },
+    {
+      "date": "2018-12-28",
+      "foreignNetBillion": 33.95
+    },
+    {
+      "date": "2019-01-02",
+      "foreignNetBillion": -95.29
+    },
+    {
+      "date": "2019-01-03",
+      "foreignNetBillion": -88.76
+    },
+    {
+      "date": "2019-01-04",
+      "foreignNetBillion": -92.86
+    },
+    {
+      "date": "2019-01-07",
+      "foreignNetBillion": 82.21
+    },
+    {
+      "date": "2019-01-08",
+      "foreignNetBillion": -9.4
+    },
+    {
+      "date": "2019-01-09",
+      "foreignNetBillion": 120.99
+    },
+    {
+      "date": "2019-01-10",
+      "foreignNetBillion": -7.37
+    },
+    {
+      "date": "2019-01-11",
+      "foreignNetBillion": 58.74
+    },
+    {
+      "date": "2019-01-14",
+      "foreignNetBillion": -42.02
+    },
+    {
+      "date": "2019-01-15",
+      "foreignNetBillion": 91.06
+    },
+    {
+      "date": "2019-01-16",
+      "foreignNetBillion": -13.69
+    },
+    {
+      "date": "2019-01-17",
+      "foreignNetBillion": 11.82
+    },
+    {
+      "date": "2019-01-18",
+      "foreignNetBillion": 50.14
+    },
+    {
+      "date": "2019-01-21",
+      "foreignNetBillion": 53.97
+    },
+    {
+      "date": "2019-01-22",
+      "foreignNetBillion": 11.3
+    },
+    {
+      "date": "2019-01-23",
+      "foreignNetBillion": 8.35
+    },
+    {
+      "date": "2019-01-24",
+      "foreignNetBillion": 21.17
+    },
+    {
+      "date": "2019-01-25",
+      "foreignNetBillion": 157.95
+    },
+    {
+      "date": "2019-01-28",
+      "foreignNetBillion": 60.69
+    },
+    {
+      "date": "2019-01-29",
+      "foreignNetBillion": -17.5
+    },
+    {
+      "date": "2019-01-30",
+      "foreignNetBillion": 8.14
+    },
+    {
+      "date": "2019-02-11",
+      "foreignNetBillion": 130.41
+    },
+    {
+      "date": "2019-02-12",
+      "foreignNetBillion": 92.23
+    },
+    {
+      "date": "2019-02-13",
+      "foreignNetBillion": 33.98
+    },
+    {
+      "date": "2019-02-14",
+      "foreignNetBillion": -8.58
+    },
+    {
+      "date": "2019-02-15",
+      "foreignNetBillion": -52.28
+    },
+    {
+      "date": "2019-02-18",
+      "foreignNetBillion": 49.8
+    },
+    {
+      "date": "2019-02-19",
+      "foreignNetBillion": 14.52
+    },
+    {
+      "date": "2019-02-20",
+      "foreignNetBillion": 108.37
+    },
+    {
+      "date": "2019-02-21",
+      "foreignNetBillion": 48.54
+    },
+    {
+      "date": "2019-02-22",
+      "foreignNetBillion": 12.76
+    },
+    {
+      "date": "2019-02-25",
+      "foreignNetBillion": 123.92
+    },
+    {
+      "date": "2019-02-26",
+      "foreignNetBillion": 48.21
+    },
+    {
+      "date": "2019-02-27",
+      "foreignNetBillion": 45.35
+    },
+    {
+      "date": "2019-03-04",
+      "foreignNetBillion": -4.91
+    },
+    {
+      "date": "2019-03-05",
+      "foreignNetBillion": -70.29
+    },
+    {
+      "date": "2019-03-06",
+      "foreignNetBillion": 25.14
+    },
+    {
+      "date": "2019-03-07",
+      "foreignNetBillion": -32.49
+    },
+    {
+      "date": "2019-03-08",
+      "foreignNetBillion": -110.39
+    },
+    {
+      "date": "2019-03-11",
+      "foreignNetBillion": -103.58
+    },
+    {
+      "date": "2019-03-12",
+      "foreignNetBillion": 30.72
+    },
+    {
+      "date": "2019-03-13",
+      "foreignNetBillion": 23.26
+    },
+    {
+      "date": "2019-03-14",
+      "foreignNetBillion": -22.27
+    },
+    {
+      "date": "2019-03-15",
+      "foreignNetBillion": 55.63
+    },
+    {
+      "date": "2019-03-18",
+      "foreignNetBillion": 52.56
+    },
+    {
+      "date": "2019-03-19",
+      "foreignNetBillion": -2.26
+    },
+    {
+      "date": "2019-03-20",
+      "foreignNetBillion": 55.96
+    },
+    {
+      "date": "2019-03-21",
+      "foreignNetBillion": 99.04
+    },
+    {
+      "date": "2019-03-22",
+      "foreignNetBillion": 28.47
+    },
+    {
+      "date": "2019-03-25",
+      "foreignNetBillion": -51.78
+    },
+    {
+      "date": "2019-03-26",
+      "foreignNetBillion": -1.67
+    },
+    {
+      "date": "2019-03-27",
+      "foreignNetBillion": -20.16
+    },
+    {
+      "date": "2019-03-28",
+      "foreignNetBillion": 0.48
+    },
+    {
+      "date": "2019-03-29",
+      "foreignNetBillion": 65.28
+    },
+    {
+      "date": "2019-04-01",
+      "foreignNetBillion": 91.38
+    },
+    {
+      "date": "2019-04-02",
+      "foreignNetBillion": 80.04
+    },
+    {
+      "date": "2019-04-03",
+      "foreignNetBillion": 28.35
+    },
+    {
+      "date": "2019-04-08",
+      "foreignNetBillion": 67.86
+    },
+    {
+      "date": "2019-04-09",
+      "foreignNetBillion": 51.62
+    },
+    {
+      "date": "2019-04-10",
+      "foreignNetBillion": -2.03
+    },
+    {
+      "date": "2019-04-11",
+      "foreignNetBillion": -53.12
+    },
+    {
+      "date": "2019-04-12",
+      "foreignNetBillion": 15.61
+    },
+    {
+      "date": "2019-04-15",
+      "foreignNetBillion": 48.85
+    },
+    {
+      "date": "2019-04-16",
+      "foreignNetBillion": 56.74
+    },
+    {
+      "date": "2019-04-17",
+      "foreignNetBillion": 94.23
+    },
+    {
+      "date": "2019-04-18",
+      "foreignNetBillion": 19.24
+    },
+    {
+      "date": "2019-04-19",
+      "foreignNetBillion": 93.39
+    },
+    {
+      "date": "2019-04-22",
+      "foreignNetBillion": -9.46
+    },
+    {
+      "date": "2019-04-23",
+      "foreignNetBillion": 34.21
+    },
+    {
+      "date": "2019-04-24",
+      "foreignNetBillion": -12.4
+    },
+    {
+      "date": "2019-04-25",
+      "foreignNetBillion": 7.58
+    },
+    {
+      "date": "2019-04-26",
+      "foreignNetBillion": -64.78
+    },
+    {
+      "date": "2019-04-29",
+      "foreignNetBillion": -3.84
+    },
+    {
+      "date": "2019-04-30",
+      "foreignNetBillion": 1.02
+    },
+    {
+      "date": "2019-05-02",
+      "foreignNetBillion": 52.96
+    },
+    {
+      "date": "2019-05-03",
+      "foreignNetBillion": 41.46
+    },
+    {
+      "date": "2019-05-06",
+      "foreignNetBillion": -139.56
+    },
+    {
+      "date": "2019-05-07",
+      "foreignNetBillion": 1.74
+    },
+    {
+      "date": "2019-05-08",
+      "foreignNetBillion": -62.31
+    },
+    {
+      "date": "2019-05-09",
+      "foreignNetBillion": -185.46
+    },
+    {
+      "date": "2019-05-10",
+      "foreignNetBillion": -40.26
+    },
+    {
+      "date": "2019-05-13",
+      "foreignNetBillion": -40.7
+    },
+    {
+      "date": "2019-05-14",
+      "foreignNetBillion": -93.35
+    },
+    {
+      "date": "2019-05-15",
+      "foreignNetBillion": -136.35
+    },
+    {
+      "date": "2019-05-16",
+      "foreignNetBillion": -137.59
+    },
+    {
+      "date": "2019-05-17",
+      "foreignNetBillion": -104.47
+    },
+    {
+      "date": "2019-05-20",
+      "foreignNetBillion": -45.05
+    },
+    {
+      "date": "2019-05-21",
+      "foreignNetBillion": -71.78
+    },
+    {
+      "date": "2019-05-22",
+      "foreignNetBillion": -111.22
+    },
+    {
+      "date": "2019-05-23",
+      "foreignNetBillion": -110.28
+    },
+    {
+      "date": "2019-05-24",
+      "foreignNetBillion": -85.31
+    },
+    {
+      "date": "2019-05-27",
+      "foreignNetBillion": -46.82
+    },
+    {
+      "date": "2019-05-28",
+      "foreignNetBillion": -56.35
+    },
+    {
+      "date": "2019-05-29",
+      "foreignNetBillion": -60.46
+    },
+    {
+      "date": "2019-05-30",
+      "foreignNetBillion": -37.25
+    },
+    {
+      "date": "2019-05-31",
+      "foreignNetBillion": 19.37
+    },
+    {
+      "date": "2019-06-03",
+      "foreignNetBillion": 42.55
+    },
+    {
+      "date": "2019-06-04",
+      "foreignNetBillion": -58.43
+    },
+    {
+      "date": "2019-06-05",
+      "foreignNetBillion": -5.22
+    },
+    {
+      "date": "2019-06-06",
+      "foreignNetBillion": -23.05
+    },
+    {
+      "date": "2019-06-10",
+      "foreignNetBillion": 83.1
+    },
+    {
+      "date": "2019-06-11",
+      "foreignNetBillion": 34.78
+    },
+    {
+      "date": "2019-06-12",
+      "foreignNetBillion": -1.46
+    },
+    {
+      "date": "2019-06-13",
+      "foreignNetBillion": -75.81
+    },
+    {
+      "date": "2019-06-14",
+      "foreignNetBillion": -31.51
+    },
+    {
+      "date": "2019-06-17",
+      "foreignNetBillion": -42.78
+    },
+    {
+      "date": "2019-06-18",
+      "foreignNetBillion": 15.39
+    },
+    {
+      "date": "2019-06-19",
+      "foreignNetBillion": 179.4
+    },
+    {
+      "date": "2019-06-20",
+      "foreignNetBillion": 69.39
+    },
+    {
+      "date": "2019-06-21",
+      "foreignNetBillion": 65.08
+    },
+    {
+      "date": "2019-06-24",
+      "foreignNetBillion": 54.11
+    },
+    {
+      "date": "2019-06-25",
+      "foreignNetBillion": -19.96
+    },
+    {
+      "date": "2019-06-26",
+      "foreignNetBillion": -5.86
+    },
+    {
+      "date": "2019-06-27",
+      "foreignNetBillion": 143.96
+    },
+    {
+      "date": "2019-06-28",
+      "foreignNetBillion": -29.44
+    },
+    {
+      "date": "2019-07-01",
+      "foreignNetBillion": 72.24
+    },
+    {
+      "date": "2019-07-02",
+      "foreignNetBillion": -49.58
+    },
+    {
+      "date": "2019-07-03",
+      "foreignNetBillion": -80.26
+    },
+    {
+      "date": "2019-07-04",
+      "foreignNetBillion": 1.4
+    },
+    {
+      "date": "2019-07-05",
+      "foreignNetBillion": 2.11
+    },
+    {
+      "date": "2019-07-08",
+      "foreignNetBillion": -69.8
+    },
+    {
+      "date": "2019-07-09",
+      "foreignNetBillion": -32.36
+    },
+    {
+      "date": "2019-07-10",
+      "foreignNetBillion": 11.49
+    },
+    {
+      "date": "2019-07-11",
+      "foreignNetBillion": 48.59
+    },
+    {
+      "date": "2019-07-12",
+      "foreignNetBillion": -5.7
+    },
+    {
+      "date": "2019-07-15",
+      "foreignNetBillion": 7.63
+    },
+    {
+      "date": "2019-07-16",
+      "foreignNetBillion": -4.66
+    },
+    {
+      "date": "2019-07-17",
+      "foreignNetBillion": -29.62
+    },
+    {
+      "date": "2019-07-18",
+      "foreignNetBillion": -42.31
+    },
+    {
+      "date": "2019-07-19",
+      "foreignNetBillion": 81.69
+    },
+    {
+      "date": "2019-07-22",
+      "foreignNetBillion": 47.28
+    },
+    {
+      "date": "2019-07-23",
+      "foreignNetBillion": -0.52
+    },
+    {
+      "date": "2019-07-24",
+      "foreignNetBillion": 12.01
+    },
+    {
+      "date": "2019-07-25",
+      "foreignNetBillion": 22.17
+    },
+    {
+      "date": "2019-07-26",
+      "foreignNetBillion": -51.23
+    },
+    {
+      "date": "2019-07-29",
+      "foreignNetBillion": -43.97
+    },
+    {
+      "date": "2019-07-30",
+      "foreignNetBillion": 26.14
+    },
+    {
+      "date": "2019-07-31",
+      "foreignNetBillion": -49.98
+    },
+    {
+      "date": "2019-08-01",
+      "foreignNetBillion": -158.91
+    },
+    {
+      "date": "2019-08-02",
+      "foreignNetBillion": -195.93
+    },
+    {
+      "date": "2019-08-05",
+      "foreignNetBillion": -155.15
+    },
+    {
+      "date": "2019-08-06",
+      "foreignNetBillion": -57.99
+    },
+    {
+      "date": "2019-08-07",
+      "foreignNetBillion": -143.26
+    },
+    {
+      "date": "2019-08-08",
+      "foreignNetBillion": 17.91
+    },
+    {
+      "date": "2019-08-12",
+      "foreignNetBillion": -36.65
+    },
+    {
+      "date": "2019-08-13",
+      "foreignNetBillion": -75.83
+    },
+    {
+      "date": "2019-08-14",
+      "foreignNetBillion": -26.29
+    },
+    {
+      "date": "2019-08-15",
+      "foreignNetBillion": -61.45
+    },
+    {
+      "date": "2019-08-16",
+      "foreignNetBillion": -103.33
+    },
+    {
+      "date": "2019-08-19",
+      "foreignNetBillion": -37.03
+    },
+    {
+      "date": "2019-08-20",
+      "foreignNetBillion": -33.37
+    },
+    {
+      "date": "2019-08-21",
+      "foreignNetBillion": -21.63
+    },
+    {
+      "date": "2019-08-22",
+      "foreignNetBillion": -31.9
+    },
+    {
+      "date": "2019-08-23",
+      "foreignNetBillion": -8.03
+    },
+    {
+      "date": "2019-08-26",
+      "foreignNetBillion": -144.0
+    },
+    {
+      "date": "2019-08-27",
+      "foreignNetBillion": -84.82
+    },
+    {
+      "date": "2019-08-28",
+      "foreignNetBillion": 12.78
+    },
+    {
+      "date": "2019-08-29",
+      "foreignNetBillion": -18.81
+    },
+    {
+      "date": "2019-08-30",
+      "foreignNetBillion": 151.11
+    },
+    {
+      "date": "2019-09-02",
+      "foreignNetBillion": 38.82
+    },
+    {
+      "date": "2019-09-03",
+      "foreignNetBillion": -71.92
+    },
+    {
+      "date": "2019-09-04",
+      "foreignNetBillion": 53.75
+    },
+    {
+      "date": "2019-09-05",
+      "foreignNetBillion": 188.05
+    },
+    {
+      "date": "2019-09-06",
+      "foreignNetBillion": 92.64
+    },
+    {
+      "date": "2019-09-09",
+      "foreignNetBillion": 42.81
+    },
+    {
+      "date": "2019-09-10",
+      "foreignNetBillion": 22.74
+    },
+    {
+      "date": "2019-09-11",
+      "foreignNetBillion": 64.14
+    },
+    {
+      "date": "2019-09-12",
+      "foreignNetBillion": 64.2
+    },
+    {
+      "date": "2019-09-16",
+      "foreignNetBillion": 92.79
+    },
+    {
+      "date": "2019-09-17",
+      "foreignNetBillion": 53.34
+    },
+    {
+      "date": "2019-09-18",
+      "foreignNetBillion": 178.8
+    },
+    {
+      "date": "2019-09-19",
+      "foreignNetBillion": 10.65
+    },
+    {
+      "date": "2019-09-20",
+      "foreignNetBillion": 48.68
+    },
+    {
+      "date": "2019-09-23",
+      "foreignNetBillion": 15.54
+    },
+    {
+      "date": "2019-09-24",
+      "foreignNetBillion": 21.64
+    },
+    {
+      "date": "2019-09-25",
+      "foreignNetBillion": -31.2
+    },
+    {
+      "date": "2019-09-26",
+      "foreignNetBillion": -10.34
+    },
+    {
+      "date": "2019-09-27",
+      "foreignNetBillion": 22.35
+    },
+    {
+      "date": "2019-10-01",
+      "foreignNetBillion": 139.55
+    },
+    {
+      "date": "2019-10-02",
+      "foreignNetBillion": 13.47
+    },
+    {
+      "date": "2019-10-03",
+      "foreignNetBillion": -87.35
+    },
+    {
+      "date": "2019-10-04",
+      "foreignNetBillion": -9.28
+    },
+    {
+      "date": "2019-10-07",
+      "foreignNetBillion": 25.47
+    },
+    {
+      "date": "2019-10-08",
+      "foreignNetBillion": 101.47
+    },
+    {
+      "date": "2019-10-09",
+      "foreignNetBillion": -71.97
+    },
+    {
+      "date": "2019-10-14",
+      "foreignNetBillion": 152.04
+    },
+    {
+      "date": "2019-10-15",
+      "foreignNetBillion": 49.38
+    },
+    {
+      "date": "2019-10-16",
+      "foreignNetBillion": 92.56
+    },
+    {
+      "date": "2019-10-17",
+      "foreignNetBillion": 92.14
+    },
+    {
+      "date": "2019-10-18",
+      "foreignNetBillion": 61.22
+    },
+    {
+      "date": "2019-10-21",
+      "foreignNetBillion": 47.23
+    },
+    {
+      "date": "2019-10-22",
+      "foreignNetBillion": 138.2
+    },
+    {
+      "date": "2019-10-23",
+      "foreignNetBillion": 49.5
+    },
+    {
+      "date": "2019-10-24",
+      "foreignNetBillion": 147.72
+    },
+    {
+      "date": "2019-10-25",
+      "foreignNetBillion": 33.01
+    },
+    {
+      "date": "2019-10-28",
+      "foreignNetBillion": 69.38
+    },
+    {
+      "date": "2019-10-29",
+      "foreignNetBillion": 64.1
+    },
+    {
+      "date": "2019-10-30",
+      "foreignNetBillion": 70.09
+    },
+    {
+      "date": "2019-10-31",
+      "foreignNetBillion": 69.86
+    },
+    {
+      "date": "2019-11-01",
+      "foreignNetBillion": 82.8
+    },
+    {
+      "date": "2019-11-04",
+      "foreignNetBillion": 144.4
+    },
+    {
+      "date": "2019-11-05",
+      "foreignNetBillion": 131.65
+    },
+    {
+      "date": "2019-11-06",
+      "foreignNetBillion": 65.29
+    },
+    {
+      "date": "2019-11-07",
+      "foreignNetBillion": 49.83
+    },
+    {
+      "date": "2019-11-08",
+      "foreignNetBillion": 15.17
+    },
+    {
+      "date": "2019-11-11",
+      "foreignNetBillion": 38.48
+    },
+    {
+      "date": "2019-11-12",
+      "foreignNetBillion": 46.81
+    },
+    {
+      "date": "2019-11-13",
+      "foreignNetBillion": -62.63
+    },
+    {
+      "date": "2019-11-14",
+      "foreignNetBillion": 42.41
+    },
+    {
+      "date": "2019-11-15",
+      "foreignNetBillion": 42.55
+    },
+    {
+      "date": "2019-11-18",
+      "foreignNetBillion": 29.47
+    },
+    {
+      "date": "2019-11-19",
+      "foreignNetBillion": 110.16
+    },
+    {
+      "date": "2019-11-20",
+      "foreignNetBillion": 10.12
+    },
+    {
+      "date": "2019-11-21",
+      "foreignNetBillion": -98.35
+    },
+    {
+      "date": "2019-11-22",
+      "foreignNetBillion": -1.49
+    },
+    {
+      "date": "2019-11-25",
+      "foreignNetBillion": 14.7
+    },
+    {
+      "date": "2019-11-26",
+      "foreignNetBillion": 3.86
+    },
+    {
+      "date": "2019-11-27",
+      "foreignNetBillion": 25.19
+    },
+    {
+      "date": "2019-11-28",
+      "foreignNetBillion": 14.43
+    },
+    {
+      "date": "2019-11-29",
+      "foreignNetBillion": -125.93
+    },
+    {
+      "date": "2019-12-02",
+      "foreignNetBillion": 34.56
+    },
+    {
+      "date": "2019-12-03",
+      "foreignNetBillion": 45.73
+    },
+    {
+      "date": "2019-12-04",
+      "foreignNetBillion": -26.68
+    },
+    {
+      "date": "2019-12-05",
+      "foreignNetBillion": 61.74
+    },
+    {
+      "date": "2019-12-06",
+      "foreignNetBillion": 38.94
+    },
+    {
+      "date": "2019-12-09",
+      "foreignNetBillion": 41.97
+    },
+    {
+      "date": "2019-12-10",
+      "foreignNetBillion": -27.32
+    },
+    {
+      "date": "2019-12-11",
+      "foreignNetBillion": 40.55
+    },
+    {
+      "date": "2019-12-12",
+      "foreignNetBillion": 94.3
+    },
+    {
+      "date": "2019-12-13",
+      "foreignNetBillion": 159.47
+    },
+    {
+      "date": "2019-12-16",
+      "foreignNetBillion": 20.99
+    },
+    {
+      "date": "2019-12-17",
+      "foreignNetBillion": 108.84
+    },
+    {
+      "date": "2019-12-18",
+      "foreignNetBillion": 52.99
+    },
+    {
+      "date": "2019-12-19",
+      "foreignNetBillion": -70.46
+    },
+    {
+      "date": "2019-12-20",
+      "foreignNetBillion": -45.09
+    },
+    {
+      "date": "2019-12-23",
+      "foreignNetBillion": 18.12
+    },
+    {
+      "date": "2019-12-24",
+      "foreignNetBillion": 7.05
+    },
+    {
+      "date": "2019-12-25",
+      "foreignNetBillion": 6.25
+    },
+    {
+      "date": "2019-12-26",
+      "foreignNetBillion": 0.84
+    },
+    {
+      "date": "2019-12-27",
+      "foreignNetBillion": 80.0
+    },
+    {
+      "date": "2019-12-30",
+      "foreignNetBillion": -14.56
+    },
+    {
+      "date": "2019-12-31",
+      "foreignNetBillion": -94.29
+    },
+    {
+      "date": "2020-01-02",
+      "foreignNetBillion": -34.33
+    },
+    {
+      "date": "2020-01-03",
+      "foreignNetBillion": -1.32
+    },
+    {
+      "date": "2020-01-06",
+      "foreignNetBillion": -97.5
+    },
+    {
+      "date": "2020-01-07",
+      "foreignNetBillion": -98.21
+    },
+    {
+      "date": "2020-01-08",
+      "foreignNetBillion": -12.31
+    },
+    {
+      "date": "2020-01-09",
+      "foreignNetBillion": 54.22
+    },
+    {
+      "date": "2020-01-10",
+      "foreignNetBillion": 69.0
+    },
+    {
+      "date": "2020-01-13",
+      "foreignNetBillion": 107.25
+    },
+    {
+      "date": "2020-01-14",
+      "foreignNetBillion": 41.01
+    },
+    {
+      "date": "2020-01-15",
+      "foreignNetBillion": -88.95
+    },
+    {
+      "date": "2020-01-16",
+      "foreignNetBillion": -46.21
+    },
+    {
+      "date": "2020-01-17",
+      "foreignNetBillion": -20.72
+    },
+    {
+      "date": "2020-01-20",
+      "foreignNetBillion": 54.81
+    },
+    {
+      "date": "2020-01-30",
+      "foreignNetBillion": -181.02
+    },
+    {
+      "date": "2020-01-31",
+      "foreignNetBillion": -171.99
+    },
+    {
+      "date": "2020-02-03",
+      "foreignNetBillion": 12.11
+    },
+    {
+      "date": "2020-02-04",
+      "foreignNetBillion": -40.34
+    },
+    {
+      "date": "2020-02-05",
+      "foreignNetBillion": -5.34
+    },
+    {
+      "date": "2020-02-06",
+      "foreignNetBillion": 52.11
+    },
+    {
+      "date": "2020-02-07",
+      "foreignNetBillion": -87.89
+    },
+    {
+      "date": "2020-02-10",
+      "foreignNetBillion": -45.47
+    },
+    {
+      "date": "2020-02-11",
+      "foreignNetBillion": -6.85
+    },
+    {
+      "date": "2020-02-12",
+      "foreignNetBillion": 62.42
+    },
+    {
+      "date": "2020-02-13",
+      "foreignNetBillion": 19.68
+    },
+    {
+      "date": "2020-02-14",
+      "foreignNetBillion": 16.94
+    },
+    {
+      "date": "2020-02-17",
+      "foreignNetBillion": -42.09
+    },
+    {
+      "date": "2020-02-18",
+      "foreignNetBillion": -212.13
+    },
+    {
+      "date": "2020-02-19",
+      "foreignNetBillion": 38.0
+    },
+    {
+      "date": "2020-02-20",
+      "foreignNetBillion": -82.7
+    },
+    {
+      "date": "2020-02-21",
+      "foreignNetBillion": -34.45
+    },
+    {
+      "date": "2020-02-24",
+      "foreignNetBillion": -263.43
+    },
+    {
+      "date": "2020-02-25",
+      "foreignNetBillion": -116.66
+    },
+    {
+      "date": "2020-02-26",
+      "foreignNetBillion": -332.04
+    },
+    {
+      "date": "2020-02-27",
+      "foreignNetBillion": -232.23
+    },
+    {
+      "date": "2020-03-02",
+      "foreignNetBillion": -197.04
+    },
+    {
+      "date": "2020-03-03",
+      "foreignNetBillion": -135.33
+    },
+    {
+      "date": "2020-03-04",
+      "foreignNetBillion": 62.77
+    },
+    {
+      "date": "2020-03-05",
+      "foreignNetBillion": 9.66
+    },
+    {
+      "date": "2020-03-06",
+      "foreignNetBillion": -288.24
+    },
+    {
+      "date": "2020-03-09",
+      "foreignNetBillion": -545.59
+    },
+    {
+      "date": "2020-03-10",
+      "foreignNetBillion": -86.27
+    },
+    {
+      "date": "2020-03-11",
+      "foreignNetBillion": -211.54
+    },
+    {
+      "date": "2020-03-12",
+      "foreignNetBillion": -368.24
+    },
+    {
+      "date": "2020-03-13",
+      "foreignNetBillion": -302.46
+    },
+    {
+      "date": "2020-03-16",
+      "foreignNetBillion": -333.56
+    },
+    {
+      "date": "2020-03-17",
+      "foreignNetBillion": -230.44
+    },
+    {
+      "date": "2020-03-18",
+      "foreignNetBillion": -287.15
+    },
+    {
+      "date": "2020-03-19",
+      "foreignNetBillion": -212.22
+    },
+    {
+      "date": "2020-03-20",
+      "foreignNetBillion": -219.06
+    },
+    {
+      "date": "2020-03-23",
+      "foreignNetBillion": -158.42
+    },
+    {
+      "date": "2020-03-24",
+      "foreignNetBillion": 52.58
+    },
+    {
+      "date": "2020-03-25",
+      "foreignNetBillion": -23.13
+    },
+    {
+      "date": "2020-03-26",
+      "foreignNetBillion": 86.02
+    },
+    {
+      "date": "2020-03-27",
+      "foreignNetBillion": -97.17
+    },
+    {
+      "date": "2020-03-30",
+      "foreignNetBillion": -48.5
+    },
+    {
+      "date": "2020-03-31",
+      "foreignNetBillion": -58.12
+    },
+    {
+      "date": "2020-04-01",
+      "foreignNetBillion": -47.08
+    },
+    {
+      "date": "2020-04-06",
+      "foreignNetBillion": 21.42
+    },
+    {
+      "date": "2020-04-07",
+      "foreignNetBillion": 33.86
+    },
+    {
+      "date": "2020-04-08",
+      "foreignNetBillion": 2.3
+    },
+    {
+      "date": "2020-04-09",
+      "foreignNetBillion": -71.91
+    },
+    {
+      "date": "2020-04-10",
+      "foreignNetBillion": -0.34
+    },
+    {
+      "date": "2020-04-13",
+      "foreignNetBillion": -75.88
+    },
+    {
+      "date": "2020-04-14",
+      "foreignNetBillion": 151.22
+    },
+    {
+      "date": "2020-04-15",
+      "foreignNetBillion": -36.85
+    },
+    {
+      "date": "2020-04-16",
+      "foreignNetBillion": -124.55
+    },
+    {
+      "date": "2020-04-17",
+      "foreignNetBillion": 203.96
+    },
+    {
+      "date": "2020-04-20",
+      "foreignNetBillion": 5.14
+    },
+    {
+      "date": "2020-04-21",
+      "foreignNetBillion": -242.46
+    },
+    {
+      "date": "2020-04-22",
+      "foreignNetBillion": -34.5
+    },
+    {
+      "date": "2020-04-23",
+      "foreignNetBillion": -38.11
+    },
+    {
+      "date": "2020-04-24",
+      "foreignNetBillion": -56.8
+    },
+    {
+      "date": "2020-04-27",
+      "foreignNetBillion": 168.81
+    },
+    {
+      "date": "2020-04-28",
+      "foreignNetBillion": -16.56
+    },
+    {
+      "date": "2020-04-29",
+      "foreignNetBillion": 180.27
+    },
+    {
+      "date": "2020-04-30",
+      "foreignNetBillion": 185.9
+    },
+    {
+      "date": "2020-05-04",
+      "foreignNetBillion": -369.64
+    },
+    {
+      "date": "2020-05-05",
+      "foreignNetBillion": -123.91
+    },
+    {
+      "date": "2020-05-06",
+      "foreignNetBillion": -52.83
+    },
+    {
+      "date": "2020-05-07",
+      "foreignNetBillion": -18.14
+    },
+    {
+      "date": "2020-05-08",
+      "foreignNetBillion": -41.07
+    },
+    {
+      "date": "2020-05-11",
+      "foreignNetBillion": 28.13
+    },
+    {
+      "date": "2020-05-12",
+      "foreignNetBillion": -250.92
+    },
+    {
+      "date": "2020-05-13",
+      "foreignNetBillion": -47.6
+    },
+    {
+      "date": "2020-05-14",
+      "foreignNetBillion": -188.67
+    },
+    {
+      "date": "2020-05-15",
+      "foreignNetBillion": -19.21
+    },
+    {
+      "date": "2020-05-18",
+      "foreignNetBillion": -159.04
+    },
+    {
+      "date": "2020-05-19",
+      "foreignNetBillion": 46.52
+    },
+    {
+      "date": "2020-05-20",
+      "foreignNetBillion": 43.9
+    },
+    {
+      "date": "2020-05-21",
+      "foreignNetBillion": 9.8
+    },
+    {
+      "date": "2020-05-22",
+      "foreignNetBillion": -290.85
+    },
+    {
+      "date": "2020-05-25",
+      "foreignNetBillion": -45.69
+    },
+    {
+      "date": "2020-05-26",
+      "foreignNetBillion": 141.71
+    },
+    {
+      "date": "2020-05-27",
+      "foreignNetBillion": 3.36
+    },
+    {
+      "date": "2020-05-28",
+      "foreignNetBillion": -72.57
+    },
+    {
+      "date": "2020-05-29",
+      "foreignNetBillion": -110.44
+    },
+    {
+      "date": "2020-06-01",
+      "foreignNetBillion": 154.27
+    },
+    {
+      "date": "2020-06-02",
+      "foreignNetBillion": 17.26
+    },
+    {
+      "date": "2020-06-03",
+      "foreignNetBillion": 176.43
+    },
+    {
+      "date": "2020-06-04",
+      "foreignNetBillion": 44.82
+    },
+    {
+      "date": "2020-06-05",
+      "foreignNetBillion": 70.57
+    },
+    {
+      "date": "2020-06-08",
+      "foreignNetBillion": 96.52
+    },
+    {
+      "date": "2020-06-09",
+      "foreignNetBillion": 68.29
+    },
+    {
+      "date": "2020-06-10",
+      "foreignNetBillion": 102.31
+    },
+    {
+      "date": "2020-06-11",
+      "foreignNetBillion": 2.27
+    },
+    {
+      "date": "2020-06-12",
+      "foreignNetBillion": 29.49
+    },
+    {
+      "date": "2020-06-15",
+      "foreignNetBillion": -156.51
+    },
+    {
+      "date": "2020-06-16",
+      "foreignNetBillion": 183.44
+    },
+    {
+      "date": "2020-06-17",
+      "foreignNetBillion": 37.89
+    },
+    {
+      "date": "2020-06-18",
+      "foreignNetBillion": 22.53
+    },
+    {
+      "date": "2020-06-19",
+      "foreignNetBillion": -102.2
+    },
+    {
+      "date": "2020-06-22",
+      "foreignNetBillion": 23.59
+    },
+    {
+      "date": "2020-06-23",
+      "foreignNetBillion": 38.06
+    },
+    {
+      "date": "2020-06-24",
+      "foreignNetBillion": 93.41
+    },
+    {
+      "date": "2020-06-29",
+      "foreignNetBillion": -129.38
+    },
+    {
+      "date": "2020-06-30",
+      "foreignNetBillion": 68.33
+    },
+    {
+      "date": "2020-07-01",
+      "foreignNetBillion": 36.47
+    },
+    {
+      "date": "2020-07-02",
+      "foreignNetBillion": 28.56
+    },
+    {
+      "date": "2020-07-03",
+      "foreignNetBillion": 106.7
+    },
+    {
+      "date": "2020-07-06",
+      "foreignNetBillion": 201.54
+    },
+    {
+      "date": "2020-07-07",
+      "foreignNetBillion": 45.67
+    },
+    {
+      "date": "2020-07-08",
+      "foreignNetBillion": -54.83
+    },
+    {
+      "date": "2020-07-09",
+      "foreignNetBillion": -66.74
+    },
+    {
+      "date": "2020-07-10",
+      "foreignNetBillion": 2.58
+    },
+    {
+      "date": "2020-07-13",
+      "foreignNetBillion": 43.7
+    },
+    {
+      "date": "2020-07-14",
+      "foreignNetBillion": -47.31
+    },
+    {
+      "date": "2020-07-15",
+      "foreignNetBillion": 39.64
+    },
+    {
+      "date": "2020-07-16",
+      "foreignNetBillion": -70.57
+    },
+    {
+      "date": "2020-07-17",
+      "foreignNetBillion": 17.76
+    },
+    {
+      "date": "2020-07-20",
+      "foreignNetBillion": 43.61
+    },
+    {
+      "date": "2020-07-21",
+      "foreignNetBillion": 126.37
+    },
+    {
+      "date": "2020-07-22",
+      "foreignNetBillion": -23.77
+    },
+    {
+      "date": "2020-07-23",
+      "foreignNetBillion": -88.62
+    },
+    {
+      "date": "2020-07-24",
+      "foreignNetBillion": -107.65
+    },
+    {
+      "date": "2020-07-27",
+      "foreignNetBillion": 75.47
+    },
+    {
+      "date": "2020-07-28",
+      "foreignNetBillion": -72.93
+    },
+    {
+      "date": "2020-07-29",
+      "foreignNetBillion": -61.31
+    },
+    {
+      "date": "2020-07-30",
+      "foreignNetBillion": -28.41
+    },
+    {
+      "date": "2020-07-31",
+      "foreignNetBillion": -89.12
+    },
+    {
+      "date": "2020-08-03",
+      "foreignNetBillion": -302.41
+    },
+    {
+      "date": "2020-08-04",
+      "foreignNetBillion": 56.06
+    },
+    {
+      "date": "2020-08-05",
+      "foreignNetBillion": -3.02
+    },
+    {
+      "date": "2020-08-06",
+      "foreignNetBillion": 39.25
+    },
+    {
+      "date": "2020-08-07",
+      "foreignNetBillion": -121.86
+    },
+    {
+      "date": "2020-08-10",
+      "foreignNetBillion": 27.53
+    },
+    {
+      "date": "2020-08-11",
+      "foreignNetBillion": -49.74
+    },
+    {
+      "date": "2020-08-12",
+      "foreignNetBillion": -104.18
+    },
+    {
+      "date": "2020-08-13",
+      "foreignNetBillion": 72.37
+    },
+    {
+      "date": "2020-08-14",
+      "foreignNetBillion": 39.5
+    },
+    {
+      "date": "2020-08-17",
+      "foreignNetBillion": 96.39
+    },
+    {
+      "date": "2020-08-18",
+      "foreignNetBillion": -29.94
+    },
+    {
+      "date": "2020-08-19",
+      "foreignNetBillion": -5.19
+    },
+    {
+      "date": "2020-08-20",
+      "foreignNetBillion": -146.71
+    },
+    {
+      "date": "2020-08-21",
+      "foreignNetBillion": 56.43
+    },
+    {
+      "date": "2020-08-24",
+      "foreignNetBillion": -8.74
+    },
+    {
+      "date": "2020-08-25",
+      "foreignNetBillion": 34.64
+    },
+    {
+      "date": "2020-08-26",
+      "foreignNetBillion": 19.09
+    },
+    {
+      "date": "2020-08-27",
+      "foreignNetBillion": -77.47
+    },
+    {
+      "date": "2020-08-28",
+      "foreignNetBillion": -60.76
+    },
+    {
+      "date": "2020-08-31",
+      "foreignNetBillion": -157.41
+    },
+    {
+      "date": "2020-09-01",
+      "foreignNetBillion": 38.33
+    },
+    {
+      "date": "2020-09-02",
+      "foreignNetBillion": -50.26
+    },
+    {
+      "date": "2020-09-03",
+      "foreignNetBillion": 108.48
+    },
+    {
+      "date": "2020-09-04",
+      "foreignNetBillion": -236.06
+    },
+    {
+      "date": "2020-09-07",
+      "foreignNetBillion": -94.65
+    },
+    {
+      "date": "2020-09-08",
+      "foreignNetBillion": 41.06
+    },
+    {
+      "date": "2020-09-09",
+      "foreignNetBillion": -98.06
+    },
+    {
+      "date": "2020-09-10",
+      "foreignNetBillion": 58.13
+    },
+    {
+      "date": "2020-09-11",
+      "foreignNetBillion": 39.3
+    },
+    {
+      "date": "2020-09-14",
+      "foreignNetBillion": 95.84
+    },
+    {
+      "date": "2020-09-15",
+      "foreignNetBillion": 58.58
+    },
+    {
+      "date": "2020-09-16",
+      "foreignNetBillion": 184.76
+    },
+    {
+      "date": "2020-09-17",
+      "foreignNetBillion": -99.73
+    },
+    {
+      "date": "2020-09-18",
+      "foreignNetBillion": -8.36
+    },
+    {
+      "date": "2020-09-21",
+      "foreignNetBillion": -65.17
+    },
+    {
+      "date": "2020-09-22",
+      "foreignNetBillion": -94.09
+    },
+    {
+      "date": "2020-09-23",
+      "foreignNetBillion": -119.53
+    },
+    {
+      "date": "2020-09-24",
+      "foreignNetBillion": -437.34
+    },
+    {
+      "date": "2020-09-25",
+      "foreignNetBillion": -2.86
+    },
+    {
+      "date": "2020-09-28",
+      "foreignNetBillion": 100.69
+    },
+    {
+      "date": "2020-09-29",
+      "foreignNetBillion": -18.73
+    },
+    {
+      "date": "2020-09-30",
+      "foreignNetBillion": 49.13
+    },
+    {
+      "date": "2020-10-05",
+      "foreignNetBillion": 3.15
+    },
+    {
+      "date": "2020-10-06",
+      "foreignNetBillion": 93.7
+    },
+    {
+      "date": "2020-10-07",
+      "foreignNetBillion": 57.36
+    },
+    {
+      "date": "2020-10-08",
+      "foreignNetBillion": 168.85
+    },
+    {
+      "date": "2020-10-12",
+      "foreignNetBillion": 133.64
+    },
+    {
+      "date": "2020-10-13",
+      "foreignNetBillion": 14.78
+    },
+    {
+      "date": "2020-10-14",
+      "foreignNetBillion": -66.28
+    },
+    {
+      "date": "2020-10-15",
+      "foreignNetBillion": -134.41
+    },
+    {
+      "date": "2020-10-16",
+      "foreignNetBillion": -37.18
+    },
+    {
+      "date": "2020-10-19",
+      "foreignNetBillion": 127.57
+    },
+    {
+      "date": "2020-10-20",
+      "foreignNetBillion": -20.16
+    },
+    {
+      "date": "2020-10-21",
+      "foreignNetBillion": -6.02
+    },
+    {
+      "date": "2020-10-22",
+      "foreignNetBillion": 67.33
+    },
+    {
+      "date": "2020-10-23",
+      "foreignNetBillion": -27.71
+    },
+    {
+      "date": "2020-10-26",
+      "foreignNetBillion": -14.57
+    },
+    {
+      "date": "2020-10-27",
+      "foreignNetBillion": -47.5
+    },
+    {
+      "date": "2020-10-28",
+      "foreignNetBillion": -72.81
+    },
+    {
+      "date": "2020-10-29",
+      "foreignNetBillion": -161.01
+    },
+    {
+      "date": "2020-10-30",
+      "foreignNetBillion": -222.11
+    },
+    {
+      "date": "2020-11-02",
+      "foreignNetBillion": 29.1
+    },
+    {
+      "date": "2020-11-03",
+      "foreignNetBillion": 145.16
+    },
+    {
+      "date": "2020-11-04",
+      "foreignNetBillion": 61.43
+    },
+    {
+      "date": "2020-11-05",
+      "foreignNetBillion": 153.72
+    },
+    {
+      "date": "2020-11-06",
+      "foreignNetBillion": 137.7
+    },
+    {
+      "date": "2020-11-09",
+      "foreignNetBillion": 212.73
+    },
+    {
+      "date": "2020-11-10",
+      "foreignNetBillion": -32.97
+    },
+    {
+      "date": "2020-11-11",
+      "foreignNetBillion": 153.86
+    },
+    {
+      "date": "2020-11-12",
+      "foreignNetBillion": 56.05
+    },
+    {
+      "date": "2020-11-13",
+      "foreignNetBillion": 52.14
+    },
+    {
+      "date": "2020-11-16",
+      "foreignNetBillion": 228.72
+    },
+    {
+      "date": "2020-11-17",
+      "foreignNetBillion": 151.01
+    },
+    {
+      "date": "2020-11-18",
+      "foreignNetBillion": 211.38
+    },
+    {
+      "date": "2020-11-19",
+      "foreignNetBillion": -47.0
+    },
+    {
+      "date": "2020-11-20",
+      "foreignNetBillion": -44.84
+    },
+    {
+      "date": "2020-11-23",
+      "foreignNetBillion": 108.75
+    },
+    {
+      "date": "2020-11-24",
+      "foreignNetBillion": -47.68
+    },
+    {
+      "date": "2020-11-25",
+      "foreignNetBillion": -106.32
+    },
+    {
+      "date": "2020-11-26",
+      "foreignNetBillion": 32.04
+    },
+    {
+      "date": "2020-11-27",
+      "foreignNetBillion": -32.19
+    },
+    {
+      "date": "2020-11-30",
+      "foreignNetBillion": -332.82
+    },
+    {
+      "date": "2020-12-01",
+      "foreignNetBillion": 4.87
+    },
+    {
+      "date": "2020-12-02",
+      "foreignNetBillion": 25.48
+    },
+    {
+      "date": "2020-12-03",
+      "foreignNetBillion": -64.78
+    },
+    {
+      "date": "2020-12-04",
+      "foreignNetBillion": 146.77
+    },
+    {
+      "date": "2020-12-07",
+      "foreignNetBillion": -69.1
+    },
+    {
+      "date": "2020-12-08",
+      "foreignNetBillion": 41.99
+    },
+    {
+      "date": "2020-12-09",
+      "foreignNetBillion": -12.07
+    },
+    {
+      "date": "2020-12-10",
+      "foreignNetBillion": -143.42
+    },
+    {
+      "date": "2020-12-11",
+      "foreignNetBillion": -21.3
+    },
+    {
+      "date": "2020-12-14",
+      "foreignNetBillion": -37.84
+    },
+    {
+      "date": "2020-12-15",
+      "foreignNetBillion": -165.17
+    },
+    {
+      "date": "2020-12-16",
+      "foreignNetBillion": 292.69
+    },
+    {
+      "date": "2020-12-17",
+      "foreignNetBillion": 29.0
+    },
+    {
+      "date": "2020-12-18",
+      "foreignNetBillion": 0.75
+    },
+    {
+      "date": "2020-12-21",
+      "foreignNetBillion": 104.34
+    },
+    {
+      "date": "2020-12-22",
+      "foreignNetBillion": -99.91
+    },
+    {
+      "date": "2020-12-23",
+      "foreignNetBillion": 6.8
+    },
+    {
+      "date": "2020-12-24",
+      "foreignNetBillion": 30.13
+    },
+    {
+      "date": "2020-12-25",
+      "foreignNetBillion": 52.79
+    },
+    {
+      "date": "2020-12-28",
+      "foreignNetBillion": 129.49
+    },
+    {
+      "date": "2020-12-29",
+      "foreignNetBillion": -12.6
+    },
+    {
+      "date": "2020-12-30",
+      "foreignNetBillion": 267.18
+    },
+    {
+      "date": "2020-12-31",
+      "foreignNetBillion": 49.62
+    },
+    {
+      "date": "2021-01-04",
+      "foreignNetBillion": 247.61
+    },
+    {
+      "date": "2021-01-05",
+      "foreignNetBillion": 26.54
+    },
+    {
+      "date": "2021-01-06",
+      "foreignNetBillion": -1.29
+    },
+    {
+      "date": "2021-01-07",
+      "foreignNetBillion": 164.58
+    },
+    {
+      "date": "2021-01-08",
+      "foreignNetBillion": 197.12
+    },
+    {
+      "date": "2021-01-11",
+      "foreignNetBillion": -15.94
+    },
+    {
+      "date": "2021-01-12",
+      "foreignNetBillion": -64.43
+    },
+    {
+      "date": "2021-01-13",
+      "foreignNetBillion": 155.4
+    },
+    {
+      "date": "2021-01-14",
+      "foreignNetBillion": -89.3
+    },
+    {
+      "date": "2021-01-15",
+      "foreignNetBillion": -40.31
+    },
+    {
+      "date": "2021-01-18",
+      "foreignNetBillion": -15.6
+    },
+    {
+      "date": "2021-01-19",
+      "foreignNetBillion": 66.32
+    },
+    {
+      "date": "2021-01-20",
+      "foreignNetBillion": -215.5
+    },
+    {
+      "date": "2021-01-21",
+      "foreignNetBillion": 21.11
+    },
+    {
+      "date": "2021-01-22",
+      "foreignNetBillion": -343.52
+    },
+    {
+      "date": "2021-01-25",
+      "foreignNetBillion": -209.83
+    },
+    {
+      "date": "2021-01-26",
+      "foreignNetBillion": -288.62
+    },
+    {
+      "date": "2021-01-27",
+      "foreignNetBillion": -53.0
+    },
+    {
+      "date": "2021-01-28",
+      "foreignNetBillion": -325.47
+    },
+    {
+      "date": "2021-01-29",
+      "foreignNetBillion": -346.99
+    },
+    {
+      "date": "2021-02-01",
+      "foreignNetBillion": 145.77
+    },
+    {
+      "date": "2021-02-02",
+      "foreignNetBillion": 93.05
+    },
+    {
+      "date": "2021-02-03",
+      "foreignNetBillion": -3.28
+    },
+    {
+      "date": "2021-02-04",
+      "foreignNetBillion": -116.94
+    },
+    {
+      "date": "2021-02-05",
+      "foreignNetBillion": -56.21
+    },
+    {
+      "date": "2021-02-17",
+      "foreignNetBillion": 296.67
+    },
+    {
+      "date": "2021-02-18",
+      "foreignNetBillion": -32.24
+    },
+    {
+      "date": "2021-02-19",
+      "foreignNetBillion": -188.91
+    },
+    {
+      "date": "2021-02-22",
+      "foreignNetBillion": -28.75
+    },
+    {
+      "date": "2021-02-23",
+      "foreignNetBillion": 42.51
+    },
+    {
+      "date": "2021-02-24",
+      "foreignNetBillion": -239.3
+    },
+    {
+      "date": "2021-02-25",
+      "foreignNetBillion": 231.27
+    },
+    {
+      "date": "2021-02-26",
+      "foreignNetBillion": -944.17
+    },
+    {
+      "date": "2021-03-02",
+      "foreignNetBillion": -67.71
+    },
+    {
+      "date": "2021-03-03",
+      "foreignNetBillion": 141.07
+    },
+    {
+      "date": "2021-03-04",
+      "foreignNetBillion": -525.25
+    },
+    {
+      "date": "2021-03-05",
+      "foreignNetBillion": -263.49
+    },
+    {
+      "date": "2021-03-08",
+      "foreignNetBillion": -166.98
+    },
+    {
+      "date": "2021-03-09",
+      "foreignNetBillion": -30.89
+    },
+    {
+      "date": "2021-03-10",
+      "foreignNetBillion": -38.11
+    },
+    {
+      "date": "2021-03-11",
+      "foreignNetBillion": 195.12
+    },
+    {
+      "date": "2021-03-12",
+      "foreignNetBillion": 60.2
+    },
+    {
+      "date": "2021-03-15",
+      "foreignNetBillion": -29.73
+    },
+    {
+      "date": "2021-03-16",
+      "foreignNetBillion": -11.57
+    },
+    {
+      "date": "2021-03-17",
+      "foreignNetBillion": -129.43
+    },
+    {
+      "date": "2021-03-18",
+      "foreignNetBillion": 108.1
+    },
+    {
+      "date": "2021-03-19",
+      "foreignNetBillion": -387.64
+    },
+    {
+      "date": "2021-03-22",
+      "foreignNetBillion": -50.86
+    },
+    {
+      "date": "2021-03-23",
+      "foreignNetBillion": -53.81
+    },
+    {
+      "date": "2021-03-24",
+      "foreignNetBillion": -357.85
+    },
+    {
+      "date": "2021-03-25",
+      "foreignNetBillion": -165.77
+    },
+    {
+      "date": "2021-03-26",
+      "foreignNetBillion": 231.52
+    },
+    {
+      "date": "2021-03-29",
+      "foreignNetBillion": 87.18
+    },
+    {
+      "date": "2021-03-30",
+      "foreignNetBillion": 112.17
+    },
+    {
+      "date": "2021-03-31",
+      "foreignNetBillion": -165.28
+    },
+    {
+      "date": "2021-04-01",
+      "foreignNetBillion": 154.53
+    },
+    {
+      "date": "2021-04-06",
+      "foreignNetBillion": 144.57
+    },
+    {
+      "date": "2021-04-07",
+      "foreignNetBillion": 64.6
+    },
+    {
+      "date": "2021-04-08",
+      "foreignNetBillion": 10.94
+    },
+    {
+      "date": "2021-04-09",
+      "foreignNetBillion": -46.21
+    },
+    {
+      "date": "2021-04-12",
+      "foreignNetBillion": -75.41
+    },
+    {
+      "date": "2021-04-13",
+      "foreignNetBillion": -17.51
+    },
+    {
+      "date": "2021-04-14",
+      "foreignNetBillion": -17.86
+    },
+    {
+      "date": "2021-04-15",
+      "foreignNetBillion": 43.17
+    },
+    {
+      "date": "2021-04-16",
+      "foreignNetBillion": 60.93
+    },
+    {
+      "date": "2021-04-19",
+      "foreignNetBillion": 62.16
+    },
+    {
+      "date": "2021-04-20",
+      "foreignNetBillion": -15.86
+    },
+    {
+      "date": "2021-04-21",
+      "foreignNetBillion": -202.4
+    },
+    {
+      "date": "2021-04-22",
+      "foreignNetBillion": 29.24
+    },
+    {
+      "date": "2021-04-23",
+      "foreignNetBillion": 190.7
+    },
+    {
+      "date": "2021-04-26",
+      "foreignNetBillion": 160.3
+    },
+    {
+      "date": "2021-04-27",
+      "foreignNetBillion": 30.6
+    },
+    {
+      "date": "2021-04-28",
+      "foreignNetBillion": 60.02
+    },
+    {
+      "date": "2021-04-29",
+      "foreignNetBillion": -62.95
+    },
+    {
+      "date": "2021-05-03",
+      "foreignNetBillion": -81.78
+    },
+    {
+      "date": "2021-05-04",
+      "foreignNetBillion": 0.82
+    },
+    {
+      "date": "2021-05-05",
+      "foreignNetBillion": -132.7
+    },
+    {
+      "date": "2021-05-06",
+      "foreignNetBillion": -69.15
+    },
+    {
+      "date": "2021-05-07",
+      "foreignNetBillion": 160.57
+    },
+    {
+      "date": "2021-05-10",
+      "foreignNetBillion": -24.87
+    },
+    {
+      "date": "2021-05-11",
+      "foreignNetBillion": -424.18
+    },
+    {
+      "date": "2021-05-12",
+      "foreignNetBillion": -122.12
+    },
+    {
+      "date": "2021-05-13",
+      "foreignNetBillion": -226.96
+    },
+    {
+      "date": "2021-05-14",
+      "foreignNetBillion": -136.61
+    },
+    {
+      "date": "2021-05-17",
+      "foreignNetBillion": 333.91
+    },
+    {
+      "date": "2021-05-18",
+      "foreignNetBillion": 221.41
+    },
+    {
+      "date": "2021-05-19",
+      "foreignNetBillion": -294.0
+    },
+    {
+      "date": "2021-05-20",
+      "foreignNetBillion": -170.96
+    },
+    {
+      "date": "2021-05-21",
+      "foreignNetBillion": 174.28
+    },
+    {
+      "date": "2021-05-24",
+      "foreignNetBillion": -1.18
+    },
+    {
+      "date": "2021-05-25",
+      "foreignNetBillion": -11.8
+    },
+    {
+      "date": "2021-05-26",
+      "foreignNetBillion": 19.63
+    },
+    {
+      "date": "2021-05-27",
+      "foreignNetBillion": -123.47
+    },
+    {
+      "date": "2021-05-28",
+      "foreignNetBillion": 186.97
+    },
+    {
+      "date": "2021-05-31",
+      "foreignNetBillion": 131.3
+    },
+    {
+      "date": "2021-06-01",
+      "foreignNetBillion": 20.23
+    },
+    {
+      "date": "2021-06-02",
+      "foreignNetBillion": -94.48
+    },
+    {
+      "date": "2021-06-03",
+      "foreignNetBillion": 81.55
+    },
+    {
+      "date": "2021-06-04",
+      "foreignNetBillion": -166.51
+    },
+    {
+      "date": "2021-06-07",
+      "foreignNetBillion": -78.22
+    },
+    {
+      "date": "2021-06-08",
+      "foreignNetBillion": -61.7
+    },
+    {
+      "date": "2021-06-09",
+      "foreignNetBillion": -148.13
+    },
+    {
+      "date": "2021-06-10",
+      "foreignNetBillion": 183.04
+    },
+    {
+      "date": "2021-06-11",
+      "foreignNetBillion": 106.65
+    },
+    {
+      "date": "2021-06-15",
+      "foreignNetBillion": 142.85
+    },
+    {
+      "date": "2021-06-16",
+      "foreignNetBillion": -181.72
+    },
+    {
+      "date": "2021-06-17",
+      "foreignNetBillion": -67.24
+    },
+    {
+      "date": "2021-06-18",
+      "foreignNetBillion": -158.04
+    },
+    {
+      "date": "2021-06-21",
+      "foreignNetBillion": -332.82
+    },
+    {
+      "date": "2021-06-22",
+      "foreignNetBillion": -107.82
+    },
+    {
+      "date": "2021-06-23",
+      "foreignNetBillion": 109.54
+    },
+    {
+      "date": "2021-06-24",
+      "foreignNetBillion": 40.04
+    },
+    {
+      "date": "2021-06-25",
+      "foreignNetBillion": 87.95
+    },
+    {
+      "date": "2021-06-28",
+      "foreignNetBillion": 53.66
+    },
+    {
+      "date": "2021-06-29",
+      "foreignNetBillion": -143.23
+    },
+    {
+      "date": "2021-06-30",
+      "foreignNetBillion": 204.13
+    },
+    {
+      "date": "2021-07-01",
+      "foreignNetBillion": -179.57
+    },
+    {
+      "date": "2021-07-02",
+      "foreignNetBillion": -199.91
+    },
+    {
+      "date": "2021-07-05",
+      "foreignNetBillion": 115.17
+    },
+    {
+      "date": "2021-07-06",
+      "foreignNetBillion": 1.27
+    },
+    {
+      "date": "2021-07-07",
+      "foreignNetBillion": -116.87
+    },
+    {
+      "date": "2021-07-08",
+      "foreignNetBillion": -38.14
+    },
+    {
+      "date": "2021-07-09",
+      "foreignNetBillion": -411.43
+    },
+    {
+      "date": "2021-07-12",
+      "foreignNetBillion": 154.64
+    },
+    {
+      "date": "2021-07-13",
+      "foreignNetBillion": 231.69
+    },
+    {
+      "date": "2021-07-14",
+      "foreignNetBillion": 153.12
+    },
+    {
+      "date": "2021-07-15",
+      "foreignNetBillion": 164.2
+    },
+    {
+      "date": "2021-07-16",
+      "foreignNetBillion": -225.6
+    },
+    {
+      "date": "2021-07-19",
+      "foreignNetBillion": -424.13
+    },
+    {
+      "date": "2021-07-20",
+      "foreignNetBillion": -255.48
+    },
+    {
+      "date": "2021-07-21",
+      "foreignNetBillion": -159.02
+    },
+    {
+      "date": "2021-07-22",
+      "foreignNetBillion": 359.53
+    },
+    {
+      "date": "2021-07-23",
+      "foreignNetBillion": 25.31
+    },
+    {
+      "date": "2021-07-26",
+      "foreignNetBillion": -177.62
+    },
+    {
+      "date": "2021-07-27",
+      "foreignNetBillion": -35.76
+    },
+    {
+      "date": "2021-07-28",
+      "foreignNetBillion": -220.16
+    },
+    {
+      "date": "2021-07-29",
+      "foreignNetBillion": 191.46
+    },
+    {
+      "date": "2021-07-30",
+      "foreignNetBillion": -173.65
+    },
+    {
+      "date": "2021-08-02",
+      "foreignNetBillion": 245.68
+    },
+    {
+      "date": "2021-08-03",
+      "foreignNetBillion": 9.51
+    },
+    {
+      "date": "2021-08-04",
+      "foreignNetBillion": 106.25
+    },
+    {
+      "date": "2021-08-05",
+      "foreignNetBillion": 49.1
+    },
+    {
+      "date": "2021-08-06",
+      "foreignNetBillion": -85.47
+    },
+    {
+      "date": "2021-08-09",
+      "foreignNetBillion": -70.1
+    },
+    {
+      "date": "2021-08-10",
+      "foreignNetBillion": -64.08
+    },
+    {
+      "date": "2021-08-11",
+      "foreignNetBillion": 65.42
+    },
+    {
+      "date": "2021-08-12",
+      "foreignNetBillion": 51.41
+    },
+    {
+      "date": "2021-08-13",
+      "foreignNetBillion": -236.4
+    },
+    {
+      "date": "2021-08-16",
+      "foreignNetBillion": 51.54
+    },
+    {
+      "date": "2021-08-17",
+      "foreignNetBillion": -87.32
+    },
+    {
+      "date": "2021-08-18",
+      "foreignNetBillion": -22.49
+    },
+    {
+      "date": "2021-08-19",
+      "foreignNetBillion": -496.84
+    },
+    {
+      "date": "2021-08-20",
+      "foreignNetBillion": -129.96
+    },
+    {
+      "date": "2021-08-23",
+      "foreignNetBillion": 146.18
+    },
+    {
+      "date": "2021-08-24",
+      "foreignNetBillion": -112.69
+    },
+    {
+      "date": "2021-08-25",
+      "foreignNetBillion": 171.06
+    },
+    {
+      "date": "2021-08-26",
+      "foreignNetBillion": -156.66
+    },
+    {
+      "date": "2021-08-27",
+      "foreignNetBillion": 182.29
+    },
+    {
+      "date": "2021-08-30",
+      "foreignNetBillion": 212.5
+    },
+    {
+      "date": "2021-08-31",
+      "foreignNetBillion": 250.53
+    },
+    {
+      "date": "2021-09-01",
+      "foreignNetBillion": 144.79
+    },
+    {
+      "date": "2021-09-02",
+      "foreignNetBillion": -23.05
+    },
+    {
+      "date": "2021-09-03",
+      "foreignNetBillion": 320.84
+    },
+    {
+      "date": "2021-09-06",
+      "foreignNetBillion": 76.66
+    },
+    {
+      "date": "2021-09-07",
+      "foreignNetBillion": 67.0
+    },
+    {
+      "date": "2021-09-08",
+      "foreignNetBillion": -10.76
+    },
+    {
+      "date": "2021-09-09",
+      "foreignNetBillion": -6.32
+    },
+    {
+      "date": "2021-09-10",
+      "foreignNetBillion": 149.69
+    },
+    {
+      "date": "2021-09-13",
+      "foreignNetBillion": -5.52
+    },
+    {
+      "date": "2021-09-14",
+      "foreignNetBillion": 65.47
+    },
+    {
+      "date": "2021-09-15",
+      "foreignNetBillion": 18.61
+    },
+    {
+      "date": "2021-09-16",
+      "foreignNetBillion": -49.79
+    },
+    {
+      "date": "2021-09-17",
+      "foreignNetBillion": 16.19
+    },
+    {
+      "date": "2021-09-22",
+      "foreignNetBillion": -355.62
+    },
+    {
+      "date": "2021-09-23",
+      "foreignNetBillion": 35.9
+    },
+    {
+      "date": "2021-09-24",
+      "foreignNetBillion": 79.1
+    },
+    {
+      "date": "2021-09-27",
+      "foreignNetBillion": 107.83
+    },
+    {
+      "date": "2021-09-28",
+      "foreignNetBillion": -139.55
+    },
+    {
+      "date": "2021-09-29",
+      "foreignNetBillion": -355.11
+    },
+    {
+      "date": "2021-09-30",
+      "foreignNetBillion": -78.9
+    },
+    {
+      "date": "2021-10-01",
+      "foreignNetBillion": -396.47
+    },
+    {
+      "date": "2021-10-04",
+      "foreignNetBillion": -31.13
+    },
+    {
+      "date": "2021-10-05",
+      "foreignNetBillion": -163.45
+    },
+    {
+      "date": "2021-10-06",
+      "foreignNetBillion": -238.54
+    },
+    {
+      "date": "2021-10-07",
+      "foreignNetBillion": 238.02
+    },
+    {
+      "date": "2021-10-08",
+      "foreignNetBillion": -145.61
+    },
+    {
+      "date": "2021-10-12",
+      "foreignNetBillion": -168.27
+    },
+    {
+      "date": "2021-10-13",
+      "foreignNetBillion": -85.28
+    },
+    {
+      "date": "2021-10-14",
+      "foreignNetBillion": 34.27
+    },
+    {
+      "date": "2021-10-15",
+      "foreignNetBillion": 278.87
+    },
+    {
+      "date": "2021-10-18",
+      "foreignNetBillion": 32.85
+    },
+    {
+      "date": "2021-10-19",
+      "foreignNetBillion": 110.79
+    },
+    {
+      "date": "2021-10-20",
+      "foreignNetBillion": -49.86
+    },
+    {
+      "date": "2021-10-21",
+      "foreignNetBillion": 68.64
+    },
+    {
+      "date": "2021-10-22",
+      "foreignNetBillion": -9.02
+    },
+    {
+      "date": "2021-10-25",
+      "foreignNetBillion": 47.08
+    },
+    {
+      "date": "2021-10-26",
+      "foreignNetBillion": 67.24
+    },
+    {
+      "date": "2021-10-27",
+      "foreignNetBillion": 24.63
+    },
+    {
+      "date": "2021-10-28",
+      "foreignNetBillion": -73.52
+    },
+    {
+      "date": "2021-10-29",
+      "foreignNetBillion": -115.21
+    },
+    {
+      "date": "2021-11-01",
+      "foreignNetBillion": -33.34
+    },
+    {
+      "date": "2021-11-02",
+      "foreignNetBillion": 19.76
+    },
+    {
+      "date": "2021-11-03",
+      "foreignNetBillion": 38.92
+    },
+    {
+      "date": "2021-11-04",
+      "foreignNetBillion": -74.27
+    },
+    {
+      "date": "2021-11-05",
+      "foreignNetBillion": 265.76
+    },
+    {
+      "date": "2021-11-08",
+      "foreignNetBillion": 106.21
+    },
+    {
+      "date": "2021-11-09",
+      "foreignNetBillion": 194.59
+    },
+    {
+      "date": "2021-11-10",
+      "foreignNetBillion": -0.8
+    },
+    {
+      "date": "2021-11-11",
+      "foreignNetBillion": -72.09
+    },
+    {
+      "date": "2021-11-12",
+      "foreignNetBillion": 78.96
+    },
+    {
+      "date": "2021-11-15",
+      "foreignNetBillion": 54.39
+    },
+    {
+      "date": "2021-11-16",
+      "foreignNetBillion": 74.99
+    },
+    {
+      "date": "2021-11-17",
+      "foreignNetBillion": -1.75
+    },
+    {
+      "date": "2021-11-18",
+      "foreignNetBillion": 101.26
+    },
+    {
+      "date": "2021-11-19",
+      "foreignNetBillion": 78.89
+    },
+    {
+      "date": "2021-11-22",
+      "foreignNetBillion": 9.64
+    },
+    {
+      "date": "2021-11-23",
+      "foreignNetBillion": -128.08
+    },
+    {
+      "date": "2021-11-24",
+      "foreignNetBillion": 4.43
+    },
+    {
+      "date": "2021-11-25",
+      "foreignNetBillion": -82.62
+    },
+    {
+      "date": "2021-11-26",
+      "foreignNetBillion": -310.07
+    },
+    {
+      "date": "2021-11-29",
+      "foreignNetBillion": 60.57
+    },
+    {
+      "date": "2021-11-30",
+      "foreignNetBillion": -166.86
+    },
+    {
+      "date": "2021-12-01",
+      "foreignNetBillion": 84.35
+    },
+    {
+      "date": "2021-12-02",
+      "foreignNetBillion": 126.33
+    },
+    {
+      "date": "2021-12-03",
+      "foreignNetBillion": 75.35
+    },
+    {
+      "date": "2021-12-06",
+      "foreignNetBillion": -62.4
+    },
+    {
+      "date": "2021-12-07",
+      "foreignNetBillion": 1.77
+    },
+    {
+      "date": "2021-12-08",
+      "foreignNetBillion": 167.76
+    },
+    {
+      "date": "2021-12-09",
+      "foreignNetBillion": 61.45
+    },
+    {
+      "date": "2021-12-10",
+      "foreignNetBillion": -32.55
+    },
+    {
+      "date": "2021-12-13",
+      "foreignNetBillion": -51.33
+    },
+    {
+      "date": "2021-12-14",
+      "foreignNetBillion": -127.27
+    },
+    {
+      "date": "2021-12-15",
+      "foreignNetBillion": -61.77
+    },
+    {
+      "date": "2021-12-16",
+      "foreignNetBillion": -25.78
+    },
+    {
+      "date": "2021-12-17",
+      "foreignNetBillion": 30.53
+    },
+    {
+      "date": "2021-12-20",
+      "foreignNetBillion": -194.26
+    },
+    {
+      "date": "2021-12-21",
+      "foreignNetBillion": 105.62
+    },
+    {
+      "date": "2021-12-22",
+      "foreignNetBillion": 17.72
+    },
+    {
+      "date": "2021-12-23",
+      "foreignNetBillion": 180.24
+    },
+    {
+      "date": "2021-12-24",
+      "foreignNetBillion": 86.01
+    },
+    {
+      "date": "2021-12-27",
+      "foreignNetBillion": 110.95
+    },
+    {
+      "date": "2021-12-28",
+      "foreignNetBillion": 215.54
+    },
+    {
+      "date": "2021-12-29",
+      "foreignNetBillion": 132.13
+    },
+    {
+      "date": "2021-12-30",
+      "foreignNetBillion": 26.4
+    },
+    {
+      "date": "2022-01-03",
+      "foreignNetBillion": 155.26
+    },
+    {
+      "date": "2022-01-04",
+      "foreignNetBillion": 257.05
+    },
+    {
+      "date": "2022-01-05",
+      "foreignNetBillion": 93.65
+    },
+    {
+      "date": "2022-01-06",
+      "foreignNetBillion": -73.94
+    },
+    {
+      "date": "2022-01-07",
+      "foreignNetBillion": -132.38
+    },
+    {
+      "date": "2022-01-10",
+      "foreignNetBillion": -52.84
+    },
+    {
+      "date": "2022-01-11",
+      "foreignNetBillion": 22.35
+    },
+    {
+      "date": "2022-01-12",
+      "foreignNetBillion": 127.54
+    },
+    {
+      "date": "2022-01-13",
+      "foreignNetBillion": 174.38
+    },
+    {
+      "date": "2022-01-14",
+      "foreignNetBillion": 152.83
+    },
+    {
+      "date": "2022-01-17",
+      "foreignNetBillion": 64.53
+    },
+    {
+      "date": "2022-01-18",
+      "foreignNetBillion": -68.62
+    },
+    {
+      "date": "2022-01-19",
+      "foreignNetBillion": -19.43
+    },
+    {
+      "date": "2022-01-20",
+      "foreignNetBillion": -55.86
+    },
+    {
+      "date": "2022-01-21",
+      "foreignNetBillion": -400.35
+    },
+    {
+      "date": "2022-01-24",
+      "foreignNetBillion": 3.65
+    },
+    {
+      "date": "2022-01-25",
+      "foreignNetBillion": -473.46
+    },
+    {
+      "date": "2022-01-26",
+      "foreignNetBillion": -151.01
+    },
+    {
+      "date": "2022-02-07",
+      "foreignNetBillion": -64.57
+    },
+    {
+      "date": "2022-02-08",
+      "foreignNetBillion": -25.42
+    },
+    {
+      "date": "2022-02-09",
+      "foreignNetBillion": 104.14
+    },
+    {
+      "date": "2022-02-10",
+      "foreignNetBillion": 96.6
+    },
+    {
+      "date": "2022-02-11",
+      "foreignNetBillion": 44.21
+    },
+    {
+      "date": "2022-02-14",
+      "foreignNetBillion": -206.72
+    },
+    {
+      "date": "2022-02-15",
+      "foreignNetBillion": -162.36
+    },
+    {
+      "date": "2022-02-16",
+      "foreignNetBillion": 84.65
+    },
+    {
+      "date": "2022-02-17",
+      "foreignNetBillion": 156.6
+    },
+    {
+      "date": "2022-02-18",
+      "foreignNetBillion": 64.72
+    },
+    {
+      "date": "2022-02-21",
+      "foreignNetBillion": -112.21
+    },
+    {
+      "date": "2022-02-22",
+      "foreignNetBillion": -386.61
+    },
+    {
+      "date": "2022-02-23",
+      "foreignNetBillion": -121.82
+    },
+    {
+      "date": "2022-02-24",
+      "foreignNetBillion": -534.5
+    },
+    {
+      "date": "2022-02-25",
+      "foreignNetBillion": -510.3
+    },
+    {
+      "date": "2022-03-01",
+      "foreignNetBillion": 63.26
+    },
+    {
+      "date": "2022-03-02",
+      "foreignNetBillion": -192.72
+    },
+    {
+      "date": "2022-03-03",
+      "foreignNetBillion": -74.56
+    },
+    {
+      "date": "2022-03-04",
+      "foreignNetBillion": -430.38
+    },
+    {
+      "date": "2022-03-07",
+      "foreignNetBillion": -823.71
+    },
+    {
+      "date": "2022-03-08",
+      "foreignNetBillion": -461.3
+    },
+    {
+      "date": "2022-03-09",
+      "foreignNetBillion": -318.08
+    },
+    {
+      "date": "2022-03-10",
+      "foreignNetBillion": 19.91
+    },
+    {
+      "date": "2022-03-11",
+      "foreignNetBillion": -226.57
+    },
+    {
+      "date": "2022-03-14",
+      "foreignNetBillion": -144.12
+    },
+    {
+      "date": "2022-03-15",
+      "foreignNetBillion": -538.42
+    },
+    {
+      "date": "2022-03-16",
+      "foreignNetBillion": -141.1
+    },
+    {
+      "date": "2022-03-17",
+      "foreignNetBillion": 448.17
+    },
+    {
+      "date": "2022-03-18",
+      "foreignNetBillion": -17.7
+    },
+    {
+      "date": "2022-03-21",
+      "foreignNetBillion": 74.42
+    },
+    {
+      "date": "2022-03-22",
+      "foreignNetBillion": -3.62
+    },
+    {
+      "date": "2022-03-23",
+      "foreignNetBillion": 112.67
+    },
+    {
+      "date": "2022-03-24",
+      "foreignNetBillion": -29.21
+    },
+    {
+      "date": "2022-03-25",
+      "foreignNetBillion": 7.42
+    },
+    {
+      "date": "2022-03-28",
+      "foreignNetBillion": -125.97
+    },
+    {
+      "date": "2022-03-29",
+      "foreignNetBillion": -83.14
+    },
+    {
+      "date": "2022-03-30",
+      "foreignNetBillion": 220.37
+    },
+    {
+      "date": "2022-03-31",
+      "foreignNetBillion": 24.59
+    },
+    {
+      "date": "2022-04-01",
+      "foreignNetBillion": -107.86
+    },
+    {
+      "date": "2022-04-06",
+      "foreignNetBillion": -269.66
+    },
+    {
+      "date": "2022-04-07",
+      "foreignNetBillion": -445.46
+    },
+    {
+      "date": "2022-04-08",
+      "foreignNetBillion": -115.13
+    },
+    {
+      "date": "2022-04-11",
+      "foreignNetBillion": -340.41
+    },
+    {
+      "date": "2022-04-12",
+      "foreignNetBillion": -101.59
+    },
+    {
+      "date": "2022-04-13",
+      "foreignNetBillion": 105.58
+    },
+    {
+      "date": "2022-04-14",
+      "foreignNetBillion": -7.45
+    },
+    {
+      "date": "2022-04-15",
+      "foreignNetBillion": -212.0
+    },
+    {
+      "date": "2022-04-18",
+      "foreignNetBillion": -104.16
+    },
+    {
+      "date": "2022-04-19",
+      "foreignNetBillion": 21.21
+    },
+    {
+      "date": "2022-04-20",
+      "foreignNetBillion": 29.97
+    },
+    {
+      "date": "2022-04-21",
+      "foreignNetBillion": 34.29
+    },
+    {
+      "date": "2022-04-22",
+      "foreignNetBillion": -211.87
+    },
+    {
+      "date": "2022-04-25",
+      "foreignNetBillion": -421.97
+    },
+    {
+      "date": "2022-04-26",
+      "foreignNetBillion": -144.01
+    },
+    {
+      "date": "2022-04-27",
+      "foreignNetBillion": -211.43
+    },
+    {
+      "date": "2022-04-28",
+      "foreignNetBillion": -158.52
+    },
+    {
+      "date": "2022-04-29",
+      "foreignNetBillion": 65.52
+    },
+    {
+      "date": "2022-05-03",
+      "foreignNetBillion": 4.35
+    },
+    {
+      "date": "2022-05-04",
+      "foreignNetBillion": -0.61
+    },
+    {
+      "date": "2022-05-05",
+      "foreignNetBillion": 38.25
+    },
+    {
+      "date": "2022-05-06",
+      "foreignNetBillion": -235.56
+    },
+    {
+      "date": "2022-05-09",
+      "foreignNetBillion": -211.45
+    },
+    {
+      "date": "2022-05-10",
+      "foreignNetBillion": -16.14
+    },
+    {
+      "date": "2022-05-11",
+      "foreignNetBillion": -149.48
+    },
+    {
+      "date": "2022-05-12",
+      "foreignNetBillion": -103.22
+    },
+    {
+      "date": "2022-05-13",
+      "foreignNetBillion": 29.4
+    },
+    {
+      "date": "2022-05-16",
+      "foreignNetBillion": -17.15
+    },
+    {
+      "date": "2022-05-17",
+      "foreignNetBillion": -8.58
+    },
+    {
+      "date": "2022-05-18",
+      "foreignNetBillion": 111.9
+    },
+    {
+      "date": "2022-05-19",
+      "foreignNetBillion": -136.19
+    },
+    {
+      "date": "2022-05-20",
+      "foreignNetBillion": 71.83
+    },
+    {
+      "date": "2022-05-23",
+      "foreignNetBillion": 20.29
+    },
+    {
+      "date": "2022-05-24",
+      "foreignNetBillion": -78.33
+    },
+    {
+      "date": "2022-05-25",
+      "foreignNetBillion": 50.57
+    },
+    {
+      "date": "2022-05-26",
+      "foreignNetBillion": -118.48
+    },
+    {
+      "date": "2022-05-27",
+      "foreignNetBillion": 203.25
+    },
+    {
+      "date": "2022-05-30",
+      "foreignNetBillion": 275.8
+    },
+    {
+      "date": "2022-05-31",
+      "foreignNetBillion": 232.56
+    },
+    {
+      "date": "2022-06-01",
+      "foreignNetBillion": -100.95
+    },
+    {
+      "date": "2022-06-02",
+      "foreignNetBillion": -84.92
+    },
+    {
+      "date": "2022-06-06",
+      "foreignNetBillion": -18.92
+    },
+    {
+      "date": "2022-06-07",
+      "foreignNetBillion": -159.16
+    },
+    {
+      "date": "2022-06-08",
+      "foreignNetBillion": 43.96
+    },
+    {
+      "date": "2022-06-09",
+      "foreignNetBillion": -94.8
+    },
+    {
+      "date": "2022-06-10",
+      "foreignNetBillion": -185.56
+    },
+    {
+      "date": "2022-06-13",
+      "foreignNetBillion": -480.28
+    },
+    {
+      "date": "2022-06-14",
+      "foreignNetBillion": -236.92
+    },
+    {
+      "date": "2022-06-15",
+      "foreignNetBillion": -193.46
+    },
+    {
+      "date": "2022-06-16",
+      "foreignNetBillion": 9.25
+    },
+    {
+      "date": "2022-06-17",
+      "foreignNetBillion": -176.68
+    },
+    {
+      "date": "2022-06-20",
+      "foreignNetBillion": -81.32
+    },
+    {
+      "date": "2022-06-21",
+      "foreignNetBillion": 180.75
+    },
+    {
+      "date": "2022-06-22",
+      "foreignNetBillion": -223.8
+    },
+    {
+      "date": "2022-06-23",
+      "foreignNetBillion": -76.97
+    },
+    {
+      "date": "2022-06-24",
+      "foreignNetBillion": -28.41
+    },
+    {
+      "date": "2022-06-27",
+      "foreignNetBillion": 86.79
+    },
+    {
+      "date": "2022-06-28",
+      "foreignNetBillion": -99.84
+    },
+    {
+      "date": "2022-06-29",
+      "foreignNetBillion": -54.06
+    },
+    {
+      "date": "2022-06-30",
+      "foreignNetBillion": -214.87
+    },
+    {
+      "date": "2022-07-01",
+      "foreignNetBillion": -118.67
+    },
+    {
+      "date": "2022-07-04",
+      "foreignNetBillion": -62.51
+    },
+    {
+      "date": "2022-07-05",
+      "foreignNetBillion": -0.74
+    },
+    {
+      "date": "2022-07-06",
+      "foreignNetBillion": -76.26
+    },
+    {
+      "date": "2022-07-07",
+      "foreignNetBillion": 159.82
+    },
+    {
+      "date": "2022-07-08",
+      "foreignNetBillion": -39.36
+    },
+    {
+      "date": "2022-07-11",
+      "foreignNetBillion": -30.6
+    },
+    {
+      "date": "2022-07-12",
+      "foreignNetBillion": -96.85
+    },
+    {
+      "date": "2022-07-13",
+      "foreignNetBillion": 57.87
+    },
+    {
+      "date": "2022-07-14",
+      "foreignNetBillion": 10.84
+    },
+    {
+      "date": "2022-07-15",
+      "foreignNetBillion": -111.62
+    },
+    {
+      "date": "2022-07-18",
+      "foreignNetBillion": -4.67
+    },
+    {
+      "date": "2022-07-19",
+      "foreignNetBillion": -22.42
+    },
+    {
+      "date": "2022-07-20",
+      "foreignNetBillion": -34.54
+    },
+    {
+      "date": "2022-07-21",
+      "foreignNetBillion": 115.62
+    },
+    {
+      "date": "2022-07-22",
+      "foreignNetBillion": -40.26
+    },
+    {
+      "date": "2022-07-25",
+      "foreignNetBillion": -15.13
+    },
+    {
+      "date": "2022-07-26",
+      "foreignNetBillion": -26.74
+    },
+    {
+      "date": "2022-07-27",
+      "foreignNetBillion": 63.2
+    },
+    {
+      "date": "2022-07-28",
+      "foreignNetBillion": -40.19
+    },
+    {
+      "date": "2022-07-29",
+      "foreignNetBillion": 135.65
+    },
+    {
+      "date": "2022-08-01",
+      "foreignNetBillion": -67.12
+    },
+    {
+      "date": "2022-08-02",
+      "foreignNetBillion": -196.76
+    },
+    {
+      "date": "2022-08-03",
+      "foreignNetBillion": -61.59
+    },
+    {
+      "date": "2022-08-04",
+      "foreignNetBillion": -41.7
+    },
+    {
+      "date": "2022-08-05",
+      "foreignNetBillion": 247.26
+    },
+    {
+      "date": "2022-08-08",
+      "foreignNetBillion": -23.75
+    },
+    {
+      "date": "2022-08-09",
+      "foreignNetBillion": -39.54
+    },
+    {
+      "date": "2022-08-10",
+      "foreignNetBillion": -175.62
+    },
+    {
+      "date": "2022-08-11",
+      "foreignNetBillion": 140.38
+    },
+    {
+      "date": "2022-08-12",
+      "foreignNetBillion": 73.05
+    },
+    {
+      "date": "2022-08-15",
+      "foreignNetBillion": -50.46
+    },
+    {
+      "date": "2022-08-16",
+      "foreignNetBillion": -56.31
+    },
+    {
+      "date": "2022-08-17",
+      "foreignNetBillion": -15.39
+    },
+    {
+      "date": "2022-08-18",
+      "foreignNetBillion": -77.48
+    },
+    {
+      "date": "2022-08-19",
+      "foreignNetBillion": -72.95
+    },
+    {
+      "date": "2022-08-22",
+      "foreignNetBillion": -151.13
+    },
+    {
+      "date": "2022-08-23",
+      "foreignNetBillion": -167.54
+    },
+    {
+      "date": "2022-08-24",
+      "foreignNetBillion": -102.83
+    },
+    {
+      "date": "2022-08-25",
+      "foreignNetBillion": 16.63
+    },
+    {
+      "date": "2022-08-26",
+      "foreignNetBillion": 34.65
+    },
+    {
+      "date": "2022-08-29",
+      "foreignNetBillion": -244.03
+    },
+    {
+      "date": "2022-08-30",
+      "foreignNetBillion": -184.91
+    },
+    {
+      "date": "2022-08-31",
+      "foreignNetBillion": 27.34
+    },
+    {
+      "date": "2022-09-01",
+      "foreignNetBillion": -332.27
+    },
+    {
+      "date": "2022-09-02",
+      "foreignNetBillion": -146.32
+    },
+    {
+      "date": "2022-09-05",
+      "foreignNetBillion": -30.5
+    },
+    {
+      "date": "2022-09-06",
+      "foreignNetBillion": -0.63
+    },
+    {
+      "date": "2022-09-07",
+      "foreignNetBillion": -177.49
+    },
+    {
+      "date": "2022-09-08",
+      "foreignNetBillion": -24.51
+    },
+    {
+      "date": "2022-09-12",
+      "foreignNetBillion": 112.14
+    },
+    {
+      "date": "2022-09-13",
+      "foreignNetBillion": 84.89
+    },
+    {
+      "date": "2022-09-14",
+      "foreignNetBillion": -135.35
+    },
+    {
+      "date": "2022-09-15",
+      "foreignNetBillion": -58.43
+    },
+    {
+      "date": "2022-09-16",
+      "foreignNetBillion": -174.63
+    },
+    {
+      "date": "2022-09-19",
+      "foreignNetBillion": -71.99
+    },
+    {
+      "date": "2022-09-20",
+      "foreignNetBillion": 32.4
+    },
+    {
+      "date": "2022-09-21",
+      "foreignNetBillion": -92.6
+    },
+    {
+      "date": "2022-09-22",
+      "foreignNetBillion": -195.55
+    },
+    {
+      "date": "2022-09-23",
+      "foreignNetBillion": -140.5
+    },
+    {
+      "date": "2022-09-26",
+      "foreignNetBillion": -78.48
+    },
+    {
+      "date": "2022-09-27",
+      "foreignNetBillion": -63.45
+    },
+    {
+      "date": "2022-09-28",
+      "foreignNetBillion": -119.6
+    },
+    {
+      "date": "2022-09-29",
+      "foreignNetBillion": -13.95
+    },
+    {
+      "date": "2022-09-30",
+      "foreignNetBillion": -58.97
+    },
+    {
+      "date": "2022-10-03",
+      "foreignNetBillion": -93.68
+    },
+    {
+      "date": "2022-10-04",
+      "foreignNetBillion": 61.76
+    },
+    {
+      "date": "2022-10-05",
+      "foreignNetBillion": 49.88
+    },
+    {
+      "date": "2022-10-06",
+      "foreignNetBillion": 127.03
+    },
+    {
+      "date": "2022-10-07",
+      "foreignNetBillion": -94.94
+    },
+    {
+      "date": "2022-10-11",
+      "foreignNetBillion": -341.93
+    },
+    {
+      "date": "2022-10-12",
+      "foreignNetBillion": -166.44
+    },
+    {
+      "date": "2022-10-13",
+      "foreignNetBillion": -98.01
+    },
+    {
+      "date": "2022-10-14",
+      "foreignNetBillion": 103.4
+    },
+    {
+      "date": "2022-10-17",
+      "foreignNetBillion": -87.72
+    },
+    {
+      "date": "2022-10-18",
+      "foreignNetBillion": -36.85
+    },
+    {
+      "date": "2022-10-19",
+      "foreignNetBillion": -121.85
+    },
+    {
+      "date": "2022-10-20",
+      "foreignNetBillion": -130.03
+    },
+    {
+      "date": "2022-10-21",
+      "foreignNetBillion": -62.46
+    },
+    {
+      "date": "2022-10-24",
+      "foreignNetBillion": -14.07
+    },
+    {
+      "date": "2022-10-25",
+      "foreignNetBillion": -103.45
+    },
+    {
+      "date": "2022-10-26",
+      "foreignNetBillion": 27.6
+    },
+    {
+      "date": "2022-10-27",
+      "foreignNetBillion": 104.31
+    },
+    {
+      "date": "2022-10-28",
+      "foreignNetBillion": -118.33
+    },
+    {
+      "date": "2022-10-31",
+      "foreignNetBillion": 45.59
+    },
+    {
+      "date": "2022-11-01",
+      "foreignNetBillion": -10.03
+    },
+    {
+      "date": "2022-11-02",
+      "foreignNetBillion": -5.13
+    },
+    {
+      "date": "2022-11-03",
+      "foreignNetBillion": -126.39
+    },
+    {
+      "date": "2022-11-04",
+      "foreignNetBillion": -87.92
+    },
+    {
+      "date": "2022-11-07",
+      "foreignNetBillion": 92.09
+    },
+    {
+      "date": "2022-11-08",
+      "foreignNetBillion": 90.13
+    },
+    {
+      "date": "2022-11-09",
+      "foreignNetBillion": 241.56
+    },
+    {
+      "date": "2022-11-10",
+      "foreignNetBillion": -16.85
+    },
+    {
+      "date": "2022-11-11",
+      "foreignNetBillion": 488.36
+    },
+    {
+      "date": "2022-11-14",
+      "foreignNetBillion": 375.77
+    },
+    {
+      "date": "2022-11-15",
+      "foreignNetBillion": 347.94
+    },
+    {
+      "date": "2022-11-16",
+      "foreignNetBillion": 115.94
+    },
+    {
+      "date": "2022-11-17",
+      "foreignNetBillion": -33.1
+    },
+    {
+      "date": "2022-11-18",
+      "foreignNetBillion": -23.8
+    },
+    {
+      "date": "2022-11-21",
+      "foreignNetBillion": -17.71
+    },
+    {
+      "date": "2022-11-22",
+      "foreignNetBillion": 5.84
+    },
+    {
+      "date": "2022-11-23",
+      "foreignNetBillion": 21.2
+    },
+    {
+      "date": "2022-11-24",
+      "foreignNetBillion": 233.02
+    },
+    {
+      "date": "2022-11-25",
+      "foreignNetBillion": -0.8
+    },
+    {
+      "date": "2022-11-28",
+      "foreignNetBillion": -107.8
+    },
+    {
+      "date": "2022-11-29",
+      "foreignNetBillion": 83.47
+    },
+    {
+      "date": "2022-11-30",
+      "foreignNetBillion": 202.16
+    },
+    {
+      "date": "2022-12-01",
+      "foreignNetBillion": 151.27
+    },
+    {
+      "date": "2022-12-02",
+      "foreignNetBillion": -0.51
+    },
+    {
+      "date": "2022-12-05",
+      "foreignNetBillion": 7.85
+    },
+    {
+      "date": "2022-12-06",
+      "foreignNetBillion": -131.42
+    },
+    {
+      "date": "2022-12-07",
+      "foreignNetBillion": -40.76
+    },
+    {
+      "date": "2022-12-08",
+      "foreignNetBillion": -90.54
+    },
+    {
+      "date": "2022-12-09",
+      "foreignNetBillion": 61.97
+    },
+    {
+      "date": "2022-12-12",
+      "foreignNetBillion": -59.74
+    },
+    {
+      "date": "2022-12-13",
+      "foreignNetBillion": -102.39
+    },
+    {
+      "date": "2022-12-14",
+      "foreignNetBillion": 145.64
+    },
+    {
+      "date": "2022-12-15",
+      "foreignNetBillion": -11.72
+    },
+    {
+      "date": "2022-12-16",
+      "foreignNetBillion": -156.33
+    },
+    {
+      "date": "2022-12-19",
+      "foreignNetBillion": -138.87
+    },
+    {
+      "date": "2022-12-20",
+      "foreignNetBillion": -107.7
+    },
+    {
+      "date": "2022-12-21",
+      "foreignNetBillion": -28.7
+    },
+    {
+      "date": "2022-12-22",
+      "foreignNetBillion": 93.5
+    },
+    {
+      "date": "2022-12-23",
+      "foreignNetBillion": -132.43
+    },
+    {
+      "date": "2022-12-26",
+      "foreignNetBillion": -40.2
+    },
+    {
+      "date": "2022-12-27",
+      "foreignNetBillion": 36.74
+    },
+    {
+      "date": "2022-12-28",
+      "foreignNetBillion": -110.85
+    },
+    {
+      "date": "2022-12-29",
+      "foreignNetBillion": -122.48
+    },
+    {
+      "date": "2022-12-30",
+      "foreignNetBillion": -1.42
+    },
+    {
+      "date": "2023-01-03",
+      "foreignNetBillion": 3.95
+    },
+    {
+      "date": "2023-01-04",
+      "foreignNetBillion": -55.97
+    },
+    {
+      "date": "2023-01-05",
+      "foreignNetBillion": 19.52
+    },
+    {
+      "date": "2023-01-06",
+      "foreignNetBillion": 98.34
+    },
+    {
+      "date": "2023-01-09",
+      "foreignNetBillion": 361.81
+    },
+    {
+      "date": "2023-01-10",
+      "foreignNetBillion": 186.07
+    },
+    {
+      "date": "2023-01-11",
+      "foreignNetBillion": 35.44
+    },
+    {
+      "date": "2023-01-12",
+      "foreignNetBillion": 0.01
+    },
+    {
+      "date": "2023-01-13",
+      "foreignNetBillion": 306.81
+    },
+    {
+      "date": "2023-01-16",
+      "foreignNetBillion": 187.55
+    },
+    {
+      "date": "2023-01-17",
+      "foreignNetBillion": 112.47
+    },
+    {
+      "date": "2023-01-30",
+      "foreignNetBillion": 722.19
+    },
+    {
+      "date": "2023-01-31",
+      "foreignNetBillion": 29.37
+    },
+    {
+      "date": "2023-02-01",
+      "foreignNetBillion": 102.54
+    },
+    {
+      "date": "2023-02-02",
+      "foreignNetBillion": 225.36
+    },
+    {
+      "date": "2023-02-03",
+      "foreignNetBillion": 116.0
+    },
+    {
+      "date": "2023-02-06",
+      "foreignNetBillion": -125.58
+    },
+    {
+      "date": "2023-02-07",
+      "foreignNetBillion": -32.8
+    },
+    {
+      "date": "2023-02-08",
+      "foreignNetBillion": 163.44
+    },
+    {
+      "date": "2023-02-09",
+      "foreignNetBillion": -5.45
+    },
+    {
+      "date": "2023-02-10",
+      "foreignNetBillion": -1.57
+    },
+    {
+      "date": "2023-02-13",
+      "foreignNetBillion": -54.72
+    },
+    {
+      "date": "2023-02-14",
+      "foreignNetBillion": 87.27
+    },
+    {
+      "date": "2023-02-15",
+      "foreignNetBillion": -81.7
+    },
+    {
+      "date": "2023-02-16",
+      "foreignNetBillion": 72.7
+    },
+    {
+      "date": "2023-02-17",
+      "foreignNetBillion": -116.67
+    },
+    {
+      "date": "2023-02-20",
+      "foreignNetBillion": -23.71
+    },
+    {
+      "date": "2023-02-21",
+      "foreignNetBillion": -2.52
+    },
+    {
+      "date": "2023-02-22",
+      "foreignNetBillion": -121.98
+    },
+    {
+      "date": "2023-02-23",
+      "foreignNetBillion": 135.93
+    },
+    {
+      "date": "2023-02-24",
+      "foreignNetBillion": -80.55
+    },
+    {
+      "date": "2023-03-01",
+      "foreignNetBillion": -36.77
+    },
+    {
+      "date": "2023-03-02",
+      "foreignNetBillion": -37.93
+    },
+    {
+      "date": "2023-03-03",
+      "foreignNetBillion": -21.19
+    },
+    {
+      "date": "2023-03-06",
+      "foreignNetBillion": 84.54
+    },
+    {
+      "date": "2023-03-07",
+      "foreignNetBillion": 39.03
+    },
+    {
+      "date": "2023-03-08",
+      "foreignNetBillion": -157.42
+    },
+    {
+      "date": "2023-03-09",
+      "foreignNetBillion": -126.16
+    },
+    {
+      "date": "2023-03-10",
+      "foreignNetBillion": -208.37
+    },
+    {
+      "date": "2023-03-13",
+      "foreignNetBillion": 43.02
+    },
+    {
+      "date": "2023-03-14",
+      "foreignNetBillion": -284.48
+    },
+    {
+      "date": "2023-03-15",
+      "foreignNetBillion": -70.34
+    },
+    {
+      "date": "2023-03-16",
+      "foreignNetBillion": -121.96
+    },
+    {
+      "date": "2023-03-17",
+      "foreignNetBillion": 109.2
+    },
+    {
+      "date": "2023-03-20",
+      "foreignNetBillion": -47.84
+    },
+    {
+      "date": "2023-03-21",
+      "foreignNetBillion": -28.85
+    },
+    {
+      "date": "2023-03-22",
+      "foreignNetBillion": 262.53
+    },
+    {
+      "date": "2023-03-23",
+      "foreignNetBillion": 169.42
+    },
+    {
+      "date": "2023-03-24",
+      "foreignNetBillion": 113.04
+    },
+    {
+      "date": "2023-03-27",
+      "foreignNetBillion": -3.51
+    },
+    {
+      "date": "2023-03-28",
+      "foreignNetBillion": -20.71
+    },
+    {
+      "date": "2023-03-29",
+      "foreignNetBillion": 98.34
+    },
+    {
+      "date": "2023-03-30",
+      "foreignNetBillion": 105.5
+    },
+    {
+      "date": "2023-03-31",
+      "foreignNetBillion": 119.25
+    },
+    {
+      "date": "2023-04-06",
+      "foreignNetBillion": -63.21
+    },
+    {
+      "date": "2023-04-07",
+      "foreignNetBillion": 12.56
+    },
+    {
+      "date": "2023-04-10",
+      "foreignNetBillion": 6.72
+    },
+    {
+      "date": "2023-04-11",
+      "foreignNetBillion": 82.32
+    },
+    {
+      "date": "2023-04-12",
+      "foreignNetBillion": 53.85
+    },
+    {
+      "date": "2023-04-13",
+      "foreignNetBillion": -88.55
+    },
+    {
+      "date": "2023-04-14",
+      "foreignNetBillion": 149.02
+    },
+    {
+      "date": "2023-04-17",
+      "foreignNetBillion": -9.23
+    },
+    {
+      "date": "2023-04-18",
+      "foreignNetBillion": -87.14
+    },
+    {
+      "date": "2023-04-19",
+      "foreignNetBillion": -103.52
+    },
+    {
+      "date": "2023-04-20",
+      "foreignNetBillion": -92.39
+    },
+    {
+      "date": "2023-04-21",
+      "foreignNetBillion": -10.68
+    },
+    {
+      "date": "2023-04-24",
+      "foreignNetBillion": -0.95
+    },
+    {
+      "date": "2023-04-25",
+      "foreignNetBillion": -202.88
+    },
+    {
+      "date": "2023-04-26",
+      "foreignNetBillion": -55.18
+    },
+    {
+      "date": "2023-04-27",
+      "foreignNetBillion": -128.31
+    },
+    {
+      "date": "2023-04-28",
+      "foreignNetBillion": 6.01
+    },
+    {
+      "date": "2023-05-02",
+      "foreignNetBillion": 35.44
+    },
+    {
+      "date": "2023-05-03",
+      "foreignNetBillion": -91.1
+    },
+    {
+      "date": "2023-05-04",
+      "foreignNetBillion": -32.37
+    },
+    {
+      "date": "2023-05-05",
+      "foreignNetBillion": -5.23
+    },
+    {
+      "date": "2023-05-08",
+      "foreignNetBillion": 58.91
+    },
+    {
+      "date": "2023-05-09",
+      "foreignNetBillion": 49.21
+    },
+    {
+      "date": "2023-05-10",
+      "foreignNetBillion": -58.17
+    },
+    {
+      "date": "2023-05-11",
+      "foreignNetBillion": -70.49
+    },
+    {
+      "date": "2023-05-12",
+      "foreignNetBillion": -56.86
+    },
+    {
+      "date": "2023-05-15",
+      "foreignNetBillion": -98.73
+    },
+    {
+      "date": "2023-05-16",
+      "foreignNetBillion": 91.92
+    },
+    {
+      "date": "2023-05-17",
+      "foreignNetBillion": 166.56
+    },
+    {
+      "date": "2023-05-18",
+      "foreignNetBillion": 295.87
+    },
+    {
+      "date": "2023-05-19",
+      "foreignNetBillion": 323.17
+    },
+    {
+      "date": "2023-05-22",
+      "foreignNetBillion": 70.47
+    },
+    {
+      "date": "2023-05-23",
+      "foreignNetBillion": 61.54
+    },
+    {
+      "date": "2023-05-24",
+      "foreignNetBillion": -46.33
+    },
+    {
+      "date": "2023-05-25",
+      "foreignNetBillion": 217.01
+    },
+    {
+      "date": "2023-05-26",
+      "foreignNetBillion": 432.6
+    },
+    {
+      "date": "2023-05-29",
+      "foreignNetBillion": 275.59
+    },
+    {
+      "date": "2023-05-30",
+      "foreignNetBillion": 84.32
+    },
+    {
+      "date": "2023-05-31",
+      "foreignNetBillion": 58.31
+    },
+    {
+      "date": "2023-06-01",
+      "foreignNetBillion": -38.05
+    },
+    {
+      "date": "2023-06-02",
+      "foreignNetBillion": 182.74
+    },
+    {
+      "date": "2023-06-05",
+      "foreignNetBillion": 9.51
+    },
+    {
+      "date": "2023-06-06",
+      "foreignNetBillion": 23.05
+    },
+    {
+      "date": "2023-06-07",
+      "foreignNetBillion": 125.59
+    },
+    {
+      "date": "2023-06-08",
+      "foreignNetBillion": -166.82
+    },
+    {
+      "date": "2023-06-09",
+      "foreignNetBillion": 68.58
+    },
+    {
+      "date": "2023-06-12",
+      "foreignNetBillion": 92.25
+    },
+    {
+      "date": "2023-06-13",
+      "foreignNetBillion": 377.37
+    },
+    {
+      "date": "2023-06-14",
+      "foreignNetBillion": 60.92
+    },
+    {
+      "date": "2023-06-15",
+      "foreignNetBillion": 86.15
+    },
+    {
+      "date": "2023-06-16",
+      "foreignNetBillion": 32.66
+    },
+    {
+      "date": "2023-06-19",
+      "foreignNetBillion": -44.35
+    },
+    {
+      "date": "2023-06-20",
+      "foreignNetBillion": 46.3
+    },
+    {
+      "date": "2023-06-21",
+      "foreignNetBillion": 17.32
+    },
+    {
+      "date": "2023-06-26",
+      "foreignNetBillion": -252.67
+    },
+    {
+      "date": "2023-06-27",
+      "foreignNetBillion": -109.24
+    },
+    {
+      "date": "2023-06-28",
+      "foreignNetBillion": -95.48
+    },
+    {
+      "date": "2023-06-29",
+      "foreignNetBillion": -53.37
+    },
+    {
+      "date": "2023-06-30",
+      "foreignNetBillion": -93.24
+    },
+    {
+      "date": "2023-07-03",
+      "foreignNetBillion": 56.58
+    },
+    {
+      "date": "2023-07-04",
+      "foreignNetBillion": -23.07
+    },
+    {
+      "date": "2023-07-05",
+      "foreignNetBillion": -130.69
+    },
+    {
+      "date": "2023-07-06",
+      "foreignNetBillion": -387.59
+    },
+    {
+      "date": "2023-07-07",
+      "foreignNetBillion": -210.59
+    },
+    {
+      "date": "2023-07-10",
+      "foreignNetBillion": -142.05
+    },
+    {
+      "date": "2023-07-11",
+      "foreignNetBillion": 159.35
+    },
+    {
+      "date": "2023-07-12",
+      "foreignNetBillion": -56.59
+    },
+    {
+      "date": "2023-07-13",
+      "foreignNetBillion": 206.28
+    },
+    {
+      "date": "2023-07-14",
+      "foreignNetBillion": 123.64
+    },
+    {
+      "date": "2023-07-17",
+      "foreignNetBillion": 30.52
+    },
+    {
+      "date": "2023-07-18",
+      "foreignNetBillion": -75.79
+    },
+    {
+      "date": "2023-07-19",
+      "foreignNetBillion": 6.54
+    },
+    {
+      "date": "2023-07-20",
+      "foreignNetBillion": -53.56
+    },
+    {
+      "date": "2023-07-21",
+      "foreignNetBillion": -289.53
+    },
+    {
+      "date": "2023-07-24",
+      "foreignNetBillion": -195.41
+    },
+    {
+      "date": "2023-07-25",
+      "foreignNetBillion": 96.04
+    },
+    {
+      "date": "2023-07-26",
+      "foreignNetBillion": 15.45
+    },
+    {
+      "date": "2023-07-27",
+      "foreignNetBillion": 104.57
+    },
+    {
+      "date": "2023-07-28",
+      "foreignNetBillion": 15.14
+    },
+    {
+      "date": "2023-07-31",
+      "foreignNetBillion": -88.42
+    },
+    {
+      "date": "2023-08-01",
+      "foreignNetBillion": 85.12
+    },
+    {
+      "date": "2023-08-02",
+      "foreignNetBillion": -211.24
+    },
+    {
+      "date": "2023-08-04",
+      "foreignNetBillion": -103.53
+    },
+    {
+      "date": "2023-08-07",
+      "foreignNetBillion": -31.85
+    },
+    {
+      "date": "2023-08-08",
+      "foreignNetBillion": -193.01
+    },
+    {
+      "date": "2023-08-09",
+      "foreignNetBillion": 34.52
+    },
+    {
+      "date": "2023-08-10",
+      "foreignNetBillion": -109.48
+    },
+    {
+      "date": "2023-08-11",
+      "foreignNetBillion": -27.83
+    },
+    {
+      "date": "2023-08-14",
+      "foreignNetBillion": -173.51
+    },
+    {
+      "date": "2023-08-15",
+      "foreignNetBillion": -8.67
+    },
+    {
+      "date": "2023-08-16",
+      "foreignNetBillion": -161.82
+    },
+    {
+      "date": "2023-08-17",
+      "foreignNetBillion": -164.67
+    },
+    {
+      "date": "2023-08-18",
+      "foreignNetBillion": -193.27
+    },
+    {
+      "date": "2023-08-21",
+      "foreignNetBillion": 79.76
+    },
+    {
+      "date": "2023-08-22",
+      "foreignNetBillion": 63.08
+    },
+    {
+      "date": "2023-08-23",
+      "foreignNetBillion": 61.54
+    },
+    {
+      "date": "2023-08-24",
+      "foreignNetBillion": 123.46
+    },
+    {
+      "date": "2023-08-25",
+      "foreignNetBillion": -336.18
+    },
+    {
+      "date": "2023-08-28",
+      "foreignNetBillion": -28.97
+    },
+    {
+      "date": "2023-08-29",
+      "foreignNetBillion": 41.35
+    },
+    {
+      "date": "2023-08-30",
+      "foreignNetBillion": 71.57
+    },
+    {
+      "date": "2023-08-31",
+      "foreignNetBillion": -56.3
+    },
+    {
+      "date": "2023-09-01",
+      "foreignNetBillion": -85.36
+    },
+    {
+      "date": "2023-09-04",
+      "foreignNetBillion": 15.3
+    },
+    {
+      "date": "2023-09-05",
+      "foreignNetBillion": 12.01
+    },
+    {
+      "date": "2023-09-06",
+      "foreignNetBillion": -80.58
+    },
+    {
+      "date": "2023-09-07",
+      "foreignNetBillion": -178.54
+    },
+    {
+      "date": "2023-09-08",
+      "foreignNetBillion": -137.77
+    },
+    {
+      "date": "2023-09-11",
+      "foreignNetBillion": -135.08
+    },
+    {
+      "date": "2023-09-12",
+      "foreignNetBillion": 84.17
+    },
+    {
+      "date": "2023-09-13",
+      "foreignNetBillion": -18.34
+    },
+    {
+      "date": "2023-09-14",
+      "foreignNetBillion": 189.22
+    },
+    {
+      "date": "2023-09-15",
+      "foreignNetBillion": 84.4
+    },
+    {
+      "date": "2023-09-18",
+      "foreignNetBillion": -256.28
+    },
+    {
+      "date": "2023-09-19",
+      "foreignNetBillion": -127.36
+    },
+    {
+      "date": "2023-09-20",
+      "foreignNetBillion": -182.16
+    },
+    {
+      "date": "2023-09-21",
+      "foreignNetBillion": -339.96
+    },
+    {
+      "date": "2023-09-22",
+      "foreignNetBillion": -148.38
+    },
+    {
+      "date": "2023-09-25",
+      "foreignNetBillion": -30.96
+    },
+    {
+      "date": "2023-09-26",
+      "foreignNetBillion": -231.54
+    },
+    {
+      "date": "2023-09-27",
+      "foreignNetBillion": -15.08
+    },
+    {
+      "date": "2023-09-28",
+      "foreignNetBillion": -77.34
+    },
+    {
+      "date": "2023-10-02",
+      "foreignNetBillion": 63.38
+    },
+    {
+      "date": "2023-10-03",
+      "foreignNetBillion": -157.95
+    },
+    {
+      "date": "2023-10-04",
+      "foreignNetBillion": -259.16
+    },
+    {
+      "date": "2023-10-05",
+      "foreignNetBillion": -12.72
+    },
+    {
+      "date": "2023-10-06",
+      "foreignNetBillion": -34.86
+    },
+    {
+      "date": "2023-10-11",
+      "foreignNetBillion": 231.15
+    },
+    {
+      "date": "2023-10-12",
+      "foreignNetBillion": 241.05
+    },
+    {
+      "date": "2023-10-13",
+      "foreignNetBillion": -60.85
+    },
+    {
+      "date": "2023-10-16",
+      "foreignNetBillion": -156.25
+    },
+    {
+      "date": "2023-10-17",
+      "foreignNetBillion": -46.18
+    },
+    {
+      "date": "2023-10-18",
+      "foreignNetBillion": -86.17
+    },
+    {
+      "date": "2023-10-19",
+      "foreignNetBillion": -131.21
+    },
+    {
+      "date": "2023-10-20",
+      "foreignNetBillion": -73.03
+    },
+    {
+      "date": "2023-10-23",
+      "foreignNetBillion": -141.88
+    },
+    {
+      "date": "2023-10-24",
+      "foreignNetBillion": -132.12
+    },
+    {
+      "date": "2023-10-25",
+      "foreignNetBillion": -75.0
+    },
+    {
+      "date": "2023-10-26",
+      "foreignNetBillion": -286.88
+    },
+    {
+      "date": "2023-10-27",
+      "foreignNetBillion": -89.88
+    },
+    {
+      "date": "2023-10-30",
+      "foreignNetBillion": -67.66
+    },
+    {
+      "date": "2023-10-31",
+      "foreignNetBillion": -172.96
+    },
+    {
+      "date": "2023-11-01",
+      "foreignNetBillion": -60.49
+    },
+    {
+      "date": "2023-11-02",
+      "foreignNetBillion": 159.51
+    },
+    {
+      "date": "2023-11-03",
+      "foreignNetBillion": 90.85
+    },
+    {
+      "date": "2023-11-06",
+      "foreignNetBillion": 185.26
+    },
+    {
+      "date": "2023-11-07",
+      "foreignNetBillion": 12.66
+    },
+    {
+      "date": "2023-11-08",
+      "foreignNetBillion": 37.66
+    },
+    {
+      "date": "2023-11-09",
+      "foreignNetBillion": -20.09
+    },
+    {
+      "date": "2023-11-10",
+      "foreignNetBillion": -70.71
+    },
+    {
+      "date": "2023-11-13",
+      "foreignNetBillion": 203.58
+    },
+    {
+      "date": "2023-11-14",
+      "foreignNetBillion": 115.81
+    },
+    {
+      "date": "2023-11-15",
+      "foreignNetBillion": 465.42
+    },
+    {
+      "date": "2023-11-16",
+      "foreignNetBillion": 196.3
+    },
+    {
+      "date": "2023-11-17",
+      "foreignNetBillion": 236.89
+    },
+    {
+      "date": "2023-11-20",
+      "foreignNetBillion": 91.22
+    },
+    {
+      "date": "2023-11-21",
+      "foreignNetBillion": 421.48
+    },
+    {
+      "date": "2023-11-22",
+      "foreignNetBillion": -73.97
+    },
+    {
+      "date": "2023-11-23",
+      "foreignNetBillion": 13.69
+    },
+    {
+      "date": "2023-11-24",
+      "foreignNetBillion": 34.4
+    },
+    {
+      "date": "2023-11-27",
+      "foreignNetBillion": -18.16
+    },
+    {
+      "date": "2023-11-28",
+      "foreignNetBillion": 200.03
+    },
+    {
+      "date": "2023-11-29",
+      "foreignNetBillion": 99.2
+    },
+    {
+      "date": "2023-11-30",
+      "foreignNetBillion": 79.64
+    },
+    {
+      "date": "2023-12-01",
+      "foreignNetBillion": 12.11
+    },
+    {
+      "date": "2023-12-04",
+      "foreignNetBillion": -52.95
+    },
+    {
+      "date": "2023-12-05",
+      "foreignNetBillion": -104.52
+    },
+    {
+      "date": "2023-12-06",
+      "foreignNetBillion": 2.53
+    },
+    {
+      "date": "2023-12-07",
+      "foreignNetBillion": -51.59
+    },
+    {
+      "date": "2023-12-08",
+      "foreignNetBillion": 152.1
+    },
+    {
+      "date": "2023-12-11",
+      "foreignNetBillion": 11.87
+    },
+    {
+      "date": "2023-12-12",
+      "foreignNetBillion": 102.95
+    },
+    {
+      "date": "2023-12-13",
+      "foreignNetBillion": 34.67
+    },
+    {
+      "date": "2023-12-14",
+      "foreignNetBillion": 338.22
+    },
+    {
+      "date": "2023-12-15",
+      "foreignNetBillion": 211.7
+    },
+    {
+      "date": "2023-12-18",
+      "foreignNetBillion": 7.36
+    },
+    {
+      "date": "2023-12-19",
+      "foreignNetBillion": 1.65
+    },
+    {
+      "date": "2023-12-20",
+      "foreignNetBillion": 246.25
+    },
+    {
+      "date": "2023-12-21",
+      "foreignNetBillion": -27.68
+    },
+    {
+      "date": "2023-12-22",
+      "foreignNetBillion": 61.83
+    },
+    {
+      "date": "2023-12-25",
+      "foreignNetBillion": -8.65
+    },
+    {
+      "date": "2023-12-26",
+      "foreignNetBillion": 180.52
+    },
+    {
+      "date": "2023-12-27",
+      "foreignNetBillion": 367.88
+    },
+    {
+      "date": "2023-12-28",
+      "foreignNetBillion": 193.26
+    },
+    {
+      "date": "2023-12-29",
+      "foreignNetBillion": 121.6
+    },
+    {
+      "date": "2024-01-02",
+      "foreignNetBillion": 10.48
+    },
+    {
+      "date": "2024-01-03",
+      "foreignNetBillion": -228.06
+    },
+    {
+      "date": "2024-01-04",
+      "foreignNetBillion": -34.63
+    },
+    {
+      "date": "2024-01-05",
+      "foreignNetBillion": -42.29
+    },
+    {
+      "date": "2024-01-08",
+      "foreignNetBillion": 23.96
+    },
+    {
+      "date": "2024-01-09",
+      "foreignNetBillion": -5.84
+    },
+    {
+      "date": "2024-01-10",
+      "foreignNetBillion": -31.15
+    },
+    {
+      "date": "2024-01-11",
+      "foreignNetBillion": 36.06
+    },
+    {
+      "date": "2024-01-12",
+      "foreignNetBillion": 27.39
+    },
+    {
+      "date": "2024-01-15",
+      "foreignNetBillion": -90.88
+    },
+    {
+      "date": "2024-01-16",
+      "foreignNetBillion": -451.31
+    },
+    {
+      "date": "2024-01-17",
+      "foreignNetBillion": -782.23
+    },
+    {
+      "date": "2024-01-18",
+      "foreignNetBillion": -87.33
+    },
+    {
+      "date": "2024-01-19",
+      "foreignNetBillion": 807.97
+    },
+    {
+      "date": "2024-01-22",
+      "foreignNetBillion": 369.44
+    },
+    {
+      "date": "2024-01-23",
+      "foreignNetBillion": 90.63
+    },
+    {
+      "date": "2024-01-24",
+      "foreignNetBillion": 19.45
+    },
+    {
+      "date": "2024-01-25",
+      "foreignNetBillion": 280.43
+    },
+    {
+      "date": "2024-01-26",
+      "foreignNetBillion": 52.71
+    },
+    {
+      "date": "2024-01-29",
+      "foreignNetBillion": 127.76
+    },
+    {
+      "date": "2024-01-30",
+      "foreignNetBillion": 15.21
+    },
+    {
+      "date": "2024-01-31",
+      "foreignNetBillion": -124.47
+    },
+    {
+      "date": "2024-02-01",
+      "foreignNetBillion": 219.88
+    },
+    {
+      "date": "2024-02-02",
+      "foreignNetBillion": 151.67
+    },
+    {
+      "date": "2024-02-05",
+      "foreignNetBillion": -61.72
+    },
+    {
+      "date": "2024-02-15",
+      "foreignNetBillion": 562.57
+    },
+    {
+      "date": "2024-02-16",
+      "foreignNetBillion": 37.34
+    },
+    {
+      "date": "2024-02-19",
+      "foreignNetBillion": -109.54
+    },
+    {
+      "date": "2024-02-20",
+      "foreignNetBillion": 63.78
+    },
+    {
+      "date": "2024-02-21",
+      "foreignNetBillion": -135.18
+    },
+    {
+      "date": "2024-02-22",
+      "foreignNetBillion": 164.81
+    },
+    {
+      "date": "2024-02-23",
+      "foreignNetBillion": 308.29
+    },
+    {
+      "date": "2024-02-26",
+      "foreignNetBillion": 50.56
+    },
+    {
+      "date": "2024-02-27",
+      "foreignNetBillion": -121.84
+    },
+    {
+      "date": "2024-02-29",
+      "foreignNetBillion": 31.3
+    },
+    {
+      "date": "2024-03-01",
+      "foreignNetBillion": 102.7
+    },
+    {
+      "date": "2024-03-04",
+      "foreignNetBillion": 368.79
+    },
+    {
+      "date": "2024-03-05",
+      "foreignNetBillion": 58.57
+    },
+    {
+      "date": "2024-03-06",
+      "foreignNetBillion": -11.36
+    },
+    {
+      "date": "2024-03-07",
+      "foreignNetBillion": 119.53
+    },
+    {
+      "date": "2024-03-08",
+      "foreignNetBillion": 432.35
+    },
+    {
+      "date": "2024-03-11",
+      "foreignNetBillion": -46.07
+    },
+    {
+      "date": "2024-03-12",
+      "foreignNetBillion": 58.11
+    },
+    {
+      "date": "2024-03-13",
+      "foreignNetBillion": 69.85
+    },
+    {
+      "date": "2024-03-14",
+      "foreignNetBillion": 5.08
+    },
+    {
+      "date": "2024-03-15",
+      "foreignNetBillion": -117.16
+    },
+    {
+      "date": "2024-03-18",
+      "foreignNetBillion": -86.35
+    },
+    {
+      "date": "2024-03-19",
+      "foreignNetBillion": -215.69
+    },
+    {
+      "date": "2024-03-20",
+      "foreignNetBillion": -269.76
+    },
+    {
+      "date": "2024-03-21",
+      "foreignNetBillion": 183.64
+    },
+    {
+      "date": "2024-03-22",
+      "foreignNetBillion": 24.37
+    },
+    {
+      "date": "2024-03-25",
+      "foreignNetBillion": -92.64
+    },
+    {
+      "date": "2024-03-26",
+      "foreignNetBillion": -54.25
+    },
+    {
+      "date": "2024-03-27",
+      "foreignNetBillion": -68.91
+    },
+    {
+      "date": "2024-03-28",
+      "foreignNetBillion": -237.62
+    },
+    {
+      "date": "2024-03-29",
+      "foreignNetBillion": 4.04
+    },
+    {
+      "date": "2024-04-01",
+      "foreignNetBillion": -26.22
+    },
+    {
+      "date": "2024-04-02",
+      "foreignNetBillion": 71.05
+    },
+    {
+      "date": "2024-04-03",
+      "foreignNetBillion": -181.89
+    },
+    {
+      "date": "2024-04-08",
+      "foreignNetBillion": -123.67
+    },
+    {
+      "date": "2024-04-09",
+      "foreignNetBillion": 205.99
+    },
+    {
+      "date": "2024-04-10",
+      "foreignNetBillion": -2.58
+    },
+    {
+      "date": "2024-04-11",
+      "foreignNetBillion": -51.98
+    },
+    {
+      "date": "2024-04-12",
+      "foreignNetBillion": -74.67
+    },
+    {
+      "date": "2024-04-15",
+      "foreignNetBillion": -278.75
+    },
+    {
+      "date": "2024-04-16",
+      "foreignNetBillion": -394.95
+    },
+    {
+      "date": "2024-04-17",
+      "foreignNetBillion": -222.16
+    },
+    {
+      "date": "2024-04-18",
+      "foreignNetBillion": -66.59
+    },
+    {
+      "date": "2024-04-19",
+      "foreignNetBillion": -857.53
+    },
+    {
+      "date": "2024-04-22",
+      "foreignNetBillion": -129.54
+    },
+    {
+      "date": "2024-04-23",
+      "foreignNetBillion": 14.84
+    },
+    {
+      "date": "2024-04-24",
+      "foreignNetBillion": 298.67
+    },
+    {
+      "date": "2024-04-25",
+      "foreignNetBillion": -246.32
+    },
+    {
+      "date": "2024-04-26",
+      "foreignNetBillion": 205.05
+    },
+    {
+      "date": "2024-04-29",
+      "foreignNetBillion": 342.56
+    },
+    {
+      "date": "2024-04-30",
+      "foreignNetBillion": 23.4
+    },
+    {
+      "date": "2024-05-02",
+      "foreignNetBillion": -181.01
+    },
+    {
+      "date": "2024-05-03",
+      "foreignNetBillion": 166.98
+    },
+    {
+      "date": "2024-05-06",
+      "foreignNetBillion": 216.63
+    },
+    {
+      "date": "2024-05-07",
+      "foreignNetBillion": 69.95
+    },
+    {
+      "date": "2024-05-08",
+      "foreignNetBillion": 23.88
+    },
+    {
+      "date": "2024-05-09",
+      "foreignNetBillion": -207.82
+    },
+    {
+      "date": "2024-05-10",
+      "foreignNetBillion": 166.04
+    },
+    {
+      "date": "2024-05-13",
+      "foreignNetBillion": 158.87
+    },
+    {
+      "date": "2024-05-14",
+      "foreignNetBillion": 219.21
+    },
+    {
+      "date": "2024-05-15",
+      "foreignNetBillion": 266.93
+    },
+    {
+      "date": "2024-05-16",
+      "foreignNetBillion": 483.79
+    },
+    {
+      "date": "2024-05-17",
+      "foreignNetBillion": 13.43
+    },
+    {
+      "date": "2024-05-20",
+      "foreignNetBillion": -65.51
+    },
+    {
+      "date": "2024-05-21",
+      "foreignNetBillion": -31.82
+    },
+    {
+      "date": "2024-05-22",
+      "foreignNetBillion": 321.11
+    },
+    {
+      "date": "2024-05-23",
+      "foreignNetBillion": 166.84
+    },
+    {
+      "date": "2024-05-24",
+      "foreignNetBillion": 60.62
+    },
+    {
+      "date": "2024-05-27",
+      "foreignNetBillion": 33.98
+    },
+    {
+      "date": "2024-05-28",
+      "foreignNetBillion": -24.0
+    },
+    {
+      "date": "2024-05-29",
+      "foreignNetBillion": -274.86
+    },
+    {
+      "date": "2024-05-30",
+      "foreignNetBillion": -435.07
+    },
+    {
+      "date": "2024-05-31",
+      "foreignNetBillion": -330.19
+    },
+    {
+      "date": "2024-06-03",
+      "foreignNetBillion": 29.01
+    },
+    {
+      "date": "2024-06-04",
+      "foreignNetBillion": -202.83
+    },
+    {
+      "date": "2024-06-05",
+      "foreignNetBillion": -187.33
+    },
+    {
+      "date": "2024-06-06",
+      "foreignNetBillion": 215.0
+    },
+    {
+      "date": "2024-06-07",
+      "foreignNetBillion": -98.55
+    },
+    {
+      "date": "2024-06-11",
+      "foreignNetBillion": -332.92
+    },
+    {
+      "date": "2024-06-12",
+      "foreignNetBillion": 168.17
+    },
+    {
+      "date": "2024-06-13",
+      "foreignNetBillion": 323.05
+    },
+    {
+      "date": "2024-06-14",
+      "foreignNetBillion": 199.28
+    },
+    {
+      "date": "2024-06-17",
+      "foreignNetBillion": -135.45
+    },
+    {
+      "date": "2024-06-18",
+      "foreignNetBillion": 181.2
+    },
+    {
+      "date": "2024-06-19",
+      "foreignNetBillion": 485.47
+    },
+    {
+      "date": "2024-06-20",
+      "foreignNetBillion": 227.1
+    },
+    {
+      "date": "2024-06-21",
+      "foreignNetBillion": -137.92
+    },
+    {
+      "date": "2024-06-24",
+      "foreignNetBillion": -450.88
+    },
+    {
+      "date": "2024-06-25",
+      "foreignNetBillion": -97.05
+    },
+    {
+      "date": "2024-06-26",
+      "foreignNetBillion": -79.27
+    },
+    {
+      "date": "2024-06-27",
+      "foreignNetBillion": -161.32
+    },
+    {
+      "date": "2024-06-28",
+      "foreignNetBillion": 90.77
+    },
+    {
+      "date": "2024-07-01",
+      "foreignNetBillion": -64.44
+    },
+    {
+      "date": "2024-07-02",
+      "foreignNetBillion": -242.43
+    },
+    {
+      "date": "2024-07-03",
+      "foreignNetBillion": 94.24
+    },
+    {
+      "date": "2024-07-04",
+      "foreignNetBillion": 363.34
+    },
+    {
+      "date": "2024-07-05",
+      "foreignNetBillion": -55.35
+    },
+    {
+      "date": "2024-07-08",
+      "foreignNetBillion": -82.21
+    },
+    {
+      "date": "2024-07-09",
+      "foreignNetBillion": -157.18
+    },
+    {
+      "date": "2024-07-10",
+      "foreignNetBillion": -108.47
+    },
+    {
+      "date": "2024-07-11",
+      "foreignNetBillion": 32.15
+    },
+    {
+      "date": "2024-07-12",
+      "foreignNetBillion": -416.56
+    },
+    {
+      "date": "2024-07-15",
+      "foreignNetBillion": -131.59
+    },
+    {
+      "date": "2024-07-16",
+      "foreignNetBillion": -52.78
+    },
+    {
+      "date": "2024-07-17",
+      "foreignNetBillion": -303.82
+    },
+    {
+      "date": "2024-07-18",
+      "foreignNetBillion": -533.52
+    },
+    {
+      "date": "2024-07-19",
+      "foreignNetBillion": -643.58
+    },
+    {
+      "date": "2024-07-22",
+      "foreignNetBillion": -77.54
+    },
+    {
+      "date": "2024-07-23",
+      "foreignNetBillion": 128.77
+    },
+    {
+      "date": "2024-07-26",
+      "foreignNetBillion": -844.18
+    },
+    {
+      "date": "2024-07-29",
+      "foreignNetBillion": -6.77
+    },
+    {
+      "date": "2024-07-30",
+      "foreignNetBillion": -236.08
+    },
+    {
+      "date": "2024-07-31",
+      "foreignNetBillion": -164.58
+    },
+    {
+      "date": "2024-08-01",
+      "foreignNetBillion": 182.34
+    },
+    {
+      "date": "2024-08-02",
+      "foreignNetBillion": -944.31
+    },
+    {
+      "date": "2024-08-05",
+      "foreignNetBillion": -687.75
+    },
+    {
+      "date": "2024-08-06",
+      "foreignNetBillion": 247.72
+    },
+    {
+      "date": "2024-08-07",
+      "foreignNetBillion": -77.96
+    },
+    {
+      "date": "2024-08-08",
+      "foreignNetBillion": -452.09
+    },
+    {
+      "date": "2024-08-09",
+      "foreignNetBillion": 254.61
+    },
+    {
+      "date": "2024-08-12",
+      "foreignNetBillion": 187.66
+    },
+    {
+      "date": "2024-08-13",
+      "foreignNetBillion": -45.51
+    },
+    {
+      "date": "2024-08-14",
+      "foreignNetBillion": 248.82
+    },
+    {
+      "date": "2024-08-15",
+      "foreignNetBillion": -6.92
+    },
+    {
+      "date": "2024-08-16",
+      "foreignNetBillion": 453.4
+    },
+    {
+      "date": "2024-08-19",
+      "foreignNetBillion": -32.75
+    },
+    {
+      "date": "2024-08-20",
+      "foreignNetBillion": 47.57
+    },
+    {
+      "date": "2024-08-21",
+      "foreignNetBillion": -50.22
+    },
+    {
+      "date": "2024-08-22",
+      "foreignNetBillion": -68.89
+    },
+    {
+      "date": "2024-08-23",
+      "foreignNetBillion": -19.51
+    },
+    {
+      "date": "2024-08-26",
+      "foreignNetBillion": -51.5
+    },
+    {
+      "date": "2024-08-27",
+      "foreignNetBillion": -127.96
+    },
+    {
+      "date": "2024-08-28",
+      "foreignNetBillion": -115.46
+    },
+    {
+      "date": "2024-08-29",
+      "foreignNetBillion": -241.43
+    },
+    {
+      "date": "2024-08-30",
+      "foreignNetBillion": -47.39
+    },
+    {
+      "date": "2024-09-02",
+      "foreignNetBillion": -127.98
+    },
+    {
+      "date": "2024-09-03",
+      "foreignNetBillion": -59.72
+    },
+    {
+      "date": "2024-09-04",
+      "foreignNetBillion": -1007.52
+    },
+    {
+      "date": "2024-09-05",
+      "foreignNetBillion": -257.14
+    },
+    {
+      "date": "2024-09-06",
+      "foreignNetBillion": 11.96
+    },
+    {
+      "date": "2024-09-09",
+      "foreignNetBillion": -501.23
+    },
+    {
+      "date": "2024-09-10",
+      "foreignNetBillion": -270.12
+    },
+    {
+      "date": "2024-09-11",
+      "foreignNetBillion": -85.15
+    },
+    {
+      "date": "2024-09-12",
+      "foreignNetBillion": 363.73
+    },
+    {
+      "date": "2024-09-13",
+      "foreignNetBillion": 29.45
+    },
+    {
+      "date": "2024-09-16",
+      "foreignNetBillion": -20.53
+    },
+    {
+      "date": "2024-09-18",
+      "foreignNetBillion": -159.25
+    },
+    {
+      "date": "2024-09-19",
+      "foreignNetBillion": 271.07
+    },
+    {
+      "date": "2024-09-20",
+      "foreignNetBillion": 237.88
+    },
+    {
+      "date": "2024-09-23",
+      "foreignNetBillion": 115.9
+    },
+    {
+      "date": "2024-09-24",
+      "foreignNetBillion": 105.46
+    },
+    {
+      "date": "2024-09-25",
+      "foreignNetBillion": 347.39
+    },
+    {
+      "date": "2024-09-26",
+      "foreignNetBillion": 212.1
+    },
+    {
+      "date": "2024-09-27",
+      "foreignNetBillion": 246.49
+    },
+    {
+      "date": "2024-09-30",
+      "foreignNetBillion": -403.41
+    },
+    {
+      "date": "2024-10-01",
+      "foreignNetBillion": -93.08
+    },
+    {
+      "date": "2024-10-04",
+      "foreignNetBillion": -223.19
+    },
+    {
+      "date": "2024-10-07",
+      "foreignNetBillion": 17.47
+    },
+    {
+      "date": "2024-10-08",
+      "foreignNetBillion": -251.31
+    },
+    {
+      "date": "2024-10-09",
+      "foreignNetBillion": 133.2
+    },
+    {
+      "date": "2024-10-11",
+      "foreignNetBillion": 219.89
+    },
+    {
+      "date": "2024-10-14",
+      "foreignNetBillion": -16.08
+    },
+    {
+      "date": "2024-10-15",
+      "foreignNetBillion": 334.28
+    },
+    {
+      "date": "2024-10-16",
+      "foreignNetBillion": -340.8
+    },
+    {
+      "date": "2024-10-17",
+      "foreignNetBillion": -39.16
+    },
+    {
+      "date": "2024-10-18",
+      "foreignNetBillion": 566.21
+    },
+    {
+      "date": "2024-10-21",
+      "foreignNetBillion": 211.16
+    },
+    {
+      "date": "2024-10-22",
+      "foreignNetBillion": 78.57
+    },
+    {
+      "date": "2024-10-23",
+      "foreignNetBillion": -78.93
+    },
+    {
+      "date": "2024-10-24",
+      "foreignNetBillion": -66.85
+    },
+    {
+      "date": "2024-10-25",
+      "foreignNetBillion": 179.15
+    },
+    {
+      "date": "2024-10-28",
+      "foreignNetBillion": 80.06
+    },
+    {
+      "date": "2024-10-29",
+      "foreignNetBillion": -291.7
+    },
+    {
+      "date": "2024-10-30",
+      "foreignNetBillion": -28.25
+    },
+    {
+      "date": "2024-11-01",
+      "foreignNetBillion": -213.37
+    },
+    {
+      "date": "2024-11-04",
+      "foreignNetBillion": -17.13
+    },
+    {
+      "date": "2024-11-05",
+      "foreignNetBillion": 93.14
+    },
+    {
+      "date": "2024-11-06",
+      "foreignNetBillion": -20.08
+    },
+    {
+      "date": "2024-11-07",
+      "foreignNetBillion": 54.35
+    },
+    {
+      "date": "2024-11-08",
+      "foreignNetBillion": -0.12
+    },
+    {
+      "date": "2024-11-11",
+      "foreignNetBillion": -1.73
+    },
+    {
+      "date": "2024-11-12",
+      "foreignNetBillion": -476.71
+    },
+    {
+      "date": "2024-11-13",
+      "foreignNetBillion": -425.19
+    },
+    {
+      "date": "2024-11-14",
+      "foreignNetBillion": -254.27
+    },
+    {
+      "date": "2024-11-15",
+      "foreignNetBillion": 51.28
+    },
+    {
+      "date": "2024-11-18",
+      "foreignNetBillion": -107.03
+    },
+    {
+      "date": "2024-11-19",
+      "foreignNetBillion": 106.52
+    },
+    {
+      "date": "2024-11-20",
+      "foreignNetBillion": -321.49
+    },
+    {
+      "date": "2024-11-21",
+      "foreignNetBillion": -263.52
+    },
+    {
+      "date": "2024-11-22",
+      "foreignNetBillion": 80.41
+    },
+    {
+      "date": "2024-11-25",
+      "foreignNetBillion": 52.16
+    },
+    {
+      "date": "2024-11-26",
+      "foreignNetBillion": -292.55
+    },
+    {
+      "date": "2024-11-27",
+      "foreignNetBillion": -410.61
+    },
+    {
+      "date": "2024-11-28",
+      "foreignNetBillion": -98.85
+    },
+    {
+      "date": "2024-11-29",
+      "foreignNetBillion": -264.65
+    },
+    {
+      "date": "2024-12-02",
+      "foreignNetBillion": 150.39
+    },
+    {
+      "date": "2024-12-03",
+      "foreignNetBillion": 286.05
+    },
+    {
+      "date": "2024-12-04",
+      "foreignNetBillion": 258.6
+    },
+    {
+      "date": "2024-12-05",
+      "foreignNetBillion": 46.05
+    },
+    {
+      "date": "2024-12-06",
+      "foreignNetBillion": 20.02
+    },
+    {
+      "date": "2024-12-09",
+      "foreignNetBillion": 42.05
+    },
+    {
+      "date": "2024-12-10",
+      "foreignNetBillion": -70.15
+    },
+    {
+      "date": "2024-12-11",
+      "foreignNetBillion": -176.44
+    },
+    {
+      "date": "2024-12-12",
+      "foreignNetBillion": -17.21
+    },
+    {
+      "date": "2024-12-13",
+      "foreignNetBillion": -40.34
+    },
+    {
+      "date": "2024-12-16",
+      "foreignNetBillion": 151.63
+    },
+    {
+      "date": "2024-12-17",
+      "foreignNetBillion": 34.31
+    },
+    {
+      "date": "2024-12-18",
+      "foreignNetBillion": 104.24
+    },
+    {
+      "date": "2024-12-19",
+      "foreignNetBillion": -333.0
+    },
+    {
+      "date": "2024-12-20",
+      "foreignNetBillion": -486.77
+    },
+    {
+      "date": "2024-12-23",
+      "foreignNetBillion": 394.28
+    },
+    {
+      "date": "2024-12-24",
+      "foreignNetBillion": 142.52
+    },
+    {
+      "date": "2024-12-25",
+      "foreignNetBillion": 111.16
+    },
+    {
+      "date": "2024-12-26",
+      "foreignNetBillion": 34.59
+    },
+    {
+      "date": "2024-12-27",
+      "foreignNetBillion": 54.75
+    },
+    {
+      "date": "2024-12-30",
+      "foreignNetBillion": -64.86
+    },
+    {
+      "date": "2024-12-31",
+      "foreignNetBillion": -184.5
+    },
+    {
+      "date": "2025-01-02",
+      "foreignNetBillion": -273.98
+    },
+    {
+      "date": "2025-01-03",
+      "foreignNetBillion": 91.68
+    },
+    {
+      "date": "2025-01-06",
+      "foreignNetBillion": 520.06
+    },
+    {
+      "date": "2025-01-07",
+      "foreignNetBillion": 113.2
+    },
+    {
+      "date": "2025-01-08",
+      "foreignNetBillion": -159.43
+    },
+    {
+      "date": "2025-01-09",
+      "foreignNetBillion": -291.44
+    },
+    {
+      "date": "2025-01-10",
+      "foreignNetBillion": -171.93
+    },
+    {
+      "date": "2025-01-13",
+      "foreignNetBillion": -544.36
+    },
+    {
+      "date": "2025-01-14",
+      "foreignNetBillion": -129.95
+    },
+    {
+      "date": "2025-01-15",
+      "foreignNetBillion": -295.83
+    },
+    {
+      "date": "2025-01-16",
+      "foreignNetBillion": 253.52
+    },
+    {
+      "date": "2025-01-17",
+      "foreignNetBillion": 132.12
+    },
+    {
+      "date": "2025-01-20",
+      "foreignNetBillion": 91.6
+    },
+    {
+      "date": "2025-01-21",
+      "foreignNetBillion": 2.59
+    },
+    {
+      "date": "2025-01-22",
+      "foreignNetBillion": 156.19
+    },
+    {
+      "date": "2025-02-03",
+      "foreignNetBillion": -743.8
+    },
+    {
+      "date": "2025-02-04",
+      "foreignNetBillion": -152.56
+    },
+    {
+      "date": "2025-02-05",
+      "foreignNetBillion": 254.03
+    },
+    {
+      "date": "2025-02-06",
+      "foreignNetBillion": 28.96
+    },
+    {
+      "date": "2025-02-07",
+      "foreignNetBillion": 141.66
+    },
+    {
+      "date": "2025-02-10",
+      "foreignNetBillion": -188.91
+    },
+    {
+      "date": "2025-02-11",
+      "foreignNetBillion": 93.02
+    },
+    {
+      "date": "2025-02-12",
+      "foreignNetBillion": 26.33
+    },
+    {
+      "date": "2025-02-13",
+      "foreignNetBillion": 10.78
+    },
+    {
+      "date": "2025-02-14",
+      "foreignNetBillion": -245.93
+    },
+    {
+      "date": "2025-02-17",
+      "foreignNetBillion": 247.47
+    },
+    {
+      "date": "2025-02-18",
+      "foreignNetBillion": 81.67
+    },
+    {
+      "date": "2025-02-19",
+      "foreignNetBillion": -25.77
+    },
+    {
+      "date": "2025-02-20",
+      "foreignNetBillion": -167.97
+    },
+    {
+      "date": "2025-02-21",
+      "foreignNetBillion": 178.87
+    },
+    {
+      "date": "2025-02-24",
+      "foreignNetBillion": -195.28
+    },
+    {
+      "date": "2025-02-25",
+      "foreignNetBillion": -513.39
+    },
+    {
+      "date": "2025-02-26",
+      "foreignNetBillion": -37.91
+    },
+    {
+      "date": "2025-02-27",
+      "foreignNetBillion": -451.09
+    },
+    {
+      "date": "2025-03-03",
+      "foreignNetBillion": -570.4
+    },
+    {
+      "date": "2025-03-04",
+      "foreignNetBillion": -524.65
+    },
+    {
+      "date": "2025-03-05",
+      "foreignNetBillion": -140.7
+    },
+    {
+      "date": "2025-03-06",
+      "foreignNetBillion": -261.22
+    },
+    {
+      "date": "2025-03-07",
+      "foreignNetBillion": -295.02
+    },
+    {
+      "date": "2025-03-10",
+      "foreignNetBillion": -287.18
+    },
+    {
+      "date": "2025-03-11",
+      "foreignNetBillion": -460.62
+    },
+    {
+      "date": "2025-03-12",
+      "foreignNetBillion": -172.1
+    },
+    {
+      "date": "2025-03-13",
+      "foreignNetBillion": -235.75
+    },
+    {
+      "date": "2025-03-14",
+      "foreignNetBillion": -104.85
+    },
+    {
+      "date": "2025-03-17",
+      "foreignNetBillion": -103.06
+    },
+    {
+      "date": "2025-03-18",
+      "foreignNetBillion": -45.76
+    },
+    {
+      "date": "2025-03-19",
+      "foreignNetBillion": -342.46
+    },
+    {
+      "date": "2025-03-20",
+      "foreignNetBillion": 220.39
+    },
+    {
+      "date": "2025-03-21",
+      "foreignNetBillion": -176.85
+    },
+    {
+      "date": "2025-03-24",
+      "foreignNetBillion": -114.72
+    },
+    {
+      "date": "2025-03-25",
+      "foreignNetBillion": 64.09
+    },
+    {
+      "date": "2025-03-26",
+      "foreignNetBillion": -2.26
+    },
+    {
+      "date": "2025-03-27",
+      "foreignNetBillion": -387.87
+    },
+    {
+      "date": "2025-03-28",
+      "foreignNetBillion": -336.69
+    },
+    {
+      "date": "2025-03-31",
+      "foreignNetBillion": -378.55
+    },
+    {
+      "date": "2025-04-01",
+      "foreignNetBillion": -43.87
+    },
+    {
+      "date": "2025-04-02",
+      "foreignNetBillion": -10.49
+    },
+    {
+      "date": "2025-04-07",
+      "foreignNetBillion": 168.21
+    },
+    {
+      "date": "2025-04-08",
+      "foreignNetBillion": -341.83
+    },
+    {
+      "date": "2025-04-09",
+      "foreignNetBillion": -356.41
+    },
+    {
+      "date": "2025-04-10",
+      "foreignNetBillion": -56.87
+    },
+    {
+      "date": "2025-04-11",
+      "foreignNetBillion": 305.17
+    },
+    {
+      "date": "2025-04-14",
+      "foreignNetBillion": -186.27
+    },
+    {
+      "date": "2025-04-15",
+      "foreignNetBillion": -4.9
+    },
+    {
+      "date": "2025-04-16",
+      "foreignNetBillion": -210.08
+    },
+    {
+      "date": "2025-04-17",
+      "foreignNetBillion": -136.21
+    },
+    {
+      "date": "2025-04-18",
+      "foreignNetBillion": -151.99
+    },
+    {
+      "date": "2025-04-21",
+      "foreignNetBillion": -19.51
+    },
+    {
+      "date": "2025-04-22",
+      "foreignNetBillion": -52.43
+    },
+    {
+      "date": "2025-04-23",
+      "foreignNetBillion": 263.7
+    },
+    {
+      "date": "2025-04-24",
+      "foreignNetBillion": -62.09
+    },
+    {
+      "date": "2025-04-25",
+      "foreignNetBillion": 145.68
+    },
+    {
+      "date": "2025-04-28",
+      "foreignNetBillion": 58.67
+    },
+    {
+      "date": "2025-04-29",
+      "foreignNetBillion": 93.82
+    },
+    {
+      "date": "2025-04-30",
+      "foreignNetBillion": -16.57
+    },
+    {
+      "date": "2025-05-02",
+      "foreignNetBillion": 387.73
+    },
+    {
+      "date": "2025-05-05",
+      "foreignNetBillion": 244.41
+    },
+    {
+      "date": "2025-05-06",
+      "foreignNetBillion": 157.54
+    },
+    {
+      "date": "2025-05-07",
+      "foreignNetBillion": 136.45
+    },
+    {
+      "date": "2025-05-08",
+      "foreignNetBillion": 14.84
+    },
+    {
+      "date": "2025-05-09",
+      "foreignNetBillion": 227.32
+    },
+    {
+      "date": "2025-05-12",
+      "foreignNetBillion": 166.18
+    },
+    {
+      "date": "2025-05-13",
+      "foreignNetBillion": 151.57
+    },
+    {
+      "date": "2025-05-14",
+      "foreignNetBillion": 446.92
+    },
+    {
+      "date": "2025-05-15",
+      "foreignNetBillion": 75.11
+    },
+    {
+      "date": "2025-05-16",
+      "foreignNetBillion": 156.9
+    },
+    {
+      "date": "2025-05-19",
+      "foreignNetBillion": -130.5
+    },
+    {
+      "date": "2025-05-20",
+      "foreignNetBillion": 53.55
+    },
+    {
+      "date": "2025-05-21",
+      "foreignNetBillion": 302.32
+    },
+    {
+      "date": "2025-05-22",
+      "foreignNetBillion": 24.41
+    },
+    {
+      "date": "2025-05-23",
+      "foreignNetBillion": -30.32
+    },
+    {
+      "date": "2025-05-26",
+      "foreignNetBillion": 132.66
+    },
+    {
+      "date": "2025-05-27",
+      "foreignNetBillion": -102.71
+    },
+    {
+      "date": "2025-05-28",
+      "foreignNetBillion": -7.87
+    },
+    {
+      "date": "2025-05-29",
+      "foreignNetBillion": -206.66
+    },
+    {
+      "date": "2025-06-02",
+      "foreignNetBillion": -538.69
+    },
+    {
+      "date": "2025-06-03",
+      "foreignNetBillion": -132.46
+    },
+    {
+      "date": "2025-06-04",
+      "foreignNetBillion": 203.38
+    },
+    {
+      "date": "2025-06-05",
+      "foreignNetBillion": 0.66
+    },
+    {
+      "date": "2025-06-06",
+      "foreignNetBillion": -136.73
+    },
+    {
+      "date": "2025-06-09",
+      "foreignNetBillion": -0.69
+    },
+    {
+      "date": "2025-06-10",
+      "foreignNetBillion": 399.26
+    },
+    {
+      "date": "2025-06-11",
+      "foreignNetBillion": 79.3
+    },
+    {
+      "date": "2025-06-12",
+      "foreignNetBillion": 3.54
+    },
+    {
+      "date": "2025-06-13",
+      "foreignNetBillion": -7.97
+    },
+    {
+      "date": "2025-06-16",
+      "foreignNetBillion": 0.13
+    },
+    {
+      "date": "2025-06-17",
+      "foreignNetBillion": 62.18
+    },
+    {
+      "date": "2025-06-18",
+      "foreignNetBillion": 116.11
+    },
+    {
+      "date": "2025-06-19",
+      "foreignNetBillion": -212.99
+    },
+    {
+      "date": "2025-06-20",
+      "foreignNetBillion": -49.15
+    },
+    {
+      "date": "2025-06-23",
+      "foreignNetBillion": -148.83
+    },
+    {
+      "date": "2025-06-24",
+      "foreignNetBillion": 292.65
+    },
+    {
+      "date": "2025-06-25",
+      "foreignNetBillion": 355.97
+    },
+    {
+      "date": "2025-06-26",
+      "foreignNetBillion": 338.52
+    },
+    {
+      "date": "2025-06-27",
+      "foreignNetBillion": 333.73
+    },
+    {
+      "date": "2025-06-30",
+      "foreignNetBillion": -24.19
+    },
+    {
+      "date": "2025-07-01",
+      "foreignNetBillion": 482.51
+    },
+    {
+      "date": "2025-07-02",
+      "foreignNetBillion": 61.0
+    },
+    {
+      "date": "2025-07-03",
+      "foreignNetBillion": 296.23
+    },
+    {
+      "date": "2025-07-04",
+      "foreignNetBillion": 5.55
+    },
+    {
+      "date": "2025-07-07",
+      "foreignNetBillion": -55.79
+    },
+    {
+      "date": "2025-07-08",
+      "foreignNetBillion": 6.39
+    },
+    {
+      "date": "2025-07-09",
+      "foreignNetBillion": 82.49
+    },
+    {
+      "date": "2025-07-10",
+      "foreignNetBillion": 101.12
+    },
+    {
+      "date": "2025-07-11",
+      "foreignNetBillion": 170.55
+    },
+    {
+      "date": "2025-07-14",
+      "foreignNetBillion": -27.46
+    },
+    {
+      "date": "2025-07-15",
+      "foreignNetBillion": 185.52
+    },
+    {
+      "date": "2025-07-16",
+      "foreignNetBillion": 139.04
+    },
+    {
+      "date": "2025-07-17",
+      "foreignNetBillion": 4.91
+    },
+    {
+      "date": "2025-07-18",
+      "foreignNetBillion": 310.08
+    },
+    {
+      "date": "2025-07-21",
+      "foreignNetBillion": 41.3
+    },
+    {
+      "date": "2025-07-22",
+      "foreignNetBillion": 100.24
+    },
+    {
+      "date": "2025-07-23",
+      "foreignNetBillion": 84.32
+    },
+    {
+      "date": "2025-07-24",
+      "foreignNetBillion": 101.53
+    },
+    {
+      "date": "2025-07-25",
+      "foreignNetBillion": 73.61
+    },
+    {
+      "date": "2025-07-28",
+      "foreignNetBillion": 46.75
+    },
+    {
+      "date": "2025-07-29",
+      "foreignNetBillion": -165.33
+    },
+    {
+      "date": "2025-07-30",
+      "foreignNetBillion": 141.12
+    },
+    {
+      "date": "2025-07-31",
+      "foreignNetBillion": 93.89
+    },
+    {
+      "date": "2025-08-01",
+      "foreignNetBillion": -70.33
+    },
+    {
+      "date": "2025-08-04",
+      "foreignNetBillion": 113.04
+    },
+    {
+      "date": "2025-08-05",
+      "foreignNetBillion": 114.88
+    },
+    {
+      "date": "2025-08-06",
+      "foreignNetBillion": -108.21
+    },
+    {
+      "date": "2025-08-07",
+      "foreignNetBillion": 432.39
+    },
+    {
+      "date": "2025-08-08",
+      "foreignNetBillion": -32.56
+    },
+    {
+      "date": "2025-08-11",
+      "foreignNetBillion": -39.86
+    },
+    {
+      "date": "2025-08-12",
+      "foreignNetBillion": -57.31
+    },
+    {
+      "date": "2025-08-13",
+      "foreignNetBillion": 70.37
+    },
+    {
+      "date": "2025-08-14",
+      "foreignNetBillion": -44.6
+    },
+    {
+      "date": "2025-08-15",
+      "foreignNetBillion": 53.74
+    },
+    {
+      "date": "2025-08-18",
+      "foreignNetBillion": 46.39
+    },
+    {
+      "date": "2025-08-19",
+      "foreignNetBillion": -110.08
+    },
+    {
+      "date": "2025-08-20",
+      "foreignNetBillion": -626.69
+    },
+    {
+      "date": "2025-08-21",
+      "foreignNetBillion": -100.79
+    },
+    {
+      "date": "2025-08-22",
+      "foreignNetBillion": -163.98
+    },
+    {
+      "date": "2025-08-25",
+      "foreignNetBillion": 241.15
+    },
+    {
+      "date": "2025-08-26",
+      "foreignNetBillion": -145.08
+    },
+    {
+      "date": "2025-08-27",
+      "foreignNetBillion": -19.48
+    },
+    {
+      "date": "2025-08-28",
+      "foreignNetBillion": -95.21
+    },
+    {
+      "date": "2025-08-29",
+      "foreignNetBillion": -86.35
+    },
+    {
+      "date": "2025-09-01",
+      "foreignNetBillion": -76.67
+    },
+    {
+      "date": "2025-09-02",
+      "foreignNetBillion": 77.86
+    },
+    {
+      "date": "2025-09-03",
+      "foreignNetBillion": 82.0
+    },
+    {
+      "date": "2025-09-04",
+      "foreignNetBillion": 118.08
+    },
+    {
+      "date": "2025-09-05",
+      "foreignNetBillion": 282.81
+    },
+    {
+      "date": "2025-09-08",
+      "foreignNetBillion": 146.19
+    },
+    {
+      "date": "2025-09-09",
+      "foreignNetBillion": 356.54
+    },
+    {
+      "date": "2025-09-10",
+      "foreignNetBillion": 489.48
+    },
+    {
+      "date": "2025-09-11",
+      "foreignNetBillion": 330.0
+    },
+    {
+      "date": "2025-09-12",
+      "foreignNetBillion": 265.39
+    },
+    {
+      "date": "2025-09-15",
+      "foreignNetBillion": 25.46
+    },
+    {
+      "date": "2025-09-16",
+      "foreignNetBillion": 270.04
+    },
+    {
+      "date": "2025-09-17",
+      "foreignNetBillion": -57.34
+    },
+    {
+      "date": "2025-09-18",
+      "foreignNetBillion": 121.54
+    },
+    {
+      "date": "2025-09-19",
+      "foreignNetBillion": -157.45
+    },
+    {
+      "date": "2025-09-22",
+      "foreignNetBillion": -66.51
+    },
+    {
+      "date": "2025-09-23",
+      "foreignNetBillion": 106.39
+    },
+    {
+      "date": "2025-09-24",
+      "foreignNetBillion": -129.5
+    },
+    {
+      "date": "2025-09-25",
+      "foreignNetBillion": 1.07
+    },
+    {
+      "date": "2025-09-26",
+      "foreignNetBillion": -251.58
+    },
+    {
+      "date": "2025-09-30",
+      "foreignNetBillion": 65.51
+    },
+    {
+      "date": "2025-10-01",
+      "foreignNetBillion": 126.65
+    },
+    {
+      "date": "2025-10-02",
+      "foreignNetBillion": 234.1
+    },
+    {
+      "date": "2025-10-03",
+      "foreignNetBillion": 169.6
+    },
+    {
+      "date": "2025-10-07",
+      "foreignNetBillion": 6.77
+    },
+    {
+      "date": "2025-10-08",
+      "foreignNetBillion": -140.94
+    },
+    {
+      "date": "2025-10-09",
+      "foreignNetBillion": 44.51
+    },
+    {
+      "date": "2025-10-13",
+      "foreignNetBillion": -563.13
+    },
+    {
+      "date": "2025-10-14",
+      "foreignNetBillion": -163.49
+    },
+    {
+      "date": "2025-10-15",
+      "foreignNetBillion": -151.0
+    },
+    {
+      "date": "2025-10-16",
+      "foreignNetBillion": 129.59
+    },
+    {
+      "date": "2025-10-17",
+      "foreignNetBillion": -219.97
+    },
+    {
+      "date": "2025-10-20",
+      "foreignNetBillion": 142.23
+    },
+    {
+      "date": "2025-10-21",
+      "foreignNetBillion": -2.41
+    },
+    {
+      "date": "2025-10-22",
+      "foreignNetBillion": -224.07
+    },
+    {
+      "date": "2025-10-23",
+      "foreignNetBillion": -239.42
+    },
+    {
+      "date": "2025-10-27",
+      "foreignNetBillion": 326.39
+    },
+    {
+      "date": "2025-10-28",
+      "foreignNetBillion": -271.14
+    },
+    {
+      "date": "2025-10-29",
+      "foreignNetBillion": 71.88
+    },
+    {
+      "date": "2025-10-30",
+      "foreignNetBillion": 16.56
+    },
+    {
+      "date": "2025-10-31",
+      "foreignNetBillion": -283.97
+    },
+    {
+      "date": "2025-11-03",
+      "foreignNetBillion": -84.46
+    },
+    {
+      "date": "2025-11-04",
+      "foreignNetBillion": -76.31
+    },
+    {
+      "date": "2025-11-05",
+      "foreignNetBillion": -575.27
+    },
+    {
+      "date": "2025-11-06",
+      "foreignNetBillion": -51.61
+    },
+    {
+      "date": "2025-11-07",
+      "foreignNetBillion": -353.56
+    },
+    {
+      "date": "2025-11-10",
+      "foreignNetBillion": -52.92
+    },
+    {
+      "date": "2025-11-11",
+      "foreignNetBillion": -173.68
+    },
+    {
+      "date": "2025-11-12",
+      "foreignNetBillion": -84.84
+    },
+    {
+      "date": "2025-11-13",
+      "foreignNetBillion": -66.36
+    },
+    {
+      "date": "2025-11-14",
+      "foreignNetBillion": -603.99
+    },
+    {
+      "date": "2025-11-17",
+      "foreignNetBillion": 73.35
+    },
+    {
+      "date": "2025-11-18",
+      "foreignNetBillion": -485.38
+    },
+    {
+      "date": "2025-11-19",
+      "foreignNetBillion": -256.89
+    },
+    {
+      "date": "2025-11-20",
+      "foreignNetBillion": 131.07
+    },
+    {
+      "date": "2025-11-21",
+      "foreignNetBillion": -915.99
+    },
+    {
+      "date": "2025-11-24",
+      "foreignNetBillion": -299.56
+    },
+    {
+      "date": "2025-11-25",
+      "foreignNetBillion": 63.38
+    },
+    {
+      "date": "2025-11-26",
+      "foreignNetBillion": 124.23
+    },
+    {
+      "date": "2025-11-27",
+      "foreignNetBillion": 134.53
+    },
+    {
+      "date": "2025-11-28",
+      "foreignNetBillion": -194.7
+    },
+    {
+      "date": "2025-12-01",
+      "foreignNetBillion": -243.49
+    },
+    {
+      "date": "2025-12-02",
+      "foreignNetBillion": 135.75
+    },
+    {
+      "date": "2025-12-03",
+      "foreignNetBillion": 162.15
+    },
+    {
+      "date": "2025-12-04",
+      "foreignNetBillion": 103.46
+    },
+    {
+      "date": "2025-12-05",
+      "foreignNetBillion": 368.78
+    },
+    {
+      "date": "2025-12-08",
+      "foreignNetBillion": 140.88
+    },
+    {
+      "date": "2025-12-09",
+      "foreignNetBillion": -58.88
+    },
+    {
+      "date": "2025-12-10",
+      "foreignNetBillion": 196.07
+    },
+    {
+      "date": "2025-12-11",
+      "foreignNetBillion": -189.77
+    },
+    {
+      "date": "2025-12-12",
+      "foreignNetBillion": 166.24
+    },
+    {
+      "date": "2025-12-15",
+      "foreignNetBillion": -489.95
+    },
+    {
+      "date": "2025-12-16",
+      "foreignNetBillion": -595.01
+    },
+    {
+      "date": "2025-12-17",
+      "foreignNetBillion": -354.34
+    },
+    {
+      "date": "2025-12-18",
+      "foreignNetBillion": -268.41
+    },
+    {
+      "date": "2025-12-19",
+      "foreignNetBillion": -1.24
+    },
+    {
+      "date": "2025-12-22",
+      "foreignNetBillion": 226.22
+    },
+    {
+      "date": "2025-12-23",
+      "foreignNetBillion": -81.75
+    },
+    {
+      "date": "2025-12-24",
+      "foreignNetBillion": -38.02
+    },
+    {
+      "date": "2025-12-26",
+      "foreignNetBillion": 84.17
+    },
+    {
+      "date": "2025-12-29",
+      "foreignNetBillion": 95.1
+    },
+    {
+      "date": "2025-12-30",
+      "foreignNetBillion": 44.72
+    },
+    {
+      "date": "2025-12-31",
+      "foreignNetBillion": -5.19
+    },
+    {
+      "date": "2026-01-02",
+      "foreignNetBillion": 120.18
+    },
+    {
+      "date": "2026-01-05",
+      "foreignNetBillion": -76.43
+    },
+    {
+      "date": "2026-01-06",
+      "foreignNetBillion": 28.41
+    },
+    {
+      "date": "2026-01-07",
+      "foreignNetBillion": -295.1
+    },
+    {
+      "date": "2026-01-08",
+      "foreignNetBillion": -6.78
+    },
+    {
+      "date": "2026-01-09",
+      "foreignNetBillion": -84.42
+    },
+    {
+      "date": "2026-01-12",
+      "foreignNetBillion": -121.67
+    },
+    {
+      "date": "2026-01-13",
+      "foreignNetBillion": 157.41
+    },
+    {
+      "date": "2026-01-14",
+      "foreignNetBillion": 132.83
+    },
+    {
+      "date": "2026-01-15",
+      "foreignNetBillion": -2.1
+    },
+    {
+      "date": "2026-01-16",
+      "foreignNetBillion": 399.17
+    },
+    {
+      "date": "2026-01-19",
+      "foreignNetBillion": -277.95
+    },
+    {
+      "date": "2026-01-20",
+      "foreignNetBillion": -39.83
+    },
+    {
+      "date": "2026-01-21",
+      "foreignNetBillion": -445.68
+    },
+    {
+      "date": "2026-01-22",
+      "foreignNetBillion": 192.78
+    },
+    {
+      "date": "2026-01-23",
+      "foreignNetBillion": 232.09
+    },
+    {
+      "date": "2026-01-26",
+      "foreignNetBillion": -14.93
+    },
+    {
+      "date": "2026-01-27",
+      "foreignNetBillion": 222.79
+    },
+    {
+      "date": "2026-01-28",
+      "foreignNetBillion": 332.76
+    },
+    {
+      "date": "2026-01-29",
+      "foreignNetBillion": 146.59
+    },
+    {
+      "date": "2026-01-30",
+      "foreignNetBillion": -512.39
+    },
+    {
+      "date": "2026-02-02",
+      "foreignNetBillion": -480.5
+    },
+    {
+      "date": "2026-02-03",
+      "foreignNetBillion": 72.68
+    },
+    {
+      "date": "2026-02-04",
+      "foreignNetBillion": 120.66
+    },
+    {
+      "date": "2026-02-05",
+      "foreignNetBillion": -726.94
+    },
+    {
+      "date": "2026-02-06",
+      "foreignNetBillion": -71.53
+    },
+    {
+      "date": "2026-02-09",
+      "foreignNetBillion": 247.69
+    },
+    {
+      "date": "2026-02-10",
+      "foreignNetBillion": 557.11
+    },
+    {
+      "date": "2026-02-11",
+      "foreignNetBillion": 523.6
+    },
+    {
+      "date": "2026-02-23",
+      "foreignNetBillion": 83.52
+    },
+    {
+      "date": "2026-02-24",
+      "foreignNetBillion": 627.34
+    },
+    {
+      "date": "2026-02-25",
+      "foreignNetBillion": 411.48
+    },
+    {
+      "date": "2026-02-26",
+      "foreignNetBillion": -105.64
+    },
+    {
+      "date": "2026-03-02",
+      "foreignNetBillion": -389.89
+    },
+    {
+      "date": "2026-03-03",
+      "foreignNetBillion": -947.08
+    },
+    {
+      "date": "2026-03-04",
+      "foreignNetBillion": -966.15
+    },
+    {
+      "date": "2026-03-05",
+      "foreignNetBillion": -514.95
+    },
+    {
+      "date": "2026-03-06",
+      "foreignNetBillion": -352.36
+    },
+    {
+      "date": "2026-03-09",
+      "foreignNetBillion": -1208.17
+    },
+    {
+      "date": "2026-03-10",
+      "foreignNetBillion": -250.86
+    },
+    {
+      "date": "2026-03-11",
+      "foreignNetBillion": 371.81
+    },
+    {
+      "date": "2026-03-12",
+      "foreignNetBillion": -711.28
+    },
+    {
+      "date": "2026-03-13",
+      "foreignNetBillion": -580.17
+    },
+    {
+      "date": "2026-03-16",
+      "foreignNetBillion": -438.25
+    },
+    {
+      "date": "2026-03-17",
+      "foreignNetBillion": 4.72
+    },
+    {
+      "date": "2026-03-18",
+      "foreignNetBillion": 90.21
+    },
+    {
+      "date": "2026-03-19",
+      "foreignNetBillion": -909.48
+    },
+    {
+      "date": "2026-03-20",
+      "foreignNetBillion": -403.11
+    },
+    {
+      "date": "2026-03-23",
+      "foreignNetBillion": -839.23
+    },
+    {
+      "date": "2026-03-24",
+      "foreignNetBillion": -123.06
+    },
+    {
+      "date": "2026-03-25",
+      "foreignNetBillion": 374.75
+    },
+    {
+      "date": "2026-03-26",
+      "foreignNetBillion": -79.2
+    },
+    {
+      "date": "2026-03-27",
+      "foreignNetBillion": -363.56
+    },
+    {
+      "date": "2026-03-30",
+      "foreignNetBillion": -639.37
+    },
+    {
+      "date": "2026-03-31",
+      "foreignNetBillion": -807.46
+    },
+    {
+      "date": "2026-04-01",
+      "foreignNetBillion": 232.51
+    },
+    {
+      "date": "2026-04-02",
+      "foreignNetBillion": -386.96
+    },
+    {
+      "date": "2026-04-07",
+      "foreignNetBillion": 100.97
+    },
+    {
+      "date": "2026-04-08",
+      "foreignNetBillion": 1177.73
+    },
+    {
+      "date": "2026-04-09",
+      "foreignNetBillion": 317.8
+    },
+    {
+      "date": "2026-04-10",
+      "foreignNetBillion": 288.08
+    },
+    {
+      "date": "2026-04-13",
+      "foreignNetBillion": -161.79
+    },
+    {
+      "date": "2026-04-14",
+      "foreignNetBillion": 689.08
+    },
+    {
+      "date": "2026-04-15",
+      "foreignNetBillion": 553.5
+    },
+    {
+      "date": "2026-04-16",
+      "foreignNetBillion": 440.08
+    },
+    {
+      "date": "2026-04-17",
+      "foreignNetBillion": -20.4
+    },
+    {
+      "date": "2026-04-20",
+      "foreignNetBillion": 43.46
+    },
+    {
+      "date": "2026-04-21",
+      "foreignNetBillion": 601.54
+    },
+    {
+      "date": "2026-04-22",
+      "foreignNetBillion": 116.09
+    },
+    {
+      "date": "2026-04-23",
+      "foreignNetBillion": -27.55
+    },
+    {
+      "date": "2026-04-24",
+      "foreignNetBillion": 439.08
+    },
+    {
+      "date": "2026-04-27",
+      "foreignNetBillion": -511.96
+    },
+    {
+      "date": "2026-04-28",
+      "foreignNetBillion": -392.98
+    },
+    {
+      "date": "2026-04-29",
+      "foreignNetBillion": -481.47
+    },
+    {
+      "date": "2026-04-30",
+      "foreignNetBillion": -535.62
+    },
+    {
+      "date": "2026-05-04",
+      "foreignNetBillion": 669.76
+    },
+    {
+      "date": "2026-05-05",
+      "foreignNetBillion": 39.9
+    },
+    {
+      "date": "2026-05-06",
+      "foreignNetBillion": 751.05
+    },
+    {
+      "date": "2026-05-07",
+      "foreignNetBillion": 464.12
+    },
+    {
+      "date": "2026-05-08",
+      "foreignNetBillion": -120.85
+    },
+    {
+      "date": "2026-05-11",
+      "foreignNetBillion": -109.84
+    },
+    {
+      "date": "2026-05-12",
+      "foreignNetBillion": -304.94
+    },
+    {
+      "date": "2026-05-13",
+      "foreignNetBillion": -434.29
+    },
+    {
+      "date": "2026-05-14",
+      "foreignNetBillion": 45.43
+    },
+    {
+      "date": "2026-05-15",
+      "foreignNetBillion": -104.27
+    },
+    {
+      "date": "2026-05-18",
+      "foreignNetBillion": -452.41
+    },
+    {
+      "date": "2026-05-19",
+      "foreignNetBillion": -632.35
+    },
+    {
+      "date": "2026-05-20",
+      "foreignNetBillion": -466.21
+    },
+    {
+      "date": "2026-05-21",
+      "foreignNetBillion": 603.41
+    },
+    {
+      "date": "2026-05-22",
+      "foreignNetBillion": 761.37
+    },
+    {
+      "date": "2026-05-25",
+      "foreignNetBillion": 494.59
+    },
+    {
+      "date": "2026-05-26",
+      "foreignNetBillion": 354.36
+    },
+    {
+      "date": "2026-05-27",
+      "foreignNetBillion": 381.28
+    },
+    {
+      "date": "2026-05-28",
+      "foreignNetBillion": -381.37
+    },
+    {
+      "date": "2026-05-29",
+      "foreignNetBillion": 801.45
+    },
+    {
+      "date": "2026-06-01",
+      "foreignNetBillion": 368.17
+    },
+    {
+      "date": "2026-06-02",
+      "foreignNetBillion": 108.43
+    },
+    {
+      "date": "2026-06-03",
+      "foreignNetBillion": 433.96
+    },
+    {
+      "date": "2026-06-04",
+      "foreignNetBillion": -756.85
+    },
+    {
+      "date": "2026-06-05",
+      "foreignNetBillion": -826.31
+    },
+    {
+      "date": "2026-06-08",
+      "foreignNetBillion": -938.52
+    },
+    {
+      "date": "2026-06-09",
+      "foreignNetBillion": -917.33
+    },
+    {
+      "date": "2026-06-10",
+      "foreignNetBillion": -935.74
+    },
+    {
+      "date": "2026-06-11",
+      "foreignNetBillion": -357.79
+    },
+    {
+      "date": "2026-06-12",
+      "foreignNetBillion": 286.9
+    },
+    {
+      "date": "2026-06-15",
+      "foreignNetBillion": 465.32
+    },
+    {
+      "date": "2026-06-16",
+      "foreignNetBillion": 407.98
+    },
+    {
+      "date": "2026-06-17",
+      "foreignNetBillion": -206.84
+    },
+    {
+      "date": "2026-06-18",
+      "foreignNetBillion": 211.47
+    },
+    {
+      "date": "2026-06-22",
+      "foreignNetBillion": 684.58
+    },
+    {
+      "date": "2026-06-23",
+      "foreignNetBillion": -385.92
+    },
+    {
+      "date": "2026-06-24",
+      "foreignNetBillion": -1774.03
+    },
+    {
+      "date": "2026-06-25",
+      "foreignNetBillion": -405.1
+    },
+    {
+      "date": "2026-06-26",
+      "foreignNetBillion": -1431.89
+    },
+    {
+      "date": "2026-06-29",
+      "foreignNetBillion": -43.36
+    },
+    {
+      "date": "2026-06-30",
+      "foreignNetBillion": -5.09
+    },
+    {
+      "date": "2026-07-01",
+      "foreignNetBillion": 323.76
+    },
+    {
+      "date": "2026-07-02",
+      "foreignNetBillion": -890.47
+    },
+    {
+      "date": "2026-07-03",
+      "foreignNetBillion": -777.83
+    },
+    {
+      "date": "2026-07-06",
+      "foreignNetBillion": -255.04
+    },
+    {
+      "date": "2026-07-07",
+      "foreignNetBillion": -547.31
+    },
+    {
+      "date": "2026-07-08",
+      "foreignNetBillion": -379.49
+    },
+    {
+      "date": "2026-07-09",
+      "foreignNetBillion": -472.53
+    },
+    {
+      "date": "2026-07-13",
+      "foreignNetBillion": -195.6
+    },
+    {
+      "date": "2026-07-14",
+      "foreignNetBillion": -518.93
+    },
+    {
+      "date": "2026-07-15",
+      "foreignNetBillion": -14.15
+    },
+    {
+      "date": "2026-07-16",
+      "foreignNetBillion": -483.35
+    },
+    {
+      "date": "2026-07-17",
+      "foreignNetBillion": -1883.15
+    },
+    {
+      "date": "2026-07-20",
+      "foreignNetBillion": -60.84
+    },
+    {
+      "date": "2026-07-21",
+      "foreignNetBillion": -43.32
+    },
+    {
+      "date": "2026-07-22",
+      "foreignNetBillion": 173.44
+    },
+    {
+      "date": "2026-07-23",
+      "foreignNetBillion": 69.58
+    },
+    {
+      "date": "2026-07-24",
+      "foreignNetBillion": -609.5
+    },
+    {
+      "date": "2026-07-27",
+      "foreignNetBillion": 80.4
+    },
+    {
+      "date": "2026-07-28",
+      "foreignNetBillion": -874.85
+    },
+    {
+      "date": "2026-07-29",
+      "foreignNetBillion": -222.52
+    },
+    {
+      "date": "2026-07-30",
+      "foreignNetBillion": -483.12
+    },
+    {
+      "date": "2026-07-31",
+      "foreignNetBillion": 675.54
+    },
+    {
+      "date": "2026-08-03",
+      "foreignNetBillion": -191.91
+    },
+    {
+      "date": "2026-08-04",
+      "foreignNetBillion": -57.32
+    },
+    {
+      "date": "2026-08-05",
+      "foreignNetBillion": 903.08
+    },
+    {
+      "date": "2026-08-06",
+      "foreignNetBillion": 20.2
+    },
+    {
+      "date": "2026-08-07",
+      "foreignNetBillion": -407.16
+    },
+    {
+      "date": "2026-08-10",
+      "foreignNetBillion": 517.41
+    },
+    {
+      "date": "2026-08-11",
+      "foreignNetBillion": 223.29
+    },
+    {
+      "date": "2026-08-12",
+      "foreignNetBillion": 110.21
+    },
+    {
+      "date": "2026-08-13",
+      "foreignNetBillion": 756.95
+    },
+    {
+      "date": "2026-08-14",
+      "foreignNetBillion": 453.51
+    },
+    {
+      "date": "2026-08-17",
+      "foreignNetBillion": 454.47
+    },
+    {
+      "date": "2026-08-18",
+      "foreignNetBillion": -119.86
+    },
+    {
+      "date": "2026-08-19",
+      "foreignNetBillion": -416.39
+    },
+    {
+      "date": "2026-08-20",
+      "foreignNetBillion": 73.18
+    },
+    {
+      "date": "2026-08-21",
+      "foreignNetBillion": 283.05
+    },
+    {
+      "date": "2026-08-24",
+      "foreignNetBillion": -157.36
+    },
+    {
+      "date": "2026-08-25",
+      "foreignNetBillion": -7.87
+    },
+    {
+      "date": "2026-08-26",
+      "foreignNetBillion": 366.13
+    },
+    {
+      "date": "2026-08-27",
+      "foreignNetBillion": 490.94
+    },
+    {
+      "date": "2026-08-28",
+      "foreignNetBillion": 417.54
+    },
+    {
+      "date": "2026-08-31",
+      "foreignNetBillion": -143.92
+    },
+    {
+      "date": "2026-09-01",
+      "foreignNetBillion": 267.08
+    },
+    {
+      "date": "2026-09-02",
+      "foreignNetBillion": -913.55
+    },
+    {
+      "date": "2026-09-03",
+      "foreignNetBillion": -481.46
+    },
+    {
+      "date": "2026-09-04",
+      "foreignNetBillion": 562.13
+    },
+    {
+      "date": "2026-09-07",
+      "foreignNetBillion": 883.08
+    },
+    {
+      "date": "2026-09-08",
+      "foreignNetBillion": 132.69
+    },
+    {
+      "date": "2026-09-09",
+      "foreignNetBillion": 209.24
+    },
+    {
+      "date": "2026-09-10",
+      "foreignNetBillion": -383.34
+    },
+    {
+      "date": "2026-09-11",
+      "foreignNetBillion": -892.7
+    },
+    {
+      "date": "2026-09-14",
+      "foreignNetBillion": -369.64
+    },
+    {
+      "date": "2026-09-15",
+      "foreignNetBillion": -626.99
+    },
+    {
+      "date": "2026-09-16",
+      "foreignNetBillion": -179.8
+    },
+    {
+      "date": "2026-09-17",
+      "foreignNetBillion": 121.85
+    },
+    {
+      "date": "2026-09-18",
+      "foreignNetBillion": 869.94
+    },
+    {
+      "date": "2026-09-21",
+      "foreignNetBillion": 204.79
+    },
+    {
+      "date": "2026-09-22",
+      "foreignNetBillion": 453.21
+    },
+    {
+      "date": "2026-09-23",
+      "foreignNetBillion": 373.13
+    },
+    {
+      "date": "2026-09-24",
+      "foreignNetBillion": -329.65
+    },
+    {
+      "date": "2026-09-29",
+      "foreignNetBillion": -625.83
+    },
+    {
+      "date": "2026-09-30",
+      "foreignNetBillion": 308.57
+    },
+    {
+      "date": "2026-10-01",
+      "foreignNetBillion": 219.37
+    },
+    {
+      "date": "2026-10-02",
+      "foreignNetBillion": 26.22
+    },
+    {
+      "date": "2026-10-05",
+      "foreignNetBillion": 718.97
+    },
+    {
+      "date": "2026-10-06",
+      "foreignNetBillion": -66.57
+    },
+    {
+      "date": "2026-10-07",
+      "foreignNetBillion": -130.44
+    },
+    {
+      "date": "2026-10-08",
+      "foreignNetBillion": -758.52
+    },
+    {
+      "date": "2026-10-12",
+      "foreignNetBillion": -521.98
+    },
+    {
+      "date": "2026-10-13",
+      "foreignNetBillion": -1652.91
+    },
+    {
+      "date": "2026-10-14",
+      "foreignNetBillion": -200.37
+    },
+    {
+      "date": "2026-10-15",
+      "foreignNetBillion": -3025.55
+    },
+    {
+      "date": "2026-10-16",
+      "foreignNetBillion": -461.47
+    },
+    {
+      "date": "2026-10-19",
+      "foreignNetBillion": -767.43
+    },
+    {
+      "date": "2026-10-20",
+      "foreignNetBillion": -795.4
+    },
+    {
+      "date": "2026-10-21",
+      "foreignNetBillion": 22.39
+    },
+    {
+      "date": "2026-10-22",
+      "foreignNetBillion": -815.82
+    },
+    {
+      "date": "2026-10-27",
+      "foreignNetBillion": -80.39
+    },
+    {
+      "date": "2026-10-28",
+      "foreignNetBillion": 159.57
+    },
+    {
+      "date": "2026-10-29",
+      "foreignNetBillion": -688.15
+    },
+    {
+      "date": "2026-10-30",
+      "foreignNetBillion": -1124.67
+    },
+    {
+      "date": "2026-11-02",
+      "foreignNetBillion": -735.21
+    },
+    {
+      "date": "2026-11-03",
+      "foreignNetBillion": -1073.07
+    },
+    {
+      "date": "2026-11-04",
+      "foreignNetBillion": -1499.0
+    },
+    {
+      "date": "2026-11-05",
+      "foreignNetBillion": -1024.61
+    },
+    {
+      "date": "2026-11-06",
+      "foreignNetBillion": -911.88
+    },
+    {
+      "date": "2026-11-09",
+      "foreignNetBillion": -900.56
+    },
+    {
+      "date": "2026-11-10",
+      "foreignNetBillion": -341.17
+    },
+    {
+      "date": "2026-11-11",
+      "foreignNetBillion": -7.66
+    },
+    {
+      "date": "2026-11-12",
+      "foreignNetBillion": -6.85
+    },
+    {
+      "date": "2026-11-13",
+      "foreignNetBillion": 288.37
+    },
+    {
+      "date": "2026-11-16",
+      "foreignNetBillion": -701.89
+    },
+    {
+      "date": "2026-11-17",
+      "foreignNetBillion": -380.94
+    },
+    {
+      "date": "2026-11-18",
+      "foreignNetBillion": -765.64
+    },
+    {
+      "date": "2026-11-19",
+      "foreignNetBillion": -243.12
+    },
+    {
+      "date": "2026-11-20",
+      "foreignNetBillion": -95.11
+    },
+    {
+      "date": "2026-11-23",
+      "foreignNetBillion": -289.48
+    },
+    {
+      "date": "2026-11-24",
+      "foreignNetBillion": -503.9
+    },
+    {
+      "date": "2026-11-25",
+      "foreignNetBillion": -1236.55
+    },
+    {
+      "date": "2026-11-26",
+      "foreignNetBillion": -491.81
+    },
+    {
+      "date": "2026-11-27",
+      "foreignNetBillion": -296.28
+    },
+    {
+      "date": "2026-11-30",
+      "foreignNetBillion": 342.55
+    },
+    {
+      "date": "2026-12-01",
+      "foreignNetBillion": 17.61
+    },
+    {
+      "date": "2026-12-02",
+      "foreignNetBillion": -2.67
+    },
+    {
+      "date": "2026-12-03",
+      "foreignNetBillion": 343.77
+    },
+    {
+      "date": "2026-12-04",
+      "foreignNetBillion": -412.18
+    },
+    {
+      "date": "2026-12-07",
+      "foreignNetBillion": -107.07
+    },
+    {
+      "date": "2026-12-08",
+      "foreignNetBillion": -249.46
+    },
+    {
+      "date": "2026-12-09",
+      "foreignNetBillion": -357.31
+    },
+    {
+      "date": "2026-12-10",
+      "foreignNetBillion": -82.98
+    },
+    {
+      "date": "2026-12-11",
+      "foreignNetBillion": -501.88
+    },
+    {
+      "date": "2026-12-14",
+      "foreignNetBillion": 249.07
+    },
+    {
+      "date": "2026-12-15",
+      "foreignNetBillion": -89.77
+    },
+    {
+      "date": "2026-12-16",
+      "foreignNetBillion": 0.56
+    },
+    {
+      "date": "2026-12-17",
+      "foreignNetBillion": -96.22
+    },
+    {
+      "date": "2026-12-18",
+      "foreignNetBillion": 207.71
+    },
+    {
+      "date": "2026-12-21",
+      "foreignNetBillion": 505.59
+    },
+    {
+      "date": "2026-12-22",
+      "foreignNetBillion": -158.11
+    },
+    {
+      "date": "2026-12-23",
+      "foreignNetBillion": 104.37
+    },
+    {
+      "date": "2026-12-24",
+      "foreignNetBillion": 253.0
+    },
+    {
+      "date": "2026-12-28",
+      "foreignNetBillion": 17.06
+    },
+    {
+      "date": "2026-12-29",
+      "foreignNetBillion": 224.44
+    },
+    {
+      "date": "2026-12-30",
+      "foreignNetBillion": -164.41
+    },
+    {
+      "date": "2026-12-31",
+      "foreignNetBillion": -214.71
+    }
+  ]
+}
