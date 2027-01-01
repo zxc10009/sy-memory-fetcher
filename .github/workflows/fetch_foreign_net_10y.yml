@@ -2,8 +2,8 @@ name: Fetch Foreign Net 10Y
 
 on:
   schedule:
-    - cron: "35 10 * * 1-5" # UTC 10:35 = 台灣時間 18:35（週一至週五，FinMind 三大法人資料更新後）
-    - cron: "15 13 * * 1-5" # UTC 13:15 = 台灣時間 21:15（晚間備援補跑，冪等覆蓋）
+    - cron: "35 10 * * 1-5" # UTC 10:35 = 台灣時間 18:35（週一至週五，三大法人與台指期未平倉更新後）
+    - cron: "30 13 * * 1-5" # UTC 13:30 = 台灣時間 21:30（融資融券餘額更新後補抓，冪等覆蓋）
   workflow_dispatch:
 
 permissions:
@@ -29,7 +29,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Fetch Taiwan foreign investor net buy/sell (10Y)
+      - name: Fetch Taiwan institutional & margin data (10Y)
         env:
           FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
           FOREIGN_NET_JSON_PATH: data/foreign_net_10y.json
