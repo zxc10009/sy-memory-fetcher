@@ -73,6 +73,15 @@ USDTWD_SYMBOL = "TWD=X"
 USDTWD_FRED_FALLBACK = "DEXTAUS"
 USDTWD_MIN, USDTWD_MAX, USDTWD_DECIMALS = 20.0, 45.0, 3
 
+COPPER_SYMBOL = "HG=F"
+COPPER_MIN, COPPER_MAX, COPPER_DECIMALS = 1.0, 15.0, 3
+
+GOLD_SYMBOL = "GC=F"
+GOLD_MIN, GOLD_MAX, GOLD_DECIMALS = 800.0, 10000.0, 1
+
+SILVER_SYMBOL = "SI=F"
+SILVER_MIN, SILVER_MAX, SILVER_DECIMALS = 5.0, 200.0, 2
+
 DAILY_FIELDS: tuple[str, ...] = (
     "wti",
     "brent",
@@ -81,6 +90,9 @@ DAILY_FIELDS: tuple[str, ...] = (
     "fedRate",
     "dxy",
     "usdTwd",
+    "copper",
+    "gold",
+    "silver",
 )
 
 CBC_DISCOUNT_RATE_URL = "https://www.cbc.gov.tw/tw/lp-640-1-1-20.html"
@@ -784,6 +796,35 @@ def run(output_path: Path = DEFAULT_OUTPUT_PATH) -> dict[str, Any]:
             msg = f"usdTwd ({USDTWD_SYMBOL} / {USDTWD_FRED_FALLBACK}) 抓取失敗：{exc}"
             errors.append(msg)
             print(f"[WARN] {msg}", file=sys.stderr)
+
+        # 1d. Yahoo Finance 紐約銅期貨 (copper)、紐約黃金期貨 (gold) 與紐約白銀期貨 (silver)
+        for field, symbol, min_val, max_val, decimals in (
+            ("copper", COPPER_SYMBOL, COPPER_MIN, COPPER_MAX, COPPER_DECIMALS),
+            ("gold", GOLD_SYMBOL, GOLD_MIN, GOLD_MAX, GOLD_DECIMALS),
+            ("silver", SILVER_SYMBOL, SILVER_MIN, SILVER_MAX, SILVER_DECIMALS),
+        ):
+            try:
+                commodity_data = fetch_yahoo_daily_series(
+                    session,
+                    symbol=symbol,
+                    cutoff_iso=cutoff_iso,
+                    now_ts=now_ts,
+                    min_val=min_val,
+                    max_val=max_val,
+                    decimals=decimals,
+                    filter_weekends=True,
+                )
+                fetched_daily[field] = commodity_data
+                latest_d = max(commodity_data.keys())
+                print(
+                    f"[Yahoo:{field}/{symbol}] 取得 {len(commodity_data)} 筆"
+                    f"（最新 {latest_d} = {commodity_data[latest_d]}）"
+                )
+            except Exception as exc:
+                failed_daily.add(field)
+                msg = f"Yahoo {field} ({symbol}) 抓取失敗：{exc}"
+                errors.append(msg)
+                print(f"[WARN] {msg}", file=sys.stderr)
 
         daily = _merge_daily_records(
             cutoff_iso=cutoff_iso,

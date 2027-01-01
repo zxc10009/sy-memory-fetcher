@@ -166,6 +166,72 @@ class TestFetchMacro15Y(unittest.TestCase):
         )
         self.assertEqual(dxy, {"2026-12-31": 108.42})
 
+    def test_parse_yahoo_chart_copper_gold_and_silver(self):
+        # 2026-12-26 is Saturday (weekend), 2026-12-30 is Wednesday, 2026-12-31 is Thursday
+        ts_sat = int(fm.datetime(2026, 12, 26, 0, 0, tzinfo=fm.timezone.utc).timestamp())
+        ts_wed = int(fm.datetime(2026, 12, 30, 0, 0, tzinfo=fm.timezone.utc).timestamp())
+        ts_thu = int(fm.datetime(2026, 12, 31, 0, 0, tzinfo=fm.timezone.utc).timestamp())
+
+        copper_payload = {
+            "chart": {
+                "result": [
+                    {
+                        "timestamp": [ts_sat, ts_wed, ts_thu],
+                        "indicators": {"quote": [{"close": [4.0, 16.0, 4.1854]}]},
+                    }
+                ]
+            }
+        }
+        copper = fm.parse_yahoo_chart(
+            copper_payload,
+            cutoff_iso="2012-01-01",
+            min_val=fm.COPPER_MIN,
+            max_val=fm.COPPER_MAX,
+            decimals=fm.COPPER_DECIMALS,
+            filter_weekends=True,
+        )
+        self.assertEqual(copper, {"2026-12-31": 4.185})
+
+        gold_payload = {
+            "chart": {
+                "result": [
+                    {
+                        "timestamp": [ts_sat, ts_wed, ts_thu],
+                        "indicators": {"quote": [{"close": [2600.0, 500.0, 2641.24]}]},
+                    }
+                ]
+            }
+        }
+        gold = fm.parse_yahoo_chart(
+            gold_payload,
+            cutoff_iso="2012-01-01",
+            min_val=fm.GOLD_MIN,
+            max_val=fm.GOLD_MAX,
+            decimals=fm.GOLD_DECIMALS,
+            filter_weekends=True,
+        )
+        self.assertEqual(gold, {"2026-12-31": 2641.2})
+
+        silver_payload = {
+            "chart": {
+                "result": [
+                    {
+                        "timestamp": [ts_sat, ts_wed, ts_thu],
+                        "indicators": {"quote": [{"close": [30.0, 250.0, 29.854]}]},
+                    }
+                ]
+            }
+        }
+        silver = fm.parse_yahoo_chart(
+            silver_payload,
+            cutoff_iso="2012-01-01",
+            min_val=fm.SILVER_MIN,
+            max_val=fm.SILVER_MAX,
+            decimals=fm.SILVER_DECIMALS,
+            filter_weekends=True,
+        )
+        self.assertEqual(silver, {"2026-12-31": 29.85})
+
     def test_usdtwd_fallback_to_fred_dextaus(self):
         with (
             patch.object(fm, "fetch_yahoo_daily_series", side_effect=RuntimeError("YF down")),
@@ -220,6 +286,9 @@ class TestFetchMacro15Y(unittest.TestCase):
                         "fedRate": 4.25,
                         "dxy": 107.1,
                         "usdTwd": 32.99,
+                        "copper": 4.185,
+                        "gold": 2641.2,
+                        "silver": 29.85,
                     }
                 ],
                 "twRateChanges": [{"date": "2026-12-18", "rate": 2.125}],
@@ -261,6 +330,9 @@ class TestFetchMacro15Y(unittest.TestCase):
             self.assertEqual(result["daily"][0]["fedRate"], 4.25)
             self.assertEqual(result["daily"][0]["dxy"], 107.1)
             self.assertEqual(result["daily"][0]["usdTwd"], 32.99)
+            self.assertEqual(result["daily"][0]["copper"], 4.185)
+            self.assertEqual(result["daily"][0]["gold"], 2641.2)
+            self.assertEqual(result["daily"][0]["silver"], 29.85)
             # CBC & DGBAS preserved old values
             self.assertEqual(result["twRateChanges"], existing["twRateChanges"])
             self.assertEqual(result["twGdpYoy"], existing["twGdpYoy"])
