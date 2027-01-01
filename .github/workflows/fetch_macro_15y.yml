@@ -1,0 +1,47 @@
+name: Fetch Macro 15Y
+
+on:
+  schedule:
+    - cron: "30 0 * * *" # UTC 00:30 = 台灣時間 08:30（美股／FRED 前一日收盤資料與台灣官方統計例行更新）
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-macro-15y
+  cancel-in-progress: false
+
+jobs:
+  fetch-macro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch US & Taiwan macro / rates data (15Y)
+        env:
+          MACRO_JSON_PATH: data/macro_15y.json
+        run: python scripts/fetch_macro_15y.py
+
+      - name: Commit macro_15y.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f data/macro_15y.json ]; then
+            git add -f data/macro_15y.json
+          fi
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update macro 15y snapshot"
+            git pull --rebase origin main
+            git push
+          fi

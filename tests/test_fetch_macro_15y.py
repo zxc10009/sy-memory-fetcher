@@ -1,0 +1,177 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
+
+import fetch_macro_15y as fm
+
+
+class TestFetchMacro15Y(unittest.TestCase):
+    def test_score_to_light_bands(self):
+        self.assertEqual(fm.score_to_light(45), "紅")
+        self.assertEqual(fm.score_to_light(38), "紅")
+        self.assertEqual(fm.score_to_light(37), "黃紅")
+        self.assertEqual(fm.score_to_light(32), "黃紅")
+        self.assertEqual(fm.score_to_light(31), "綠")
+        self.assertEqual(fm.score_to_light(23), "綠")
+        self.assertEqual(fm.score_to_light(22), "黃藍")
+        self.assertEqual(fm.score_to_light(17), "黃藍")
+        self.assertEqual(fm.score_to_light(16), "藍")
+        self.assertEqual(fm.score_to_light(9), "藍")
+        with self.assertRaises(ValueError):
+            fm.score_to_light(8)
+        with self.assertRaises(ValueError):
+            fm.score_to_light(46)
+
+    def test_parse_fred_csv(self):
+        csv_text = "\n".join(
+            [
+                "observation_date,DCOILWTICO",
+                "2010-12-31,91.38",
+                "2026-12-28,82.42",
+                "2026-12-29,.",
+                "2026-12-30,",
+                "2026-12-31,80.90",
+            ]
+        )
+        parsed = fm.parse_fred_csv(csv_text, cutoff_iso="2012-01-01")
+        self.assertEqual(
+            parsed,
+            {
+                "2026-12-28": 82.42,
+                "2026-12-31": 80.90,
+            },
+        )
+
+    def test_parse_cbc_discount_rate_html(self):
+        html = """
+        <table>
+          <tr><th>調整日期</th><th>重貼現率</th></tr>
+          <tr><td>2026/12/18</td><td>2.125</td></tr>
+          <tr><td>2024/3/22</td><td>2</td></tr>
+          <tr><td>2011/7/1</td><td>1.875</td></tr>
+          <tr><td>2009/2/19</td><td>1.25</td></tr>
+        </table>
+        """
+        result = fm.parse_cbc_discount_rate_html(html, cutoff_iso="2012-01-01")
+        self.assertEqual(
+            result,
+            [
+                {"date": "2011-07-01", "rate": 1.875},
+                {"date": "2024-03-22", "rate": 2.0},
+                {"date": "2026-12-18", "rate": 2.125},
+            ],
+        )
+
+    def test_parse_ndc_business_signal_csv(self):
+        csv_text = "\n".join(
+            [
+                '"Date","景氣對策信號綜合分數","景氣對策信號"',
+                "201112,18,黃藍",
+                "202610,40,紅",
+                "202611,34,黃紅",
+                "202612,,",
+            ]
+        )
+        result = fm.parse_ndc_business_signal_csv(csv_text, cutoff_month="2012-01")
+        self.assertEqual(
+            result,
+            [
+                {"month": "2026-10", "score": 40, "light": "紅"},
+                {"month": "2026-11", "score": 34, "light": "黃紅"},
+            ],
+        )
+
+    def test_parse_dgbas_gdp_yoy(self):
+        payload = {
+            "data": {
+                "structure": {
+                    "dimensions": {
+                        "observation": [
+                            {
+                                "values": [
+                                    {"id": "2025-Q3"},
+                                    {"id": "2026-Q3"},
+                                    {"id": "2026-Q4"},
+                                ]
+                            }
+                        ]
+                    }
+                },
+                "dataSets": [
+                    {
+                        "series": {
+                            "0:0": {
+                                "observations": {
+                                    "0": [6566310],
+                                    "1": [7511169],
+                                    "2": [0],
+                                }
+                            }
+                        }
+                    }
+                ],
+            }
+        }
+        result = fm.parse_dgbas_gdp_yoy(payload, cutoff_quarter="2026-Q1")
+        self.assertEqual(result, [{"quarter": "2026-Q3", "yoy": 14.39}])
+
+    def test_fault_isolation_preserves_existing_data(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out_path = Path(tmp) / "macro_15y.json"
+            existing = {
+                "updatedAt": "2026-12-31T08:00:00+08:00",
+                "sources": {"us": "FRED", "tw": "CBC / NDC / DGBAS"},
+                "daily": [
+                    {
+                        "date": "2026-12-30",
+                        "wti": 71.0,
+                        "brent": 75.0,
+                        "us2y": 4.2,
+                        "us10y": 4.5,
+                        "fedRate": 4.25,
+                    }
+                ],
+                "twRateChanges": [{"date": "2026-12-18", "rate": 2.125}],
+                "twBusinessSignal": [{"month": "2026-11", "score": 39, "light": "紅"}],
+                "twGdpYoy": [{"quarter": "2026-Q3", "yoy": 14.39}],
+                "errors": [],
+            }
+            out_path.write_text(json.dumps(existing, ensure_ascii=False), encoding="utf-8")
+
+            def fake_fred(_session, series_id, cutoff_iso):
+                if series_id == "DCOILWTICO":
+                    return {"2026-12-30": 72.5}
+                raise RuntimeError(f"simulated outage for {series_id}")
+
+            with (
+                patch.object(fm, "fetch_fred_series", side_effect=fake_fred),
+                patch.object(fm, "fetch_cbc_discount_rates", side_effect=RuntimeError("CBC down")),
+                patch.object(fm, "fetch_ndc_business_signal", return_value=[{"month": "2026-12", "score": 38, "light": "紅"}]),
+                patch.object(fm, "fetch_dgbas_gdp_yoy", side_effect=RuntimeError("DGBAS down")),
+            ):
+                result = fm.run(output_path=out_path)
+
+            # wti updated, other FRED fields preserved
+            self.assertEqual(result["daily"][0]["wti"], 72.5)
+            self.assertEqual(result["daily"][0]["brent"], 75.0)
+            self.assertEqual(result["daily"][0]["fedRate"], 4.25)
+            # CBC & DGBAS preserved old values
+            self.assertEqual(result["twRateChanges"], existing["twRateChanges"])
+            self.assertEqual(result["twGdpYoy"], existing["twGdpYoy"])
+            # NDC updated to fresh value
+            self.assertEqual(result["twBusinessSignal"], [{"month": "2026-12", "score": 38, "light": "紅"}])
+            # errors recorded
+            self.assertGreaterEqual(len(result["errors"]), 6)
+            self.assertTrue(any("CBC" in e for e in result["errors"]))
+            self.assertTrue(any("DGBAS" in e for e in result["errors"]))
+
+
+if __name__ == "__main__":
+    unittest.main()
