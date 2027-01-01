@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T19:53:42+08:00",
+  "updatedAt": "2027-01-01T20:16:43+08:00",
   "sources": {
     "us": "FRED / Yahoo Finance",
     "tw": "CBC / NDC / DGBAS"
@@ -55989,887 +55989,1248 @@
     {
       "month": "2012-01",
       "cpiYoy": 3.01,
-      "coreCpiYoy": 2.28
+      "coreCpiYoy": 2.28,
+      "cpiMom": 0.27,
+      "coreCpiMom": 0.21
     },
     {
       "month": "2012-02",
       "cpiYoy": 2.9,
-      "coreCpiYoy": 2.16
+      "coreCpiYoy": 2.16,
+      "cpiMom": 0.21,
+      "coreCpiMom": 0.07
     },
     {
       "month": "2012-03",
       "cpiYoy": 2.58,
-      "coreCpiYoy": 2.25
+      "coreCpiYoy": 2.25,
+      "cpiMom": 0.21,
+      "coreCpiMom": 0.19
     },
     {
       "month": "2012-04",
       "cpiYoy": 2.27,
-      "coreCpiYoy": 2.31
+      "coreCpiYoy": 2.31,
+      "cpiMom": 0.17,
+      "coreCpiMom": 0.19
     },
     {
       "month": "2012-05",
       "cpiYoy": 1.74,
-      "coreCpiYoy": 2.25
+      "coreCpiYoy": 2.25,
+      "cpiMom": -0.21,
+      "coreCpiMom": 0.14
     },
     {
       "month": "2012-06",
       "cpiYoy": 1.65,
-      "coreCpiYoy": 2.19
+      "coreCpiYoy": 2.19,
+      "cpiMom": -0.08,
+      "coreCpiMom": 0.17
     },
     {
       "month": "2012-07",
       "cpiYoy": 1.42,
-      "coreCpiYoy": 2.11
+      "coreCpiYoy": 2.11,
+      "cpiMom": 0.03,
+      "coreCpiMom": 0.15
     },
     {
       "month": "2012-08",
       "cpiYoy": 1.69,
-      "coreCpiYoy": 1.94
+      "coreCpiYoy": 1.94,
+      "cpiMom": 0.58,
+      "coreCpiMom": 0.11
     },
     {
       "month": "2012-09",
       "cpiYoy": 1.95,
-      "coreCpiYoy": 2.01
+      "coreCpiYoy": 2.01,
+      "cpiMom": 0.48,
+      "coreCpiMom": 0.19
     },
     {
       "month": "2012-10",
       "cpiYoy": 2.16,
-      "coreCpiYoy": 1.99
+      "coreCpiYoy": 1.99,
+      "cpiMom": 0.27,
+      "coreCpiMom": 0.16
     },
     {
       "month": "2012-11",
       "cpiYoy": 1.8,
-      "coreCpiYoy": 1.95
+      "coreCpiYoy": 1.95,
+      "cpiMom": -0.17,
+      "coreCpiMom": 0.13
     },
     {
       "month": "2012-12",
       "cpiYoy": 1.76,
-      "coreCpiYoy": 1.9
+      "coreCpiYoy": 1.9,
+      "cpiMom": -0.01,
+      "coreCpiMom": 0.17
     },
     {
       "month": "2013-01",
       "cpiYoy": 1.68,
-      "coreCpiYoy": 1.91
+      "coreCpiYoy": 1.91,
+      "cpiMom": 0.2,
+      "coreCpiMom": 0.22
     },
     {
       "month": "2013-02",
       "cpiYoy": 2.02,
-      "coreCpiYoy": 1.99
+      "coreCpiYoy": 1.99,
+      "cpiMom": 0.54,
+      "coreCpiMom": 0.15
     },
     {
       "month": "2013-03",
       "cpiYoy": 1.52,
-      "coreCpiYoy": 1.89
+      "coreCpiYoy": 1.89,
+      "cpiMom": -0.28,
+      "coreCpiMom": 0.1
     },
     {
       "month": "2013-04",
       "cpiYoy": 1.14,
-      "coreCpiYoy": 1.72
+      "coreCpiYoy": 1.72,
+      "cpiMom": -0.21,
+      "coreCpiMom": 0.02
     },
     {
       "month": "2013-05",
       "cpiYoy": 1.39,
-      "coreCpiYoy": 1.65
+      "coreCpiYoy": 1.65,
+      "cpiMom": 0.04,
+      "coreCpiMom": 0.07
     },
     {
       "month": "2013-06",
       "cpiYoy": 1.72,
-      "coreCpiYoy": 1.62
+      "coreCpiYoy": 1.62,
+      "cpiMom": 0.24,
+      "coreCpiMom": 0.15
     },
     {
       "month": "2013-07",
       "cpiYoy": 1.89,
-      "coreCpiYoy": 1.7
+      "coreCpiYoy": 1.7,
+      "cpiMom": 0.2,
+      "coreCpiMom": 0.23
     },
     {
       "month": "2013-08",
       "cpiYoy": 1.54,
-      "coreCpiYoy": 1.78
+      "coreCpiYoy": 1.78,
+      "cpiMom": 0.24,
+      "coreCpiMom": 0.19
     },
     {
       "month": "2013-09",
       "cpiYoy": 1.09,
-      "coreCpiYoy": 1.75
+      "coreCpiYoy": 1.75,
+      "cpiMom": 0.04,
+      "coreCpiMom": 0.16
     },
     {
       "month": "2013-10",
       "cpiYoy": 0.88,
-      "coreCpiYoy": 1.69
+      "coreCpiYoy": 1.69,
+      "cpiMom": 0.05,
+      "coreCpiMom": 0.09
     },
     {
       "month": "2013-11",
       "cpiYoy": 1.23,
-      "coreCpiYoy": 1.74
+      "coreCpiYoy": 1.74,
+      "cpiMom": 0.18,
+      "coreCpiMom": 0.19
     },
     {
       "month": "2013-12",
       "cpiYoy": 1.51,
-      "coreCpiYoy": 1.74
+      "coreCpiYoy": 1.74,
+      "cpiMom": 0.26,
+      "coreCpiMom": 0.17
     },
     {
       "month": "2014-01",
       "cpiYoy": 1.56,
-      "coreCpiYoy": 1.61
+      "coreCpiYoy": 1.61,
+      "cpiMom": 0.24,
+      "coreCpiMom": 0.09
     },
     {
       "month": "2014-02",
       "cpiYoy": 1.12,
-      "coreCpiYoy": 1.55
+      "coreCpiYoy": 1.55,
+      "cpiMom": 0.11,
+      "coreCpiMom": 0.09
     },
     {
       "month": "2014-03",
       "cpiYoy": 1.61,
-      "coreCpiYoy": 1.65
+      "coreCpiYoy": 1.65,
+      "cpiMom": 0.2,
+      "coreCpiMom": 0.19
     },
     {
       "month": "2014-04",
       "cpiYoy": 2.02,
-      "coreCpiYoy": 1.82
+      "coreCpiYoy": 1.82,
+      "cpiMom": 0.19,
+      "coreCpiMom": 0.19
     },
     {
       "month": "2014-05",
       "cpiYoy": 2.17,
-      "coreCpiYoy": 1.95
+      "coreCpiYoy": 1.95,
+      "cpiMom": 0.19,
+      "coreCpiMom": 0.19
     },
     {
       "month": "2014-06",
       "cpiYoy": 2.06,
-      "coreCpiYoy": 1.92
+      "coreCpiYoy": 1.92,
+      "cpiMom": 0.13,
+      "coreCpiMom": 0.13
     },
     {
       "month": "2014-07",
       "cpiYoy": 1.97,
-      "coreCpiYoy": 1.84
+      "coreCpiYoy": 1.84,
+      "cpiMom": 0.11,
+      "coreCpiMom": 0.15
     },
     {
       "month": "2014-08",
       "cpiYoy": 1.72,
-      "coreCpiYoy": 1.74
+      "coreCpiYoy": 1.74,
+      "cpiMom": -0.02,
+      "coreCpiMom": 0.09
     },
     {
       "month": "2014-09",
       "cpiYoy": 1.68,
-      "coreCpiYoy": 1.74
+      "coreCpiYoy": 1.74,
+      "cpiMom": 0.01,
+      "coreCpiMom": 0.16
     },
     {
       "month": "2014-10",
       "cpiYoy": 1.61,
-      "coreCpiYoy": 1.82
+      "coreCpiYoy": 1.82,
+      "cpiMom": -0.02,
+      "coreCpiMom": 0.17
     },
     {
       "month": "2014-11",
       "cpiYoy": 1.23,
-      "coreCpiYoy": 1.74
+      "coreCpiYoy": 1.74,
+      "cpiMom": -0.19,
+      "coreCpiMom": 0.11
     },
     {
       "month": "2014-12",
       "cpiYoy": 0.65,
-      "coreCpiYoy": 1.62
+      "coreCpiYoy": 1.62,
+      "cpiMom": -0.31,
+      "coreCpiMom": 0.05
     },
     {
       "month": "2015-01",
       "cpiYoy": -0.23,
-      "coreCpiYoy": 1.63
+      "coreCpiYoy": 1.63,
+      "cpiMom": -0.64,
+      "coreCpiMom": 0.09
     },
     {
       "month": "2015-02",
       "cpiYoy": -0.09,
-      "coreCpiYoy": 1.69
+      "coreCpiYoy": 1.69,
+      "cpiMom": 0.25,
+      "coreCpiMom": 0.15
     },
     {
       "month": "2015-03",
       "cpiYoy": -0.02,
-      "coreCpiYoy": 1.75
+      "coreCpiYoy": 1.75,
+      "cpiMom": 0.27,
+      "coreCpiMom": 0.24
     },
     {
       "month": "2015-04",
       "cpiYoy": -0.1,
-      "coreCpiYoy": 1.8
+      "coreCpiYoy": 1.8,
+      "cpiMom": 0.1,
+      "coreCpiMom": 0.25
     },
     {
       "month": "2015-05",
       "cpiYoy": 0.04,
-      "coreCpiYoy": 1.75
+      "coreCpiYoy": 1.75,
+      "cpiMom": 0.33,
+      "coreCpiMom": 0.14
     },
     {
       "month": "2015-06",
       "cpiYoy": 0.18,
-      "coreCpiYoy": 1.78
+      "coreCpiYoy": 1.78,
+      "cpiMom": 0.28,
+      "coreCpiMom": 0.16
     },
     {
       "month": "2015-07",
       "cpiYoy": 0.23,
-      "coreCpiYoy": 1.83
+      "coreCpiYoy": 1.83,
+      "cpiMom": 0.16,
+      "coreCpiMom": 0.21
     },
     {
       "month": "2015-08",
       "cpiYoy": 0.24,
-      "coreCpiYoy": 1.85
+      "coreCpiYoy": 1.85,
+      "cpiMom": -0.0,
+      "coreCpiMom": 0.1
     },
     {
       "month": "2015-09",
       "cpiYoy": 0.01,
-      "coreCpiYoy": 1.9
+      "coreCpiYoy": 1.9,
+      "cpiMom": -0.22,
+      "coreCpiMom": 0.21
     },
     {
       "month": "2015-10",
       "cpiYoy": 0.13,
-      "coreCpiYoy": 1.91
+      "coreCpiYoy": 1.91,
+      "cpiMom": 0.1,
+      "coreCpiMom": 0.19
     },
     {
       "month": "2015-11",
       "cpiYoy": 0.44,
-      "coreCpiYoy": 2.0
+      "coreCpiYoy": 2.0,
+      "cpiMom": 0.12,
+      "coreCpiMom": 0.19
     },
     {
       "month": "2015-12",
       "cpiYoy": 0.64,
-      "coreCpiYoy": 2.07
+      "coreCpiYoy": 2.07,
+      "cpiMom": -0.11,
+      "coreCpiMom": 0.13
     },
     {
       "month": "2016-01",
       "cpiYoy": 1.24,
-      "coreCpiYoy": 2.15
+      "coreCpiYoy": 2.15,
+      "cpiMom": -0.05,
+      "coreCpiMom": 0.17
     },
     {
       "month": "2016-02",
       "cpiYoy": 0.85,
-      "coreCpiYoy": 2.22
+      "coreCpiYoy": 2.22,
+      "cpiMom": -0.13,
+      "coreCpiMom": 0.23
     },
     {
       "month": "2016-03",
       "cpiYoy": 0.89,
-      "coreCpiYoy": 2.14
+      "coreCpiYoy": 2.14,
+      "cpiMom": 0.31,
+      "coreCpiMom": 0.16
     },
     {
       "month": "2016-04",
       "cpiYoy": 1.17,
-      "coreCpiYoy": 2.16
+      "coreCpiYoy": 2.16,
+      "cpiMom": 0.38,
+      "coreCpiMom": 0.26
     },
     {
       "month": "2016-05",
       "cpiYoy": 1.08,
-      "coreCpiYoy": 2.25
+      "coreCpiYoy": 2.25,
+      "cpiMom": 0.24,
+      "coreCpiMom": 0.24
     },
     {
       "month": "2016-06",
       "cpiYoy": 1.08,
-      "coreCpiYoy": 2.26
+      "coreCpiYoy": 2.26,
+      "cpiMom": 0.28,
+      "coreCpiMom": 0.16
     },
     {
       "month": "2016-07",
       "cpiYoy": 0.87,
-      "coreCpiYoy": 2.17
+      "coreCpiYoy": 2.17,
+      "cpiMom": -0.05,
+      "coreCpiMom": 0.12
     },
     {
       "month": "2016-08",
       "cpiYoy": 1.06,
-      "coreCpiYoy": 2.31
+      "coreCpiYoy": 2.31,
+      "cpiMom": 0.18,
+      "coreCpiMom": 0.24
     },
     {
       "month": "2016-09",
       "cpiYoy": 1.55,
-      "coreCpiYoy": 2.27
+      "coreCpiYoy": 2.27,
+      "cpiMom": 0.26,
+      "coreCpiMom": 0.17
     },
     {
       "month": "2016-10",
       "cpiYoy": 1.69,
-      "coreCpiYoy": 2.2
+      "coreCpiYoy": 2.2,
+      "cpiMom": 0.23,
+      "coreCpiMom": 0.12
     },
     {
       "month": "2016-11",
       "cpiYoy": 1.68,
-      "coreCpiYoy": 2.15
+      "coreCpiYoy": 2.15,
+      "cpiMom": 0.12,
+      "coreCpiMom": 0.14
     },
     {
       "month": "2016-12",
       "cpiYoy": 2.05,
-      "coreCpiYoy": 2.2
+      "coreCpiYoy": 2.2,
+      "cpiMom": 0.25,
+      "coreCpiMom": 0.18
     },
     {
       "month": "2017-01",
       "cpiYoy": 2.51,
-      "coreCpiYoy": 2.25
+      "coreCpiYoy": 2.25,
+      "cpiMom": 0.4,
+      "coreCpiMom": 0.22
     },
     {
       "month": "2017-02",
       "cpiYoy": 2.81,
-      "coreCpiYoy": 2.24
+      "coreCpiYoy": 2.24,
+      "cpiMom": 0.16,
+      "coreCpiMom": 0.21
     },
     {
       "month": "2017-03",
       "cpiYoy": 2.44,
-      "coreCpiYoy": 2.05
+      "coreCpiYoy": 2.05,
+      "cpiMom": -0.05,
+      "coreCpiMom": -0.02
     },
     {
       "month": "2017-04",
       "cpiYoy": 2.18,
-      "coreCpiYoy": 1.9
+      "coreCpiYoy": 1.9,
+      "cpiMom": 0.12,
+      "coreCpiMom": 0.11
     },
     {
       "month": "2017-05",
       "cpiYoy": 1.86,
-      "coreCpiYoy": 1.74
+      "coreCpiYoy": 1.74,
+      "cpiMom": -0.08,
+      "coreCpiMom": 0.08
     },
     {
       "month": "2017-06",
       "cpiYoy": 1.64,
-      "coreCpiYoy": 1.7
+      "coreCpiYoy": 1.7,
+      "cpiMom": 0.07,
+      "coreCpiMom": 0.13
     },
     {
       "month": "2017-07",
       "cpiYoy": 1.73,
-      "coreCpiYoy": 1.68
+      "coreCpiYoy": 1.68,
+      "cpiMom": 0.03,
+      "coreCpiMom": 0.09
     },
     {
       "month": "2017-08",
       "cpiYoy": 1.93,
-      "coreCpiYoy": 1.66
+      "coreCpiYoy": 1.66,
+      "cpiMom": 0.38,
+      "coreCpiMom": 0.22
     },
     {
       "month": "2017-09",
       "cpiYoy": 2.18,
-      "coreCpiYoy": 1.6
+      "coreCpiYoy": 1.6,
+      "cpiMom": 0.51,
+      "coreCpiMom": 0.11
     },
     {
       "month": "2017-10",
       "cpiYoy": 2.02,
-      "coreCpiYoy": 1.76
+      "coreCpiYoy": 1.76,
+      "cpiMom": 0.08,
+      "coreCpiMom": 0.28
     },
     {
       "month": "2017-11",
       "cpiYoy": 2.17,
-      "coreCpiYoy": 1.74
+      "coreCpiYoy": 1.74,
+      "cpiMom": 0.27,
+      "coreCpiMom": 0.11
     },
     {
       "month": "2017-12",
       "cpiYoy": 2.13,
-      "coreCpiYoy": 1.77
+      "coreCpiYoy": 1.77,
+      "cpiMom": 0.21,
+      "coreCpiMom": 0.21
     },
     {
       "month": "2018-01",
       "cpiYoy": 2.15,
-      "coreCpiYoy": 1.89
+      "coreCpiYoy": 1.89,
+      "cpiMom": 0.43,
+      "coreCpiMom": 0.34
     },
     {
       "month": "2018-02",
       "cpiYoy": 2.26,
-      "coreCpiYoy": 1.88
+      "coreCpiYoy": 1.88,
+      "cpiMom": 0.27,
+      "coreCpiMom": 0.2
     },
     {
       "month": "2018-03",
       "cpiYoy": 2.33,
-      "coreCpiYoy": 2.12
+      "coreCpiYoy": 2.12,
+      "cpiMom": 0.02,
+      "coreCpiMom": 0.22
     },
     {
       "month": "2018-04",
       "cpiYoy": 2.47,
-      "coreCpiYoy": 2.15
+      "coreCpiYoy": 2.15,
+      "cpiMom": 0.26,
+      "coreCpiMom": 0.14
     },
     {
       "month": "2018-05",
       "cpiYoy": 2.78,
-      "coreCpiYoy": 2.27
+      "coreCpiYoy": 2.27,
+      "cpiMom": 0.23,
+      "coreCpiMom": 0.2
     },
     {
       "month": "2018-06",
       "cpiYoy": 2.81,
-      "coreCpiYoy": 2.25
+      "coreCpiYoy": 2.25,
+      "cpiMom": 0.09,
+      "coreCpiMom": 0.1
     },
     {
       "month": "2018-07",
       "cpiYoy": 2.85,
-      "coreCpiYoy": 2.27
+      "coreCpiYoy": 2.27,
+      "cpiMom": 0.08,
+      "coreCpiMom": 0.12
     },
     {
       "month": "2018-08",
       "cpiYoy": 2.64,
-      "coreCpiYoy": 2.12
+      "coreCpiYoy": 2.12,
+      "cpiMom": 0.18,
+      "coreCpiMom": 0.07
     },
     {
       "month": "2018-09",
       "cpiYoy": 2.33,
-      "coreCpiYoy": 2.2
+      "coreCpiYoy": 2.2,
+      "cpiMom": 0.21,
+      "coreCpiMom": 0.18
     },
     {
       "month": "2018-10",
       "cpiYoy": 2.49,
-      "coreCpiYoy": 2.13
+      "coreCpiYoy": 2.13,
+      "cpiMom": 0.23,
+      "coreCpiMom": 0.21
     },
     {
       "month": "2018-11",
       "cpiYoy": 2.15,
-      "coreCpiYoy": 2.22
+      "coreCpiYoy": 2.22,
+      "cpiMom": -0.07,
+      "coreCpiMom": 0.2
     },
     {
       "month": "2018-12",
       "cpiYoy": 2.0,
-      "coreCpiYoy": 2.25
+      "coreCpiYoy": 2.25,
+      "cpiMom": 0.07,
+      "coreCpiMom": 0.24
     },
     {
       "month": "2019-01",
       "cpiYoy": 1.49,
-      "coreCpiYoy": 2.18
+      "coreCpiYoy": 2.18,
+      "cpiMom": -0.08,
+      "coreCpiMom": 0.27
     },
     {
       "month": "2019-02",
       "cpiYoy": 1.52,
-      "coreCpiYoy": 2.14
+      "coreCpiYoy": 2.14,
+      "cpiMom": 0.3,
+      "coreCpiMom": 0.16
     },
     {
       "month": "2019-03",
       "cpiYoy": 1.88,
-      "coreCpiYoy": 2.07
+      "coreCpiYoy": 2.07,
+      "cpiMom": 0.38,
+      "coreCpiMom": 0.15
     },
     {
       "month": "2019-04",
       "cpiYoy": 2.0,
-      "coreCpiYoy": 2.09
+      "coreCpiYoy": 2.09,
+      "cpiMom": 0.38,
+      "coreCpiMom": 0.16
     },
     {
       "month": "2019-05",
       "cpiYoy": 1.8,
-      "coreCpiYoy": 1.97
+      "coreCpiYoy": 1.97,
+      "cpiMom": 0.02,
+      "coreCpiMom": 0.08
     },
     {
       "month": "2019-06",
       "cpiYoy": 1.67,
-      "coreCpiYoy": 2.07
+      "coreCpiYoy": 2.07,
+      "cpiMom": -0.03,
+      "coreCpiMom": 0.2
     },
     {
       "month": "2019-07",
       "cpiYoy": 1.83,
-      "coreCpiYoy": 2.17
+      "coreCpiYoy": 2.17,
+      "cpiMom": 0.23,
+      "coreCpiMom": 0.21
     },
     {
       "month": "2019-08",
       "cpiYoy": 1.74,
-      "coreCpiYoy": 2.32
+      "coreCpiYoy": 2.32,
+      "cpiMom": 0.09,
+      "coreCpiMom": 0.23
     },
     {
       "month": "2019-09",
       "cpiYoy": 1.68,
-      "coreCpiYoy": 2.33
+      "coreCpiYoy": 2.33,
+      "cpiMom": 0.15,
+      "coreCpiMom": 0.19
     },
     {
       "month": "2019-10",
       "cpiYoy": 1.73,
-      "coreCpiYoy": 2.34
+      "coreCpiYoy": 2.34,
+      "cpiMom": 0.28,
+      "coreCpiMom": 0.22
     },
     {
       "month": "2019-11",
       "cpiYoy": 2.09,
-      "coreCpiYoy": 2.35
+      "coreCpiYoy": 2.35,
+      "cpiMom": 0.28,
+      "coreCpiMom": 0.22
     },
     {
       "month": "2019-12",
       "cpiYoy": 2.32,
-      "coreCpiYoy": 2.29
+      "coreCpiYoy": 2.29,
+      "cpiMom": 0.29,
+      "coreCpiMom": 0.18
     },
     {
       "month": "2020-01",
       "cpiYoy": 2.6,
-      "coreCpiYoy": 2.28
+      "coreCpiYoy": 2.28,
+      "cpiMom": 0.19,
+      "coreCpiMom": 0.26
     },
     {
       "month": "2020-02",
       "cpiYoy": 2.34,
-      "coreCpiYoy": 2.37
+      "coreCpiYoy": 2.37,
+      "cpiMom": 0.05,
+      "coreCpiMom": 0.25
     },
     {
       "month": "2020-03",
       "cpiYoy": 1.49,
-      "coreCpiYoy": 2.1
+      "coreCpiYoy": 2.1,
+      "cpiMom": -0.45,
+      "coreCpiMom": -0.12
     },
     {
       "month": "2020-04",
       "cpiYoy": 0.31,
-      "coreCpiYoy": 1.43
+      "coreCpiYoy": 1.43,
+      "cpiMom": -0.79,
+      "coreCpiMom": -0.49
     },
     {
       "month": "2020-05",
       "cpiYoy": 0.2,
-      "coreCpiYoy": 1.22
+      "coreCpiYoy": 1.22,
+      "cpiMom": -0.09,
+      "coreCpiMom": -0.13
     },
     {
       "month": "2020-06",
       "cpiYoy": 0.72,
-      "coreCpiYoy": 1.18
+      "coreCpiYoy": 1.18,
+      "cpiMom": 0.48,
+      "coreCpiMom": 0.16
     },
     {
       "month": "2020-07",
       "cpiYoy": 1.0,
-      "coreCpiYoy": 1.56
+      "coreCpiYoy": 1.56,
+      "cpiMom": 0.51,
+      "coreCpiMom": 0.58
     },
     {
       "month": "2020-08",
       "cpiYoy": 1.28,
-      "coreCpiYoy": 1.72
+      "coreCpiYoy": 1.72,
+      "cpiMom": 0.37,
+      "coreCpiMom": 0.39
     },
     {
       "month": "2020-09",
       "cpiYoy": 1.39,
-      "coreCpiYoy": 1.72
+      "coreCpiYoy": 1.72,
+      "cpiMom": 0.26,
+      "coreCpiMom": 0.19
     },
     {
       "month": "2020-10",
       "cpiYoy": 1.23,
-      "coreCpiYoy": 1.64
+      "coreCpiYoy": 1.64,
+      "cpiMom": 0.12,
+      "coreCpiMom": 0.14
     },
     {
       "month": "2020-11",
       "cpiYoy": 1.18,
-      "coreCpiYoy": 1.67
+      "coreCpiYoy": 1.67,
+      "cpiMom": 0.23,
+      "coreCpiMom": 0.25
     },
     {
       "month": "2020-12",
       "cpiYoy": 1.32,
-      "coreCpiYoy": 1.62
+      "coreCpiYoy": 1.62,
+      "cpiMom": 0.43,
+      "coreCpiMom": 0.13
     },
     {
       "month": "2021-01",
       "cpiYoy": 1.37,
-      "coreCpiYoy": 1.38
+      "coreCpiYoy": 1.38,
+      "cpiMom": 0.24,
+      "coreCpiMom": 0.02
     },
     {
       "month": "2021-02",
       "cpiYoy": 1.67,
-      "coreCpiYoy": 1.28
+      "coreCpiYoy": 1.28,
+      "cpiMom": 0.34,
+      "coreCpiMom": 0.15
     },
     {
       "month": "2021-03",
       "cpiYoy": 2.67,
-      "coreCpiYoy": 1.65
+      "coreCpiYoy": 1.65,
+      "cpiMom": 0.52,
+      "coreCpiMom": 0.25
     },
     {
       "month": "2021-04",
       "cpiYoy": 4.13,
-      "coreCpiYoy": 2.98
+      "coreCpiYoy": 2.98,
+      "cpiMom": 0.62,
+      "coreCpiMom": 0.81
     },
     {
       "month": "2021-05",
       "cpiYoy": 4.92,
-      "coreCpiYoy": 3.79
+      "coreCpiYoy": 3.79,
+      "cpiMom": 0.66,
+      "coreCpiMom": 0.66
     },
     {
       "month": "2021-06",
       "cpiYoy": 5.3,
-      "coreCpiYoy": 4.44
+      "coreCpiYoy": 4.44,
+      "cpiMom": 0.85,
+      "coreCpiMom": 0.79
     },
     {
       "month": "2021-07",
       "cpiYoy": 5.25,
-      "coreCpiYoy": 4.21
+      "coreCpiYoy": 4.21,
+      "cpiMom": 0.46,
+      "coreCpiMom": 0.36
     },
     {
       "month": "2021-08",
       "cpiYoy": 5.15,
-      "coreCpiYoy": 3.94
+      "coreCpiYoy": 3.94,
+      "cpiMom": 0.28,
+      "coreCpiMom": 0.13
     },
     {
       "month": "2021-09",
       "cpiYoy": 5.35,
-      "coreCpiYoy": 4.0
+      "coreCpiYoy": 4.0,
+      "cpiMom": 0.45,
+      "coreCpiMom": 0.25
     },
     {
       "month": "2021-10",
       "cpiYoy": 6.24,
-      "coreCpiYoy": 4.59
+      "coreCpiYoy": 4.59,
+      "cpiMom": 0.96,
+      "coreCpiMom": 0.7
     },
     {
       "month": "2021-11",
       "cpiYoy": 6.9,
-      "coreCpiYoy": 4.97
+      "coreCpiYoy": 4.97,
+      "cpiMom": 0.86,
+      "coreCpiMom": 0.62
     },
     {
       "month": "2021-12",
       "cpiYoy": 7.17,
-      "coreCpiYoy": 5.49
+      "coreCpiYoy": 5.49,
+      "cpiMom": 0.69,
+      "coreCpiMom": 0.63
     },
     {
       "month": "2022-01",
       "cpiYoy": 7.56,
-      "coreCpiYoy": 6.05
+      "coreCpiYoy": 6.05,
+      "cpiMom": 0.6,
+      "coreCpiMom": 0.55
     },
     {
       "month": "2022-02",
       "cpiYoy": 7.94,
-      "coreCpiYoy": 6.46
+      "coreCpiYoy": 6.46,
+      "cpiMom": 0.69,
+      "coreCpiMom": 0.53
     },
     {
       "month": "2022-03",
       "cpiYoy": 8.57,
-      "coreCpiYoy": 6.48
+      "coreCpiYoy": 6.48,
+      "cpiMom": 1.12,
+      "coreCpiMom": 0.27
     },
     {
       "month": "2022-04",
       "cpiYoy": 8.23,
-      "coreCpiYoy": 6.16
+      "coreCpiYoy": 6.16,
+      "cpiMom": 0.31,
+      "coreCpiMom": 0.5
     },
     {
       "month": "2022-05",
       "cpiYoy": 8.54,
-      "coreCpiYoy": 6.03
+      "coreCpiYoy": 6.03,
+      "cpiMom": 0.95,
+      "coreCpiMom": 0.53
     },
     {
       "month": "2022-06",
       "cpiYoy": 8.98,
-      "coreCpiYoy": 5.91
+      "coreCpiYoy": 5.91,
+      "cpiMom": 1.26,
+      "coreCpiMom": 0.68
     },
     {
       "month": "2022-07",
       "cpiYoy": 8.46,
-      "coreCpiYoy": 5.9
+      "coreCpiYoy": 5.9,
+      "cpiMom": -0.01,
+      "coreCpiMom": 0.35
     },
     {
       "month": "2022-08",
       "cpiYoy": 8.22,
-      "coreCpiYoy": 6.29
+      "coreCpiYoy": 6.29,
+      "cpiMom": 0.06,
+      "coreCpiMom": 0.49
     },
     {
       "month": "2022-09",
       "cpiYoy": 8.19,
-      "coreCpiYoy": 6.62
+      "coreCpiYoy": 6.62,
+      "cpiMom": 0.42,
+      "coreCpiMom": 0.57
     },
     {
       "month": "2022-10",
       "cpiYoy": 7.76,
-      "coreCpiYoy": 6.29
+      "coreCpiYoy": 6.29,
+      "cpiMom": 0.56,
+      "coreCpiMom": 0.39
     },
     {
       "month": "2022-11",
       "cpiYoy": 7.12,
-      "coreCpiYoy": 5.97
+      "coreCpiYoy": 5.97,
+      "cpiMom": 0.26,
+      "coreCpiMom": 0.31
     },
     {
       "month": "2022-12",
       "cpiYoy": 6.4,
-      "coreCpiYoy": 5.69
+      "coreCpiYoy": 5.69,
+      "cpiMom": 0.02,
+      "coreCpiMom": 0.36
     },
     {
       "month": "2023-01",
       "cpiYoy": 6.33,
-      "coreCpiYoy": 5.54
+      "coreCpiYoy": 5.54,
+      "cpiMom": 0.53,
+      "coreCpiMom": 0.41
     },
     {
       "month": "2023-02",
       "cpiYoy": 5.96,
-      "coreCpiYoy": 5.5
+      "coreCpiYoy": 5.5,
+      "cpiMom": 0.34,
+      "coreCpiMom": 0.49
     },
     {
       "month": "2023-03",
       "cpiYoy": 4.92,
-      "coreCpiYoy": 5.57
+      "coreCpiYoy": 5.57,
+      "cpiMom": 0.12,
+      "coreCpiMom": 0.34
     },
     {
       "month": "2023-04",
       "cpiYoy": 4.95,
-      "coreCpiYoy": 5.51
+      "coreCpiYoy": 5.51,
+      "cpiMom": 0.34,
+      "coreCpiMom": 0.45
     },
     {
       "month": "2023-05",
       "cpiYoy": 4.13,
-      "coreCpiYoy": 5.34
+      "coreCpiYoy": 5.34,
+      "cpiMom": 0.16,
+      "coreCpiMom": 0.36
     },
     {
       "month": "2023-06",
       "cpiYoy": 3.07,
-      "coreCpiYoy": 4.85
+      "coreCpiYoy": 4.85,
+      "cpiMom": 0.22,
+      "coreCpiMom": 0.22
     },
     {
       "month": "2023-07",
       "cpiYoy": 3.29,
-      "coreCpiYoy": 4.7
+      "coreCpiYoy": 4.7,
+      "cpiMom": 0.2,
+      "coreCpiMom": 0.21
     },
     {
       "month": "2023-08",
       "cpiYoy": 3.72,
-      "coreCpiYoy": 4.4
+      "coreCpiYoy": 4.4,
+      "cpiMom": 0.48,
+      "coreCpiMom": 0.2
     },
     {
       "month": "2023-09",
       "cpiYoy": 3.69,
-      "coreCpiYoy": 4.13
+      "coreCpiYoy": 4.13,
+      "cpiMom": 0.39,
+      "coreCpiMom": 0.31
     },
     {
       "month": "2023-10",
       "cpiYoy": 3.25,
-      "coreCpiYoy": 4.03
+      "coreCpiYoy": 4.03,
+      "cpiMom": 0.14,
+      "coreCpiMom": 0.3
     },
     {
       "month": "2023-11",
       "cpiYoy": 3.13,
-      "coreCpiYoy": 4.02
+      "coreCpiYoy": 4.02,
+      "cpiMom": 0.15,
+      "coreCpiMom": 0.3
     },
     {
       "month": "2023-12",
       "cpiYoy": 3.32,
-      "coreCpiYoy": 3.92
+      "coreCpiYoy": 3.92,
+      "cpiMom": 0.19,
+      "coreCpiMom": 0.26
     },
     {
       "month": "2024-01",
       "cpiYoy": 3.09,
-      "coreCpiYoy": 3.86
+      "coreCpiYoy": 3.86,
+      "cpiMom": 0.31,
+      "coreCpiMom": 0.36
     },
     {
       "month": "2024-02",
       "cpiYoy": 3.16,
-      "coreCpiYoy": 3.76
+      "coreCpiYoy": 3.76,
+      "cpiMom": 0.41,
+      "coreCpiMom": 0.4
     },
     {
       "month": "2024-03",
       "cpiYoy": 3.49,
-      "coreCpiYoy": 3.82
+      "coreCpiYoy": 3.82,
+      "cpiMom": 0.44,
+      "coreCpiMom": 0.39
     },
     {
       "month": "2024-04",
       "cpiYoy": 3.36,
-      "coreCpiYoy": 3.63
+      "coreCpiYoy": 3.63,
+      "cpiMom": 0.22,
+      "coreCpiMom": 0.27
     },
     {
       "month": "2024-05",
       "cpiYoy": 3.24,
-      "coreCpiYoy": 3.39
+      "coreCpiYoy": 3.39,
+      "cpiMom": 0.05,
+      "coreCpiMom": 0.14
     },
     {
       "month": "2024-06",
       "cpiYoy": 2.97,
-      "coreCpiYoy": 3.27
+      "coreCpiYoy": 3.27,
+      "cpiMom": -0.04,
+      "coreCpiMom": 0.09
     },
     {
       "month": "2024-07",
       "cpiYoy": 2.94,
-      "coreCpiYoy": 3.23
+      "coreCpiYoy": 3.23,
+      "cpiMom": 0.17,
+      "coreCpiMom": 0.17
     },
     {
       "month": "2024-08",
       "cpiYoy": 2.61,
-      "coreCpiYoy": 3.29
+      "coreCpiYoy": 3.29,
+      "cpiMom": 0.16,
+      "coreCpiMom": 0.25
     },
     {
       "month": "2024-09",
       "cpiYoy": 2.43,
-      "coreCpiYoy": 3.28
+      "coreCpiYoy": 3.28,
+      "cpiMom": 0.21,
+      "coreCpiMom": 0.31
     },
     {
       "month": "2024-10",
       "cpiYoy": 2.58,
-      "coreCpiYoy": 3.3
+      "coreCpiYoy": 3.3,
+      "cpiMom": 0.29,
+      "coreCpiMom": 0.31
     },
     {
       "month": "2024-11",
       "cpiYoy": 2.72,
-      "coreCpiYoy": 3.29
+      "coreCpiYoy": 3.29,
+      "cpiMom": 0.28,
+      "coreCpiMom": 0.29
     },
     {
       "month": "2024-12",
       "cpiYoy": 2.87,
-      "coreCpiYoy": 3.21
+      "coreCpiYoy": 3.21,
+      "cpiMom": 0.34,
+      "coreCpiMom": 0.19
     },
     {
       "month": "2025-01",
       "cpiYoy": 2.99,
-      "coreCpiYoy": 3.28
+      "coreCpiYoy": 3.28,
+      "cpiMom": 0.43,
+      "coreCpiMom": 0.43
     },
     {
       "month": "2025-02",
       "cpiYoy": 2.8,
-      "coreCpiYoy": 3.14
+      "coreCpiYoy": 3.14,
+      "cpiMom": 0.23,
+      "coreCpiMom": 0.25
     },
     {
       "month": "2025-03",
       "cpiYoy": 2.38,
-      "coreCpiYoy": 2.81
+      "coreCpiYoy": 2.81,
+      "cpiMom": 0.03,
+      "coreCpiMom": 0.07
     },
     {
       "month": "2025-04",
       "cpiYoy": 2.33,
-      "coreCpiYoy": 2.78
+      "coreCpiYoy": 2.78,
+      "cpiMom": 0.16,
+      "coreCpiMom": 0.24
     },
     {
       "month": "2025-05",
       "cpiYoy": 2.38,
-      "coreCpiYoy": 2.77
+      "coreCpiYoy": 2.77,
+      "cpiMom": 0.1,
+      "coreCpiMom": 0.13
     },
     {
       "month": "2025-06",
       "cpiYoy": 2.68,
-      "coreCpiYoy": 2.91
+      "coreCpiYoy": 2.91,
+      "cpiMom": 0.25,
+      "coreCpiMom": 0.23
     },
     {
       "month": "2025-07",
       "cpiYoy": 2.74,
-      "coreCpiYoy": 3.05
+      "coreCpiYoy": 3.05,
+      "cpiMom": 0.23,
+      "coreCpiMom": 0.31
     },
     {
       "month": "2025-08",
       "cpiYoy": 2.94,
-      "coreCpiYoy": 3.11
+      "coreCpiYoy": 3.11,
+      "cpiMom": 0.35,
+      "coreCpiMom": 0.31
     },
     {
       "month": "2025-09",
       "cpiYoy": 3.02,
-      "coreCpiYoy": 3.02
+      "coreCpiYoy": 3.02,
+      "cpiMom": 0.3,
+      "coreCpiMom": 0.22
     },
     {
       "month": "2025-11",
       "cpiYoy": 2.7,
-      "coreCpiYoy": 2.6
+      "coreCpiYoy": 2.6,
+      "cpiMom": null,
+      "coreCpiMom": null
     },
     {
       "month": "2025-12",
       "cpiYoy": 2.65,
-      "coreCpiYoy": 2.65
+      "coreCpiYoy": 2.65,
+      "cpiMom": 0.3,
+      "coreCpiMom": 0.23
     },
     {
       "month": "2026-01",
       "cpiYoy": 2.39,
-      "coreCpiYoy": 2.51
+      "coreCpiYoy": 2.51,
+      "cpiMom": 0.17,
+      "coreCpiMom": 0.3
     },
     {
       "month": "2026-02",
       "cpiYoy": 2.43,
-      "coreCpiYoy": 2.47
+      "coreCpiYoy": 2.47,
+      "cpiMom": 0.27,
+      "coreCpiMom": 0.22
     },
     {
       "month": "2026-03",
       "cpiYoy": 3.29,
-      "coreCpiYoy": 2.6
+      "coreCpiYoy": 2.6,
+      "cpiMom": 0.87,
+      "coreCpiMom": 0.2
     },
     {
       "month": "2026-04",
       "cpiYoy": 3.78,
-      "coreCpiYoy": 2.74
+      "coreCpiYoy": 2.74,
+      "cpiMom": 0.64,
+      "coreCpiMom": 0.38
     },
     {
       "month": "2026-05",
       "cpiYoy": 4.17,
-      "coreCpiYoy": 2.82
+      "coreCpiYoy": 2.82,
+      "cpiMom": 0.47,
+      "coreCpiMom": 0.21
     },
     {
       "month": "2026-06",
       "cpiYoy": 3.46,
-      "coreCpiYoy": 2.57
+      "coreCpiYoy": 2.57,
+      "cpiMom": -0.42,
+      "coreCpiMom": -0.02
     },
     {
       "month": "2026-07",
       "cpiYoy": 3.3,
-      "coreCpiYoy": 2.47
+      "coreCpiYoy": 2.47,
+      "cpiMom": 0.07,
+      "coreCpiMom": 0.22
     },
     {
       "month": "2026-08",
       "cpiYoy": 3.35,
-      "coreCpiYoy": 2.45
+      "coreCpiYoy": 2.45,
+      "cpiMom": 0.4,
+      "coreCpiMom": 0.29
     },
     {
       "month": "2026-09",
       "cpiYoy": 3.72,
-      "coreCpiYoy": 2.57
+      "coreCpiYoy": 2.57,
+      "cpiMom": 0.65,
+      "coreCpiMom": 0.33
+    },
+    {
+      "month": "2026-10",
+      "cpiYoy": null,
+      "coreCpiYoy": null,
+      "cpiMom": 0.35,
+      "coreCpiMom": 0.3
     },
     {
       "month": "2026-11",
       "cpiYoy": 3.73,
-      "coreCpiYoy": 2.93
+      "coreCpiYoy": 2.93,
+      "cpiMom": -0.08,
+      "coreCpiMom": 0.24
     }
   ],
   "errors": []

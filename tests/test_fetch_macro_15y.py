@@ -188,10 +188,21 @@ class TestFetchMacro15Y(unittest.TestCase):
             "2011-11-01": 226.23,
             "2012-11-01": 230.22,
             "2025-11-01": 315.49,
+            "2025-12-01": 316.00,
+            "2026-01-01": 317.00,
+            "2026-10-01": 323.39,
             "2026-11-01": 324.17,
         }
         yoy = fm.compute_cpi_yoy(index, cutoff_month="2012-01")
         self.assertEqual(yoy, {"2012-11": 1.76, "2026-11": 2.75})
+
+        changes = fm.compute_cpi_changes(index, cutoff_month="2012-01")
+        # 2012-11 has no 2012-10 -> mom must be None
+        self.assertEqual(changes["2012-11"], {"yoy": 1.76, "mom": None})
+        # Year boundary 2026-01 uses 2025-12
+        self.assertEqual(changes["2026-01"], {"yoy": None, "mom": 0.32})
+        # Normal consecutive month 2026-11 uses 2026-10
+        self.assertEqual(changes["2026-11"], {"yoy": 2.75, "mom": 0.24})
 
     def test_fault_isolation_preserves_existing_data(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -214,7 +225,15 @@ class TestFetchMacro15Y(unittest.TestCase):
                 "twRateChanges": [{"date": "2026-12-18", "rate": 2.125}],
                 "twBusinessSignal": [{"month": "2026-11", "score": 39, "light": "紅"}],
                 "twGdpYoy": [{"quarter": "2026-Q3", "yoy": 14.39}],
-                "usCpi": [{"month": "2026-11", "cpiYoy": 2.75, "coreCpiYoy": 3.31}],
+                "usCpi": [
+                    {
+                        "month": "2026-11",
+                        "cpiYoy": 2.75,
+                        "coreCpiYoy": 3.31,
+                        "cpiMom": 0.24,
+                        "coreCpiMom": 0.31,
+                    }
+                ],
                 "errors": [],
             }
             out_path.write_text(json.dumps(existing, ensure_ascii=False), encoding="utf-8")
@@ -223,7 +242,7 @@ class TestFetchMacro15Y(unittest.TestCase):
                 if series_id == "DCOILWTICO":
                     return {"2026-12-30": 72.5}
                 if series_id == "CPIAUCSL":
-                    return {"2025-11-01": 100.0, "2026-11-01": 103.0}
+                    return {"2025-11-01": 100.0, "2026-10-01": 102.5, "2026-11-01": 103.0}
                 raise RuntimeError(f"simulated outage for {series_id}")
 
             with (
@@ -247,8 +266,19 @@ class TestFetchMacro15Y(unittest.TestCase):
             self.assertEqual(result["twGdpYoy"], existing["twGdpYoy"])
             # NDC updated to fresh value
             self.assertEqual(result["twBusinessSignal"], [{"month": "2026-12", "score": 38, "light": "紅"}])
-            # usCpi: cpiYoy updated, coreCpiYoy preserved
-            self.assertEqual(result["usCpi"], [{"month": "2026-11", "cpiYoy": 3.0, "coreCpiYoy": 3.31}])
+            # usCpi: cpiYoy/cpiMom updated, coreCpiYoy/coreCpiMom preserved
+            self.assertEqual(
+                result["usCpi"],
+                [
+                    {
+                        "month": "2026-11",
+                        "cpiYoy": 3.0,
+                        "coreCpiYoy": 3.31,
+                        "cpiMom": 0.49,
+                        "coreCpiMom": 0.31,
+                    }
+                ],
+            )
             # errors recorded
             self.assertGreaterEqual(len(result["errors"]), 9)
             self.assertTrue(any("CBC" in e for e in result["errors"]))

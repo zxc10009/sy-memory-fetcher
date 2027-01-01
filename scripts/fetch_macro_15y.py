@@ -343,37 +343,75 @@ def fetch_usd_twd_with_fallback(
         return cleaned, f"FRED/{USDTWD_FRED_FALLBACK}"
 
 
-def compute_cpi_yoy(index_by_date: dict[str, float], cutoff_month: str) -> dict[str, float]:
-    """將月頻 CPI 指數序列換算為 YoY (%)，僅保留 >= cutoff_month 的月份。"""
+def _prev_month_str(month_str: str) -> str:
+    """回傳指定 YYYY-MM 的嚴格前一個日曆月份（處理跨年 01 -> 上年 12）。"""
+    year_str, mm_str = month_str.split("-")
+    year, month = int(year_str), int(mm_str)
+    if month == 1:
+        return f"{year - 1:04d}-12"
+    return f"{year:04d}-{month - 1:02d}"
+
+
+def compute_cpi_changes(
+    index_by_date: dict[str, float],
+    cutoff_month: str,
+) -> dict[str, dict[str, float | None]]:
+    """將月頻 CPI 指數序列換算為 YoY (%) 與 MoM (%)，僅保留 >= cutoff_month 的月份。
+
+    MoM 嚴格檢查連續相鄰日曆月份；若缺前一個月則回傳 None。
+    """
     by_month: dict[str, float] = {}
     for d, val in index_by_date.items():
         if val <= 0:
             continue
         by_month[d[:7]] = val
 
-    result: dict[str, float] = {}
+    result: dict[str, dict[str, float | None]] = {}
     for month_str in sorted(by_month.keys()):
         if month_str < cutoff_month:
             continue
+        curr_val = by_month[month_str]
         year_str, mm_str = month_str.split("-")
-        prev_month = f"{int(year_str) - 1:04d}-{mm_str}"
-        prev_val = by_month.get(prev_month)
-        if prev_val is None or prev_val <= 0:
-            continue
-        result[month_str] = round((by_month[month_str] / prev_val - 1.0) * 100.0, 2)
+        prev_year_month = f"{int(year_str) - 1:04d}-{mm_str}"
+        prev_year_val = by_month.get(prev_year_month)
+        yoy = (
+            round((curr_val / prev_year_val - 1.0) * 100.0, 2)
+            if prev_year_val is not None and prev_year_val > 0
+            else None
+        )
+
+        prev_month = _prev_month_str(month_str)
+        prev_month_val = by_month.get(prev_month)
+        mom = (
+            round((curr_val / prev_month_val - 1.0) * 100.0, 2)
+            if prev_month_val is not None and prev_month_val > 0
+            else None
+        )
+
+        if yoy is not None or mom is not None:
+            result[month_str] = {"yoy": yoy, "mom": mom}
 
     if not result:
-        raise RuntimeError("CPI YoY 計算後無任何有效資料")
+        raise RuntimeError("CPI YoY/MoM 計算後無任何有效資料")
     return result
+
+
+def compute_cpi_yoy(index_by_date: dict[str, float], cutoff_month: str) -> dict[str, float]:
+    """相容既有介面：僅回傳 {YYYY-MM: yoy}。"""
+    changes = compute_cpi_changes(index_by_date, cutoff_month=cutoff_month)
+    yoy_only = {m: float(v["yoy"]) for m, v in changes.items() if v["yoy"] is not None}
+    if not yoy_only:
+        raise RuntimeError("CPI YoY 計算後無任何有效資料")
+    return yoy_only
 
 
 def _merge_us_cpi_records(
     cutoff_month: str,
     existing_cpi: list[dict[str, Any]],
-    fetched_cpi: dict[str, dict[str, float]],
-    failed_fields: set[str],
+    fetched_cpi: dict[str, dict[str, dict[str, float | None]]],
+    failed_series: set[str],
 ) -> list[dict[str, Any]]:
-    """合併美國整體與核心 CPI YoY 月頻序列；失敗欄位保留舊值。"""
+    """合併美國整體與核心 CPI 的 YoY/MoM 月頻序列；失敗欄位保留舊值。"""
     old_by_month: dict[str, dict[str, Any]] = {}
     for row in existing_cpi:
         if isinstance(row, dict):
@@ -382,26 +420,40 @@ def _merge_us_cpi_records(
                 old_by_month[m] = row
 
     all_months: set[str] = set()
-    for field_data in fetched_cpi.values():
-        all_months.update(field_data.keys())
-    if failed_fields:
+    for series_data in fetched_cpi.values():
+        all_months.update(series_data.keys())
+    if failed_series:
         all_months.update(old_by_month.keys())
 
     merged: list[dict[str, Any]] = []
     for m in sorted(all_months):
         old_row = old_by_month.get(m, {})
-        entry: dict[str, Any] = {"month": m}
-        has_any = False
-        for field in ("cpiYoy", "coreCpiYoy"):
-            if field in failed_fields:
-                val = old_row.get(field)
-            else:
-                val = fetched_cpi.get(field, {}).get(m)
-            if val is not None:
-                has_any = True
-            entry[field] = val
-        if has_any:
-            merged.append(entry)
+        if "cpiYoy" in failed_series:
+            cpi_yoy = old_row.get("cpiYoy")
+            cpi_mom = old_row.get("cpiMom")
+        else:
+            entry_h = fetched_cpi.get("cpiYoy", {}).get(m, {})
+            cpi_yoy = entry_h.get("yoy")
+            cpi_mom = entry_h.get("mom")
+
+        if "coreCpiYoy" in failed_series:
+            core_yoy = old_row.get("coreCpiYoy")
+            core_mom = old_row.get("coreCpiMom")
+        else:
+            entry_c = fetched_cpi.get("coreCpiYoy", {}).get(m, {})
+            core_yoy = entry_c.get("yoy")
+            core_mom = entry_c.get("mom")
+
+        if any(v is not None for v in (cpi_yoy, core_yoy, cpi_mom, core_mom)):
+            merged.append(
+                {
+                    "month": m,
+                    "cpiYoy": cpi_yoy,
+                    "coreCpiYoy": core_yoy,
+                    "cpiMom": cpi_mom,
+                    "coreCpiMom": core_mom,
+                }
+            )
     return merged
 
 
@@ -791,18 +843,19 @@ def run(output_path: Path = DEFAULT_OUTPUT_PATH) -> dict[str, Any]:
             errors.append(msg)
             print(f"[WARN] {msg}", file=sys.stderr)
 
-        # 5. 美國整體／核心 CPI 年增率（usCpi，往前抓 16 年以計算近 15 年 YoY）
-        fetched_cpi: dict[str, dict[str, float]] = {}
+        # 5. 美國整體／核心 CPI 年增率與月增率（usCpi，往前抓 16 年以計算近 15 年 YoY/MoM）
+        fetched_cpi: dict[str, dict[str, dict[str, float | None]]] = {}
         failed_cpi: set[str] = set()
         for field, series_id in FRED_CPI_SERIES.items():
             try:
                 raw_index = fetch_fred_series(session, series_id, cutoff_iso=cutoff_16y_iso)
-                yoy_map = compute_cpi_yoy(raw_index, cutoff_month=cutoff_month)
-                fetched_cpi[field] = yoy_map
-                latest_m = max(yoy_map.keys())
+                changes_map = compute_cpi_changes(raw_index, cutoff_month=cutoff_month)
+                fetched_cpi[field] = changes_map
+                latest_m = max(changes_map.keys())
+                latest_entry = changes_map[latest_m]
                 print(
-                    f"[FRED:{field}/{series_id}] 取得 {len(yoy_map)} 筆月資料"
-                    f"（最新 {latest_m} = {yoy_map[latest_m]}%）"
+                    f"[FRED:{field}/{series_id}] 取得 {len(changes_map)} 筆月資料"
+                    f"（最新 {latest_m}：YoY={latest_entry['yoy']}% / MoM={latest_entry['mom']}%）"
                 )
             except Exception as exc:
                 failed_cpi.add(field)
@@ -814,7 +867,7 @@ def run(output_path: Path = DEFAULT_OUTPUT_PATH) -> dict[str, Any]:
             cutoff_month=cutoff_month,
             existing_cpi=existing_us_cpi,
             fetched_cpi=fetched_cpi,
-            failed_fields=failed_cpi,
+            failed_series=failed_cpi,
         )
 
     payload: dict[str, Any] = {
