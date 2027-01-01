@@ -1,17 +1,20 @@
-"""抓取台股近 10 年三大法人籌碼指標並輸出為靜態 JSON。
+"""抓取台股近 10 年三大法人籌碼與大盤融資指標並輸出為靜態 JSON。
 
 輸出欄位：
 - foreignNetBillion：外資每日買賣超（億元，Foreign_Investor + Foreign_Dealer_Self）
 - trustNetBillion：投信每日買賣超（億元，Investment_Trust；無紀錄為 null）
 - foreignTxNetOi：外資台指期未平倉淨多空口數（口，整數；無紀錄為 null）
+- marginBalanceBillion：上市大盤融資餘額（億元，MarginPurchaseMoney TodayBalance；無紀錄為 null）
+- marginChangeBillion：融資單日增減（億元，(TodayBalance - YesBalance) / 1e8；無紀錄為 null）
 
 資料來源：FinMind API v4
 - 現貨三大法人：dataset=TaiwanStockTotalInstitutionalInvestors
 - 期貨三大法人：dataset=TaiwanFuturesInstitutionalInvestors, data_id=TX
+- 大盤融資融券：dataset=TaiwanStockTotalMarginPurchaseShortSale (MarginPurchaseMoney)
 - 若環境變數 FINMIND_TOKEN 存在，自動以 Bearer Token 帶入 Authorization header。
-- 若目標檔案不存在，從 10 年前到今日拆成每 2 年一段（共 5 段）依序抓取，段與段間隔 0.5 秒。
-- 若目標檔案已存在，僅抓取「最後一筆日期前推 7 天 ～ 今日」，依 date 覆蓋合併。
-- 嚴禁假資料：任何 API / 網路 / 資料格式錯誤皆直接拋出例外並印出原因。
+- 若目標檔案不存在（或舊版檔案缺漏新欄位），從 10 年前到今日拆成每 2 年一段（共 5 段）依序抓取，段與段間隔 0.5 秒。
+- 若目標檔案已存在且欄位齊全，僅抓取「最後一筆日期前推 7 天 ～ 今日」，依 date 覆蓋合併。
+- 嚴禁假資料：任何 API / 網路 / 資料格式 / 量級防呆錯誤皆直接拋出例外並印出原因。
 """
 
 from __future__ import annotations
@@ -32,6 +35,10 @@ FINMIND_URL = "https://api.finmindtrade.com/api/v4/data"
 STOCK_DATASET = "TaiwanStockTotalInstitutionalInvestors"
 FUTURES_DATASET = "TaiwanFuturesInstitutionalInvestors"
 FUTURES_DATA_ID = "TX"
+MARGIN_DATASET = "TaiwanStockTotalMarginPurchaseShortSale"
+MARGIN_NAME = "MarginPurchaseMoney"
+MARGIN_MIN_BILLION = 500.0
+MARGIN_MAX_BILLION = 10000.0
 DEFAULT_OUTPUT_PATH = Path("data/foreign_net_10y.json")
 TW_TZ = timezone(timedelta(hours=8))
 
@@ -50,6 +57,8 @@ UNITS = {
     "foreignNetBillion": "億元",
     "trustNetBillion": "億元",
     "foreignTxNetOi": "口",
+    "marginBalanceBillion": "億元",
+    "marginChangeBillion": "億元",
 }
 
 
@@ -219,6 +228,73 @@ def aggregate_futures_foreign_oi(rows: list[dict[str, Any]]) -> dict[str, int]:
     return result
 
 
+def _to_strict_float(value: Any, field_name: str, row_date: str, row_name: str) -> float:
+    """將必填 API 數值欄位轉為有限浮點數；非法或非有限數值拋出例外。"""
+    if isinstance(value, bool):
+        raise RuntimeError(
+            f"FinMind 欄位型別異常：{row_date} {row_name} {field_name}={value!r}"
+        )
+    try:
+        num = float(value)
+    except (TypeError, ValueError) as exc:
+        raise RuntimeError(
+            f"FinMind 欄位型別異常：{row_date} {row_name} {field_name}={value!r}"
+        ) from exc
+    if not math.isfinite(num):
+        raise RuntimeError(
+            f"FinMind 欄位非有限數值：{row_date} {row_name} {field_name}={value!r}"
+        )
+    return num
+
+
+def aggregate_margin_purchase_money(
+    rows: list[dict[str, Any]],
+) -> dict[str, dict[str, float | None]]:
+    """依交易日整理上市大盤融資餘額與融資單日增減（億元）。
+
+    - 只取 name == 'MarginPurchaseMoney' 的紀錄。
+    - TodayBalance / YesBalance 除以 1e8 換算為億元，四捨五入至小數第 2 位。
+    - 量級防呆：marginBalanceBillion 應落在 500 ~ 10,000 億元，明顯偏離則拋出錯誤並印出原始值。
+    """
+    result: dict[str, dict[str, float | None]] = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            raise RuntimeError(f"FinMind 融資回傳非預期列格式：{row!r}")
+        if row.get("name") != MARGIN_NAME:
+            continue
+
+        row_date = row.get("date")
+        if not isinstance(row_date, str) or not row_date.strip():
+            raise RuntimeError(f"FinMind 融資回傳缺漏或無效的 date：{row!r}")
+        row_date = row_date.strip()
+
+        today_raw = row.get("TodayBalance")
+        if today_raw is None or today_raw == "":
+            continue
+        today_val = _to_strict_float(today_raw, "TodayBalance", row_date, MARGIN_NAME)
+        balance_billion = _to_billion(today_val, row_date, "融資餘額")
+
+        if not (MARGIN_MIN_BILLION <= balance_billion <= MARGIN_MAX_BILLION):
+            raise RuntimeError(
+                f"融資餘額量級異常（預期 {MARGIN_MIN_BILLION:g} ~ {MARGIN_MAX_BILLION:g} 億元）："
+                f"{row_date} raw TodayBalance={today_raw!r}, YesBalance={row.get('YesBalance')!r}, "
+                f"換算後={balance_billion} 億元"
+            )
+
+        yes_raw = row.get("YesBalance")
+        if yes_raw is None or yes_raw == "":
+            change_billion: float | None = None
+        else:
+            yes_val = _to_strict_float(yes_raw, "YesBalance", row_date, MARGIN_NAME)
+            change_billion = _to_billion(today_val - yes_val, row_date, "融資單日增減")
+
+        result[row_date] = {
+            "marginBalanceBillion": balance_billion,
+            "marginChangeBillion": change_billion,
+        }
+    return result
+
+
 def fetch_finmind_range(
     session: requests.Session,
     start_date: date,
@@ -331,9 +407,9 @@ def _validate_optional_int(val: Any, field_name: str, path: Path, item: dict[str
 
 
 def load_existing_data(path: Path) -> tuple[dict[str, dict[str, float | int | None]], bool]:
-    """讀取既有 JSON 並回傳 ({date: {foreignNetBillion, trustNetBillion, foreignTxNetOi}}, has_all_fields)。
+    """讀取既有 JSON 並回傳 (資料字典, has_all_fields)。
 
-    向下相容僅含 foreignNetBillion 的舊版檔案；若有任何列缺漏新欄位 key，has_all_fields 為 False。
+    向下相容缺少新欄位的舊版檔案；若有任何列缺漏任一欄位 key，has_all_fields 為 False。
     """
     try:
         raw = json.loads(path.read_text(encoding="utf-8"))
@@ -344,6 +420,12 @@ def load_existing_data(path: Path) -> tuple[dict[str, dict[str, float | int | No
     if not isinstance(items, list) or not items:
         raise RuntimeError(f"既有檔案格式異常或資料為空 ({path})")
 
+    required_keys = (
+        "trustNetBillion",
+        "foreignTxNetOi",
+        "marginBalanceBillion",
+        "marginChangeBillion",
+    )
     existing: dict[str, dict[str, float | int | None]] = {}
     has_all_fields = True
     for item in items:
@@ -355,7 +437,7 @@ def load_existing_data(path: Path) -> tuple[dict[str, dict[str, float | int | No
         d = d.strip()
         date.fromisoformat(d)
 
-        if "trustNetBillion" not in item or "foreignTxNetOi" not in item:
+        if any(k not in item for k in required_keys):
             has_all_fields = False
 
         foreign_val = _validate_optional_number(
@@ -369,10 +451,18 @@ def load_existing_data(path: Path) -> tuple[dict[str, dict[str, float | int | No
         tx_oi_val = _validate_optional_int(
             item.get("foreignTxNetOi"), "foreignTxNetOi", path, item
         )
+        margin_bal_val = _validate_optional_number(
+            item.get("marginBalanceBillion"), "marginBalanceBillion", path, item
+        )
+        margin_chg_val = _validate_optional_number(
+            item.get("marginChangeBillion"), "marginChangeBillion", path, item
+        )
         existing[d] = {
             "foreignNetBillion": foreign_val,
             "trustNetBillion": trust_val,
             "foreignTxNetOi": tx_oi_val,
+            "marginBalanceBillion": margin_bal_val,
+            "marginChangeBillion": margin_chg_val,
         }
     return existing, has_all_fields
 
@@ -390,6 +480,8 @@ def write_output_json(
             "foreignNetBillion": data_map[d]["foreignNetBillion"],
             "trustNetBillion": data_map[d]["trustNetBillion"],
             "foreignTxNetOi": data_map[d]["foreignTxNetOi"],
+            "marginBalanceBillion": data_map[d]["marginBalanceBillion"],
+            "marginChangeBillion": data_map[d]["marginChangeBillion"],
         }
         for d in sorted(data_map.keys())
     ]
@@ -425,7 +517,7 @@ def run(output_path: Path = DEFAULT_OUTPUT_PATH) -> None:
             if not has_all_fields:
                 print(
                     f"[backfill] 既有檔案 ({output_path}) 為舊版格式"
-                    "（缺漏 trustNetBillion / foreignTxNetOi），改執行全量回補以補齊歷史欄位"
+                    "（缺漏新欄位），改執行全量回補以補齊 10 年歷史欄位"
                 )
                 need_backfill = True
 
@@ -457,11 +549,23 @@ def run(output_path: Path = DEFAULT_OUTPUT_PATH) -> None:
             )
             futures_map = aggregate_futures_foreign_oi(futures_rows)
 
+            margin_rows = _fetch_backfill_dataset(
+                session,
+                ranges,
+                dataset=MARGIN_DATASET,
+                label="margin",
+                token=token,
+                sleep_before_first=True,
+            )
+            margin_map = aggregate_margin_purchase_money(margin_rows)
+
             merged_map: dict[str, dict[str, float | int | None]] = {
                 d: {
                     "foreignNetBillion": vals["foreignNetBillion"],
                     "trustNetBillion": vals["trustNetBillion"],
                     "foreignTxNetOi": futures_map.get(d),
+                    "marginBalanceBillion": margin_map[d]["marginBalanceBillion"] if d in margin_map else None,
+                    "marginChangeBillion": margin_map[d]["marginChangeBillion"] if d in margin_map else None,
                 }
                 for d, vals in spot_map.items()
             }
@@ -494,19 +598,37 @@ def run(output_path: Path = DEFAULT_OUTPUT_PATH) -> None:
             print(f"[incremental:futures-TX] 取得 {len(futures_rows)} 筆原始列")
             futures_map = aggregate_futures_foreign_oi(futures_rows)
 
+            time.sleep(CHUNK_SLEEP_SECONDS)
+            margin_rows = fetch_finmind_range(
+                session,
+                start_d,
+                today,
+                token=token,
+                dataset=MARGIN_DATASET,
+            )
+            print(f"[incremental:margin] 取得 {len(margin_rows)} 筆原始列")
+            margin_map = aggregate_margin_purchase_money(margin_rows)
+
             if not spot_map:
                 print("[incremental] 本次區間無新交易日現貨三大法人資料，保留既有紀錄並更新 updatedAt")
 
             merged_map = {d: dict(vals) for d, vals in existing_map.items()}
             for d, vals in spot_map.items():
+                margin_entry = margin_map.get(d)
                 merged_map[d] = {
                     "foreignNetBillion": vals["foreignNetBillion"],
                     "trustNetBillion": vals["trustNetBillion"],
                     "foreignTxNetOi": futures_map.get(d),
+                    "marginBalanceBillion": margin_entry["marginBalanceBillion"] if margin_entry else None,
+                    "marginChangeBillion": margin_entry["marginChangeBillion"] if margin_entry else None,
                 }
             for d, tx_oi in futures_map.items():
                 if d in merged_map and d not in spot_map:
                     merged_map[d]["foreignTxNetOi"] = tx_oi
+            for d, margin_entry in margin_map.items():
+                if d in merged_map and d not in spot_map:
+                    merged_map[d]["marginBalanceBillion"] = margin_entry["marginBalanceBillion"]
+                    merged_map[d]["marginChangeBillion"] = margin_entry["marginChangeBillion"]
 
     write_output_json(output_path, merged_map, updated_at=now_tw)
     dates_sorted = sorted(merged_map.keys())
@@ -516,7 +638,9 @@ def run(output_path: Path = DEFAULT_OUTPUT_PATH) -> None:
         f"({dates_sorted[0]} ~ {dates_sorted[-1]})，最新 "
         f"外資={latest['foreignNetBillion']} 億元 / "
         f"投信={latest['trustNetBillion']} 億元 / "
-        f"外資台指期未平倉={latest['foreignTxNetOi']} 口"
+        f"外資台指期未平倉={latest['foreignTxNetOi']} 口 / "
+        f"融資餘額={latest['marginBalanceBillion']} 億元 / "
+        f"融資增減={latest['marginChangeBillion']} 億元"
     )
 
 
